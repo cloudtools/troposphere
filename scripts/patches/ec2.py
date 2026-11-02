@@ -52,15 +52,8 @@ def tagspecification_patches():
 
 
 def blockdevice_patches():
-    # There are 3 different BlockDeviceMappings in EC2 with different essociated EBS
-    # EC2 Instance:
-    #   Spec: uses BlockDeviceMapping and Ebs (without throughput)
-    #   troposphere: uses BlockDeviceMapping and EBSBlockDevice
-    # EC2 LaunchTemplate:
-    #   Spec: BlockDeviceMapping and Ebs (with throughput)
-    #   troposphere: uses
-    # EC2 SpotFleet which used BlockDeviceMapping with
-    # However, both
+    # Keep EC2's BlockDeviceMapping variants separate where their schemas
+    # differ, while preserving the public Instance EBS type name.
     patches = [
         # backward compatibility - EbsBlockDevice => EBSBlockDevice
         {
@@ -83,10 +76,6 @@ def blockdevice_patches():
             "value": "EBSBlockDevice",
         },
         {
-            "op": "remove",
-            "path": "/PropertyTypes/AWS::EC2::SpotFleet.BlockDeviceMapping",
-        },
-        {
             "op": "move",
             "from": "/PropertyTypes/AWS::EC2::LaunchTemplate.BlockDeviceMapping",
             "path": "/PropertyTypes/AWS::EC2::LaunchTemplate.LaunchTemplateBlockDeviceMapping",
@@ -102,13 +91,39 @@ def blockdevice_patches():
             "path": "/PropertyTypes/AWS::EC2::Instance.BlockDeviceMapping/Properties/NoDevice/PrimitiveType",
             "value": "dict",
         },
-        # BlockDeviceMapping is shared with SpotInstancesRequest, which is
-        # the last definition seen by the generator and would otherwise
-        # overwrite the Instance NoDevice type with String.
+        # Give SpotInstancesRequest its own mapping class so it retains the
+        # spec's EbsBlockDevice type instead of overwriting Instance's class.
         {
-            "op": "add",
-            "path": "/PropertyTypes/AWS::EC2::SpotInstancesRequest.BlockDeviceMapping/Properties/NoDevice/PrimitiveType",
-            "value": "dict",
+            "op": "move",
+            "from": "/PropertyTypes/AWS::EC2::SpotInstancesRequest.BlockDeviceMapping",
+            "path": "/PropertyTypes/AWS::EC2::SpotInstancesRequest.SpotInstancesRequestBlockDeviceMapping",
+        },
+        {
+            "op": "replace",
+            "path": "/PropertyTypes/AWS::EC2::SpotInstancesRequest.LaunchSpecification/Properties/BlockDeviceMappings/ItemType",
+            "value": "SpotInstancesRequestBlockDeviceMapping",
+        },
+        # Keep SpotFleet's string NoDevice and narrower EBS schema separate
+        # from the Instance BlockDeviceMapping and EBSBlockDevice types.
+        {
+            "op": "move",
+            "from": "/PropertyTypes/AWS::EC2::SpotFleet.EbsBlockDevice",
+            "path": "/PropertyTypes/AWS::EC2::SpotFleet.SpotFleetBlockDeviceEbs",
+        },
+        {
+            "op": "replace",
+            "path": "/PropertyTypes/AWS::EC2::SpotFleet.BlockDeviceMapping/Properties/Ebs/Type",
+            "value": "SpotFleetBlockDeviceEbs",
+        },
+        {
+            "op": "move",
+            "from": "/PropertyTypes/AWS::EC2::SpotFleet.BlockDeviceMapping",
+            "path": "/PropertyTypes/AWS::EC2::SpotFleet.SpotFleetBlockDeviceMapping",
+        },
+        {
+            "op": "replace",
+            "path": "/PropertyTypes/AWS::EC2::SpotFleet.SpotFleetLaunchSpecification/Properties/BlockDeviceMappings/ItemType",
+            "value": "SpotFleetBlockDeviceMapping",
         },
     ]
 
