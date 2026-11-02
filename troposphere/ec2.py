@@ -452,18 +452,20 @@ class DHCPOptions(AWSObject):
     }
 
 
-class EbsBlockDevice(AWSProperty):
+class EBSBlockDevice(AWSProperty):
     """
-    `EbsBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-ebsblockdevice.html>`__
+    `EBSBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-ebs.html>`__
     """
 
     props: PropsDictType = {
         "DeleteOnTermination": (boolean, False),
+        "EbsCardIndex": (integer, False),
         "Encrypted": (boolean, False),
         "Iops": (integer, False),
         "KmsKeyId": (str, False),
         "SnapshotId": (str, False),
         "Throughput": (integer, False),
+        "VolumeInitializationRate": (integer, False),
         "VolumeSize": (integer, False),
         "VolumeType": (str, False),
     }
@@ -471,12 +473,12 @@ class EbsBlockDevice(AWSProperty):
 
 class BlockDeviceMapping(AWSProperty):
     """
-    `BlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-blockdevicemapping.html>`__
+    `BlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-blockdevicemapping.html>`__
     """
 
     props: PropsDictType = {
-        "DeviceName": (str, False),
-        "Ebs": (EbsBlockDevice, False),
+        "DeviceName": (str, True),
+        "Ebs": (EBSBlockDevice, False),
         "NoDevice": (dict, False),
         "VirtualName": (str, False),
     }
@@ -2084,25 +2086,6 @@ class InstanceRequirements(AWSProperty):
     }
 
 
-class EBSBlockDevice(AWSProperty):
-    """
-    `EBSBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-ebs.html>`__
-    """
-
-    props: PropsDictType = {
-        "DeleteOnTermination": (boolean, False),
-        "EbsCardIndex": (integer, False),
-        "Encrypted": (boolean, False),
-        "Iops": (integer, False),
-        "KmsKeyId": (str, False),
-        "SnapshotId": (str, False),
-        "Throughput": (integer, False),
-        "VolumeInitializationRate": (integer, False),
-        "VolumeSize": (integer, False),
-        "VolumeType": (str, False),
-    }
-
-
 class LaunchTemplateBlockDeviceMapping(AWSProperty):
     """
     `LaunchTemplateBlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-blockdevicemapping.html>`__
@@ -3028,6 +3011,34 @@ class SecurityGroups(AWSProperty):
     }
 
 
+class SpotFleetBlockDeviceEbs(AWSProperty):
+    """
+    `SpotFleetBlockDeviceEbs <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotfleet-ebsblockdevice.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeleteOnTermination": (boolean, False),
+        "Encrypted": (boolean, False),
+        "Iops": (integer, False),
+        "SnapshotId": (str, False),
+        "VolumeSize": (integer, False),
+        "VolumeType": (str, False),
+    }
+
+
+class SpotFleetBlockDeviceMapping(AWSProperty):
+    """
+    `SpotFleetBlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotfleet-blockdevicemapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeviceName": (str, True),
+        "Ebs": (SpotFleetBlockDeviceEbs, False),
+        "NoDevice": (str, False),
+        "VirtualName": (str, False),
+    }
+
+
 class SpotFleetTagSpecification(AWSProperty):
     """
     `SpotFleetTagSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotfleet-spotfleettagspecification.html>`__
@@ -3058,7 +3069,7 @@ class LaunchSpecifications(AWSProperty):
     """
 
     props: PropsDictType = {
-        "BlockDeviceMappings": ([BlockDeviceMapping], False),
+        "BlockDeviceMappings": ([SpotFleetBlockDeviceMapping], False),
         "EbsOptimized": (boolean, False),
         "IamInstanceProfile": (IamInstanceProfileSpecification, False),
         "ImageId": (str, True),
@@ -3260,6 +3271,36 @@ class MonitoringEnabled(AWSProperty):
     }
 
 
+class EbsBlockDevice(AWSProperty):
+    """
+    `EbsBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-ebsblockdevice.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeleteOnTermination": (boolean, False),
+        "Encrypted": (boolean, False),
+        "Iops": (integer, False),
+        "KmsKeyId": (str, False),
+        "SnapshotId": (str, False),
+        "Throughput": (integer, False),
+        "VolumeSize": (integer, False),
+        "VolumeType": (str, False),
+    }
+
+
+class SpotInstancesRequestBlockDeviceMapping(AWSProperty):
+    """
+    `SpotInstancesRequestBlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-blockdevicemapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeviceName": (str, False),
+        "Ebs": (EbsBlockDevice, False),
+        "NoDevice": (str, False),
+        "VirtualName": (str, False),
+    }
+
+
 class LaunchSpecification(AWSProperty):
     """
     `LaunchSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-launchspecification.html>`__
@@ -3267,7 +3308,7 @@ class LaunchSpecification(AWSProperty):
 
     props: PropsDictType = {
         "AddressingType": (str, False),
-        "BlockDeviceMappings": ([BlockDeviceMapping], False),
+        "BlockDeviceMappings": ([SpotInstancesRequestBlockDeviceMapping], False),
         "EbsOptimized": (boolean, False),
         "IamInstanceProfile": (IamInstanceProfileSpecification, False),
         "ImageId": (str, False),
