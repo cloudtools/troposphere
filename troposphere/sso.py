@@ -7,6 +7,7 @@
 
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
+from .validators.sso import validate_inline_policy
 
 
 class SignInOptions(AWSProperty):
@@ -169,7 +170,7 @@ class PermissionSet(AWSObject):
     props: PropsDictType = {
         "CustomerManagedPolicyReferences": ([CustomerManagedPolicyReference], False),
         "Description": (str, False),
-        "InlinePolicy": (dict, False),
+        "InlinePolicy": (validate_inline_policy, False),
         "InstanceArn": (str, True),
         "ManagedPolicies": ([str], False),
         "Name": (str, True),
