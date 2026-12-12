@@ -2,6 +2,7 @@ import json
 import unittest
 
 import yaml
+from awacs.aws import Action, Allow, PolicyDocument, Statement
 
 from troposphere import Ref, Template
 from troposphere.sso import PermissionSet
@@ -52,6 +53,26 @@ class TestPermissionSetInlinePolicy(unittest.TestCase):
         self.assertEqual(
             self.permission_set(policy).to_dict()["Properties"]["InlinePolicy"], policy
         )
+
+    def test_awacs_policy_document(self):
+        policy = PolicyDocument(
+            Version="2012-10-17",
+            Statement=[
+                Statement(
+                    Effect=Allow,
+                    Action=[Action("s3", "ListAllMyBuckets")],
+                    Resource=["*"],
+                )
+            ],
+        )
+        self.assertEqual(
+            self.permission_set(policy).to_dict()["Properties"]["InlinePolicy"],
+            json.loads(policy.to_json()),
+        )
+
+    def test_invalid_json_string_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.permission_set("not json {")
 
     def test_intrinsic_reference_preserved(self):
         policy = Ref("InlinePolicyParameter")
