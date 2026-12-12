@@ -20,7 +20,9 @@ from typing import (
 )
 
 if TYPE_CHECKING:
-    from .. import AWSHelperFn, Tags
+    import troposphere
+
+    from .. import AWSHelperFn
     from ..type_defs.compat import Literal, SupportsIndex
 
 
@@ -99,7 +101,7 @@ def double(x: Any) -> Union[SupportsFloat, SupportsIndex, str, bytes, bytearray]
         return x
 
 
-def tags_or_list(x: Any) -> Union[AWSHelperFn, Tags, List[Any]]:
+def tags_or_list(x: Any) -> Union[AWSHelperFn, troposphere.Tags, List[Any]]:
     """backward compatibility"""
     from .. import AWSHelperFn, Tags
 
