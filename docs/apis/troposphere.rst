@@ -909,14 +909,6 @@ troposphere.lookoutmetrics module
    :undoc-members:
    :show-inheritance:
 
-troposphere.lookoutvision module
---------------------------------
-
-.. automodule:: troposphere.lookoutvision
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
 troposphere.macie module
 ------------------------
 
