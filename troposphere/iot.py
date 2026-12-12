@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -820,6 +820,247 @@ class MitigationAction(AWSObject):
     }
 
 
+class AwsJobAbortCriteria(AWSProperty):
+    """
+    `AwsJobAbortCriteria <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobabortcriteria.html>`__
+    """
+
+    props: PropsDictType = {
+        "Action": (str, True),
+        "FailureType": (str, True),
+        "MinNumberOfExecutedThings": (integer, True),
+        "ThresholdPercentage": (double, True),
+    }
+
+
+class AwsJobAbortConfig(AWSProperty):
+    """
+    `AwsJobAbortConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobabortconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AbortCriteriaList": ([AwsJobAbortCriteria], True),
+    }
+
+
+class AwsJobRateIncreaseCriteria(AWSProperty):
+    """
+    `AwsJobRateIncreaseCriteria <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobrateincreasecriteria.html>`__
+    """
+
+    props: PropsDictType = {
+        "NumberOfNotifiedThings": (integer, False),
+        "NumberOfSucceededThings": (integer, False),
+    }
+
+
+class AwsJobExponentialRolloutRate(AWSProperty):
+    """
+    `AwsJobExponentialRolloutRate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobexponentialrolloutrate.html>`__
+    """
+
+    props: PropsDictType = {
+        "BaseRatePerMinute": (integer, True),
+        "IncrementFactor": (double, True),
+        "RateIncreaseCriteria": (AwsJobRateIncreaseCriteria, True),
+    }
+
+
+class AwsJobExecutionsRolloutConfig(AWSProperty):
+    """
+    `AwsJobExecutionsRolloutConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobexecutionsrolloutconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ExponentialRate": (AwsJobExponentialRolloutRate, False),
+        "MaximumPerMinute": (integer, False),
+    }
+
+
+class AwsJobPresignedUrlConfig(AWSProperty):
+    """
+    `AwsJobPresignedUrlConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobpresignedurlconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ExpiresInSec": (integer, False),
+    }
+
+
+class AwsJobTimeoutConfig(AWSProperty):
+    """
+    `AwsJobTimeoutConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-awsjobtimeoutconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "InProgressTimeoutInMinutes": (integer, False),
+    }
+
+
+class CodeSigningCertificateChain(AWSProperty):
+    """
+    `CodeSigningCertificateChain <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-codesigningcertificatechain.html>`__
+    """
+
+    props: PropsDictType = {
+        "CertificateName": (str, False),
+        "InlineDocument": (str, False),
+    }
+
+
+class CodeSigningSignature(AWSProperty):
+    """
+    `CodeSigningSignature <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-codesigningsignature.html>`__
+    """
+
+    props: PropsDictType = {
+        "InlineDocument": (str, False),
+    }
+
+
+class CustomCodeSigning(AWSProperty):
+    """
+    `CustomCodeSigning <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-customcodesigning.html>`__
+    """
+
+    props: PropsDictType = {
+        "CertificateChain": (CodeSigningCertificateChain, False),
+        "HashAlgorithm": (str, False),
+        "Signature": (CodeSigningSignature, False),
+        "SignatureAlgorithm": (str, False),
+    }
+
+
+class S3Destination(AWSProperty):
+    """
+    `S3Destination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-s3destination.html>`__
+    """
+
+    props: PropsDictType = {
+        "Bucket": (str, False),
+        "Prefix": (str, False),
+    }
+
+
+class Destination(AWSProperty):
+    """
+    `Destination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-destination.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3Destination": (S3Destination, False),
+    }
+
+
+class SigningProfileParameter(AWSProperty):
+    """
+    `SigningProfileParameter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-signingprofileparameter.html>`__
+    """
+
+    props: PropsDictType = {
+        "CertificateArn": (str, False),
+        "CertificatePathOnDevice": (str, False),
+        "Platform": (str, False),
+    }
+
+
+class StartSigningJobParameter(AWSProperty):
+    """
+    `StartSigningJobParameter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-startsigningjobparameter.html>`__
+    """
+
+    props: PropsDictType = {
+        "Destination": (Destination, False),
+        "SigningProfileName": (str, False),
+        "SigningProfileParameter": (SigningProfileParameter, False),
+    }
+
+
+class CodeSigning(AWSProperty):
+    """
+    `CodeSigning <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-codesigning.html>`__
+    """
+
+    props: PropsDictType = {
+        "AwsSignerJobId": (str, False),
+        "CustomCodeSigning": (CustomCodeSigning, False),
+        "StartSigningJobParameter": (StartSigningJobParameter, False),
+    }
+
+
+class S3Location(AWSProperty):
+    """
+    `S3Location <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-stream-s3location.html>`__
+    """
+
+    props: PropsDictType = {
+        "Bucket": (str, False),
+        "Key": (str, False),
+        "Version": (str, False),
+    }
+
+
+class StreamProperty(AWSProperty):
+    """
+    `StreamProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-stream.html>`__
+    """
+
+    props: PropsDictType = {
+        "FileId": (integer, False),
+        "StreamId": (str, False),
+    }
+
+
+class FileLocation(AWSProperty):
+    """
+    `FileLocation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-filelocation.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3Location": (S3Location, False),
+        "Stream": (StreamProperty, False),
+    }
+
+
+class OTAUpdateFile(AWSProperty):
+    """
+    `OTAUpdateFile <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-otaupdate-otaupdatefile.html>`__
+    """
+
+    props: PropsDictType = {
+        "Attributes": (dict, False),
+        "CodeSigning": (CodeSigning, False),
+        "FileLocation": (FileLocation, False),
+        "FileName": (str, False),
+        "FileType": (integer, False),
+        "FileVersion": (str, False),
+    }
+
+
+class OTAUpdate(AWSObject):
+    """
+    `OTAUpdate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iot-otaupdate.html>`__
+    """
+
+    resource_type = "AWS::IoT::OTAUpdate"
+
+    props: PropsDictType = {
+        "AdditionalParameters": (dict, False),
+        "AwsJobAbortConfig": (AwsJobAbortConfig, False),
+        "AwsJobExecutionsRolloutConfig": (AwsJobExecutionsRolloutConfig, False),
+        "AwsJobPresignedUrlConfig": (AwsJobPresignedUrlConfig, False),
+        "AwsJobTimeoutConfig": (AwsJobTimeoutConfig, False),
+        "Description": (str, False),
+        "Files": ([OTAUpdateFile], True),
+        "OtaUpdateId": (str, True),
+        "Protocols": ([str], False),
+        "RoleArn": (str, False),
+        "Tags": (Tags, False),
+        "TargetSelection": (str, False),
+        "Targets": ([str], True),
+    }
+
+
 class Policy(AWSObject):
     """
     `Policy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iot-policy.html>`__
@@ -1064,18 +1305,6 @@ class SoftwarePackage(AWSObject):
         "Description": (str, False),
         "PackageName": (str, False),
         "Tags": (Tags, False),
-    }
-
-
-class S3Location(AWSProperty):
-    """
-    `S3Location <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iot-stream-s3location.html>`__
-    """
-
-    props: PropsDictType = {
-        "Bucket": (str, False),
-        "Key": (str, False),
-        "Version": (str, False),
     }
 
 

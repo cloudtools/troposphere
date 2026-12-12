@@ -1057,7 +1057,7 @@ class QuotaShare(AWSObject):
         "CapacityLimits": ([QuotaShareCapacityLimit], True),
         "JobQueue": (str, True),
         "PreemptionConfiguration": (QuotaSharePreemptionConfiguration, True),
-        "QuotaShareName": (str, True),
+        "QuotaShareName": (str, False),
         "ResourceSharingConfiguration": (QuotaShareResourceSharingConfiguration, True),
         "State": (str, False),
         "Tags": (dict, False),

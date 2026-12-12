@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -681,7 +681,7 @@ class IntentConfirmationSetting(AWSProperty):
         "FailureNextStep": (DialogState, False),
         "FailureResponse": (ResponseSpecification, False),
         "IsActive": (boolean, False),
-        "PromptSpecification": (PromptSpecification, True),
+        "PromptSpecification": (PromptSpecification, False),
     }
 
 
@@ -901,10 +901,10 @@ class WaitAndContinueSpecification(AWSProperty):
     """
 
     props: PropsDictType = {
-        "ContinueResponse": (ResponseSpecification, True),
+        "ContinueResponse": (ResponseSpecification, False),
         "IsActive": (boolean, False),
         "StillWaitingResponse": (StillWaitingResponseSpecification, False),
-        "WaitingResponse": (ResponseSpecification, True),
+        "WaitingResponse": (ResponseSpecification, False),
     }
 
 

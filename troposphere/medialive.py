@@ -2897,6 +2897,16 @@ class Input(AWSObject):
     }
 
 
+class InputDevice(AWSObject):
+    """
+    `InputDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-medialive-inputdevice.html>`__
+    """
+
+    resource_type = "AWS::MediaLive::InputDevice"
+
+    props: PropsDictType = {}
+
+
 class InputWhitelistRule(AWSProperty):
     """
     `InputWhitelistRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputsecuritygroup-inputwhitelistrule.html>`__
@@ -3196,6 +3206,84 @@ class SignalMap(AWSObject):
         "ForceRediscovery": (boolean, False),
         "Name": (str, True),
         "Tags": (dict, False),
+    }
+
+
+class InputDeviceHdSettings(AWSProperty):
+    """
+    `InputDeviceHdSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdevicehdsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "ActiveInput": (str, False),
+        "ConfiguredInput": (str, False),
+        "DeviceState": (str, False),
+        "Framerate": (double, False),
+        "Height": (integer, False),
+        "LatencyMs": (integer, False),
+        "MaxBitrate": (integer, False),
+        "ScanType": (str, False),
+        "Width": (integer, False),
+    }
+
+
+class InputDeviceMediaConnectSettings(AWSProperty):
+    """
+    `InputDeviceMediaConnectSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdevicemediaconnectsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "FlowArn": (str, False),
+        "RoleArn": (str, False),
+        "SecretArn": (str, False),
+        "SourceName": (str, False),
+    }
+
+
+class InputDeviceNetworkSettings(AWSProperty):
+    """
+    `InputDeviceNetworkSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdevicenetworksettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "DnsAddresses": ([str], False),
+        "Gateway": (str, False),
+        "IpAddress": (str, False),
+        "IpScheme": (str, False),
+        "SubnetMask": (str, False),
+    }
+
+
+class InputDeviceUhdAudioChannelPairConfig(AWSProperty):
+    """
+    `InputDeviceUhdAudioChannelPairConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdeviceuhdaudiochannelpairconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Id": (integer, False),
+        "Profile": (str, False),
+    }
+
+
+class InputDeviceUhdSettings(AWSProperty):
+    """
+    `InputDeviceUhdSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdeviceuhdsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "ActiveInput": (str, False),
+        "AudioChannelPairs": ([InputDeviceUhdAudioChannelPairConfig], False),
+        "Codec": (str, False),
+        "ConfiguredInput": (str, False),
+        "DeviceState": (str, False),
+        "Framerate": (double, False),
+        "Height": (integer, False),
+        "InputResolution": (str, False),
+        "LatencyMs": (integer, False),
+        "MaxBitrate": (integer, False),
+        "MediaconnectSettings": (InputDeviceMediaConnectSettings, False),
+        "ScanType": (str, False),
+        "Width": (integer, False),
     }
 
 

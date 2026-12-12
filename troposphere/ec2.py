@@ -1435,6 +1435,16 @@ class IPv4Pool(AWSObject):
     }
 
 
+class IPv6Pool(AWSObject):
+    """
+    `IPv6Pool <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-ipv6pool.html>`__
+    """
+
+    resource_type = "AWS::EC2::IPv6Pool"
+
+    props: PropsDictType = {}
+
+
 class Image(AWSObject):
     """
     `Image <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-image.html>`__
@@ -2308,6 +2318,16 @@ class LaunchTemplate(AWSObject):
     }
 
 
+class LocalGateway(AWSObject):
+    """
+    `LocalGateway <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-localgateway.html>`__
+    """
+
+    resource_type = "AWS::EC2::LocalGateway"
+
+    props: PropsDictType = {}
+
+
 class LocalGatewayRoute(AWSObject):
     """
     `LocalGatewayRoute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-localgatewayroute.html>`__
@@ -3007,6 +3027,31 @@ class SecurityGroupVpcAssociation(AWSObject):
     props: PropsDictType = {
         "GroupId": (str, True),
         "VpcId": (str, True),
+    }
+
+
+class TagsItems(AWSProperty):
+    """
+    `TagsItems <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-snapshot-tagsitems.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, True),
+        "Value": (str, True),
+    }
+
+
+class Snapshot(AWSObject):
+    """
+    `Snapshot <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-snapshot.html>`__
+    """
+
+    resource_type = "AWS::EC2::Snapshot"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Tags": ([TagsItems], False),
+        "VolumeId": (str, True),
     }
 
 
@@ -5006,6 +5051,16 @@ class PeeringAttachmentStatus(AWSProperty):
     props: PropsDictType = {
         "Code": (str, False),
         "Message": (str, False),
+    }
+
+
+class PoolCidrBlock(AWSProperty):
+    """
+    `PoolCidrBlock <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-ipv6pool-poolcidrblock.html>`__
+    """
+
+    props: PropsDictType = {
+        "Cidr": (str, False),
     }
 
 

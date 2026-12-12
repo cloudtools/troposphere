@@ -503,6 +503,40 @@ class AthenaTableReference(AWSProperty):
     }
 
 
+class DatabricksDeltaSharingConnection(AWSProperty):
+    """
+    `DatabricksDeltaSharingConnection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-configuredtable-databricksdeltasharingconnection.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeltaShareEndpoint": (str, True),
+        "ShareName": (str, True),
+    }
+
+
+class DatabricksConnectionType(AWSProperty):
+    """
+    `DatabricksConnectionType <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-configuredtable-databricksconnectiontype.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeltaSharing": (DatabricksDeltaSharingConnection, True),
+    }
+
+
+class DatabricksTableReference(AWSProperty):
+    """
+    `DatabricksTableReference <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-configuredtable-databrickstablereference.html>`__
+    """
+
+    props: PropsDictType = {
+        "ConnectionType": (DatabricksConnectionType, True),
+        "SchemaName": (str, True),
+        "TableName": (str, True),
+        "WorkspaceUrl": (str, True),
+    }
+
+
 class GlueTableReference(AWSProperty):
     """
     `GlueTableReference <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-configuredtable-gluetablereference.html>`__
@@ -558,6 +592,7 @@ class TableReference(AWSProperty):
 
     props: PropsDictType = {
         "Athena": (AthenaTableReference, False),
+        "Databricks": (DatabricksTableReference, False),
         "Glue": (GlueTableReference, False),
         "Snowflake": (SnowflakeTableReference, False),
     }
