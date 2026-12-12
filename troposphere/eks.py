@@ -869,6 +869,18 @@ class Nodegroup(AWSObject):
     }
 
 
+class WorkloadIdentityConfig(AWSProperty):
+    """
+    `WorkloadIdentityConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eks-podidentityassociation-workloadidentityconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
+        "ProviderArn": (str, False),
+        "TemplateArn": (str, False),
+    }
+
+
 class PodIdentityAssociation(AWSObject):
     """
     `PodIdentityAssociation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eks-podidentityassociation.html>`__
@@ -885,6 +897,7 @@ class PodIdentityAssociation(AWSObject):
         "ServiceAccount": (str, True),
         "Tags": (Tags, False),
         "TargetRoleArn": (str, False),
+        "WorkloadIdentityConfig": (WorkloadIdentityConfig, False),
     }
 
 

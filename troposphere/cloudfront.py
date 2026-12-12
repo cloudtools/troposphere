@@ -196,6 +196,16 @@ class ConnectionFunction(AWSObject):
     }
 
 
+class ViewerFallback(AWSProperty):
+    """
+    `ViewerFallback <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-connectiongroup-viewerfallback.html>`__
+    """
+
+    props: PropsDictType = {
+        "DistributionId": (str, True),
+    }
+
+
 class ConnectionGroup(AWSObject):
     """
     `ConnectionGroup <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-connectiongroup.html>`__
@@ -209,6 +219,7 @@ class ConnectionGroup(AWSObject):
         "Ipv6Enabled": (boolean, False),
         "Name": (str, True),
         "Tags": (Tags, False),
+        "ViewerFallback": (ViewerFallback, False),
     }
 
 
@@ -511,6 +522,7 @@ class CustomOriginConfig(AWSProperty):
         "HTTPPort": (validate_network_port, False),
         "HTTPSPort": (validate_network_port, False),
         "IpAddressType": (str, False),
+        "OriginHttpVersion": (str, False),
         "OriginKeepaliveTimeout": (integer, False),
         "OriginMtlsConfig": (OriginMtlsConfig, False),
         "OriginProtocolPolicy": (str, True),
@@ -558,6 +570,7 @@ class VpcOriginConfig(AWSProperty):
     """
 
     props: PropsDictType = {
+        "OriginHttpVersion": (str, False),
         "OriginKeepaliveTimeout": (integer, False),
         "OriginReadTimeout": (integer, False),
         "OwnerAccountId": (str, False),
@@ -846,6 +859,17 @@ class Customizations(AWSProperty):
     }
 
 
+class DomainMapping(AWSProperty):
+    """
+    `DomainMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainmapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "Domain": (str, True),
+        "ServeOn": (str, True),
+    }
+
+
 class ManagedCertificateRequest(AWSProperty):
     """
     `ManagedCertificateRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-managedcertificaterequest.html>`__
@@ -880,10 +904,12 @@ class DistributionTenant(AWSObject):
         "ConnectionGroupId": (str, False),
         "Customizations": (Customizations, False),
         "DistributionId": (str, True),
+        "DomainMappings": ([DomainMapping], False),
         "Domains": ([str], True),
         "Enabled": (boolean, False),
         "ManagedCertificateRequest": (ManagedCertificateRequest, False),
         "Name": (str, True),
+        "OnDomainTakeover": (str, False),
         "Parameters": ([Parameter], False),
         "Tags": (Tags, False),
     }
@@ -1613,7 +1639,10 @@ class DomainResult(AWSProperty):
 
     props: PropsDictType = {
         "Domain": (str, False),
+        "ServeOn": (str, False),
         "Status": (str, False),
+        "StatusReason": (str, False),
+        "StatusReasonCode": (str, False),
     }
 
 

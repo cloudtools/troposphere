@@ -7,7 +7,7 @@
 
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
-from .validators import boolean, double
+from .validators import boolean, double, integer
 
 
 class TagCondition(AWSProperty):
@@ -585,6 +585,19 @@ class AIGuardrailVersion(AWSObject):
     }
 
 
+class AIPromptInferenceConfiguration(AWSProperty):
+    """
+    `AIPromptInferenceConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiprompt-aipromptinferenceconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxTokensToSample": (integer, False),
+        "Temperature": (double, False),
+        "TopK": (integer, False),
+        "TopP": (double, False),
+    }
+
+
 class TextFullAIPromptEditTemplateConfiguration(AWSProperty):
     """
     `TextFullAIPromptEditTemplateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiprompt-textfullaipromptedittemplateconfiguration.html>`__
@@ -619,6 +632,7 @@ class AIPrompt(AWSObject):
         "ApiFormat": (str, True),
         "AssistantId": (str, False),
         "Description": (str, False),
+        "InferenceConfiguration": (AIPromptInferenceConfiguration, False),
         "ModelId": (str, True),
         "Name": (str, False),
         "Tags": (dict, False),

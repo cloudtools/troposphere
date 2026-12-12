@@ -476,6 +476,16 @@ class EventSourceMapping(AWSObject):
     }
 
 
+class AcceleratorConfig(AWSProperty):
+    """
+    `AcceleratorConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-function-acceleratorconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AcceleratorMemorySize": (integer, True),
+    }
+
+
 class LambdaManagedInstancesCapacityProviderConfig(AWSProperty):
     """
     `LambdaManagedInstancesCapacityProviderConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-function-lambdamanagedinstancescapacityproviderconfig.html>`__
@@ -584,6 +594,17 @@ class FileSystemConfig(AWSProperty):
     }
 
 
+class FunctionRuntimeConfig(AWSProperty):
+    """
+    `FunctionRuntimeConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-function-runtimeconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "RuntimeAlias": (str, True),
+        "RuntimeArn": (str, True),
+    }
+
+
 class FunctionScalingConfig(AWSProperty):
     """
     `FunctionScalingConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-version-functionscalingconfig.html>`__
@@ -671,6 +692,7 @@ class Function(AWSObject):
     resource_type = "AWS::Lambda::Function"
 
     props: PropsDictType = {
+        "AcceleratorConfig": (AcceleratorConfig, False),
         "Architectures": ([str], False),
         "CapacityProviderConfig": (CapacityProviderConfig, False),
         "Code": (Code, True),
@@ -695,6 +717,7 @@ class Function(AWSObject):
         "ReservedConcurrentExecutions": (integer, False),
         "Role": (str, True),
         "Runtime": (str, False),
+        "RuntimeConfig": (FunctionRuntimeConfig, False),
         "RuntimeManagementConfig": (RuntimeManagementConfig, False),
         "SnapStart": (SnapStart, False),
         "Tags": (Tags, False),
@@ -881,6 +904,16 @@ class MicrovmImage(AWSObject):
     }
 
 
+class ElasticIpConfiguration(AWSProperty):
+    """
+    `ElasticIpConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-networkconnector-elasticipconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Type": (str, True),
+    }
+
+
 class VpcEgressConfiguration(AWSProperty):
     """
     `VpcEgressConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-networkconnector-vpcegressconfiguration.html>`__
@@ -888,6 +921,7 @@ class VpcEgressConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "AssociatedComputeResourceTypes": ([str], True),
+        "ElasticIpConfiguration": (ElasticIpConfiguration, False),
         "NetworkProtocol": (str, True),
         "SecurityGroupIds": ([str], True),
         "SubnetIds": ([str], True),
@@ -949,6 +983,66 @@ class ResourcePolicy(AWSObject):
     props: PropsDictType = {
         "PolicyDocument": (dict, True),
         "ResourceArn": (str, True),
+    }
+
+
+class ReleaseLifecycle(AWSProperty):
+    """
+    `ReleaseLifecycle <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-runtimealias-releaselifecycle.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeprecationDate": (str, False),
+        "FunctionCreateBlockDate": (str, False),
+        "FunctionUpdateBlockDate": (str, False),
+        "ReleaseState": (str, False),
+    }
+
+
+class Runtime(AWSObject):
+    """
+    `Runtime <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-runtime.html>`__
+    """
+
+    resource_type = "AWS::Lambda::Runtime"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "LicenseInfo": (str, False),
+        "Name": (str, True),
+        "ReleaseLifecycle": (ReleaseLifecycle, False),
+        "Tags": (Tags, False),
+    }
+
+
+class RuntimeAlias(AWSObject):
+    """
+    `RuntimeAlias <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-runtimealias.html>`__
+    """
+
+    resource_type = "AWS::Lambda::RuntimeAlias"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, True),
+        "ReleaseLifecycle": (ReleaseLifecycle, False),
+        "RuntimeName": (str, True),
+        "RuntimeVersion": (str, True),
+    }
+
+
+class RuntimeVersion(AWSObject):
+    """
+    `RuntimeVersion <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-runtimeversion.html>`__
+    """
+
+    resource_type = "AWS::Lambda::RuntimeVersion"
+
+    props: PropsDictType = {
+        "ImageUri": (str, False),
+        "Name": (str, True),
+        "ReleaseNotes": (str, False),
+        "RuntimeName": (str, True),
     }
 
 
@@ -1168,6 +1262,30 @@ class WebFunctionRevision(AWSObject):
         "FunctionName": (str, True),
         "KmsKeyArn": (str, False),
         "ServiceConfig": (ServiceConfig, True),
+    }
+
+
+class Compatibility(AWSProperty):
+    """
+    `Compatibility <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-runtimeversion-compatibility.html>`__
+    """
+
+    props: PropsDictType = {
+        "Architectures": ([str], False),
+        "IntegrationModels": ([str], False),
+        "ManagedInstances": (str, False),
+    }
+
+
+class Platform(AWSProperty):
+    """
+    `Platform <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-runtimeversion-platform.html>`__
+    """
+
+    props: PropsDictType = {
+        "Architecture": (str, True),
+        "Digest": (str, True),
+        "Os": (str, True),
     }
 
 

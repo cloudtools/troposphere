@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -60,6 +60,42 @@ class ApiKey(AWSObject):
     }
 
 
+class JwtAdditionalClaim(AWSProperty):
+    """
+    `JwtAdditionalClaim <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-authorizer-jwtadditionalclaim.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClaimName": (str, True),
+        "ExpectedValues": ([str], False),
+        "Format": (str, True),
+        "Required": (boolean, False),
+    }
+
+
+class JwtIssuer(AWSProperty):
+    """
+    `JwtIssuer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-authorizer-jwtissuer.html>`__
+    """
+
+    props: PropsDictType = {
+        "AdditionalClaims": ([JwtAdditionalClaim], False),
+        "Audiences": ([str], True),
+        "Issuer": (str, True),
+    }
+
+
+class JwtConfiguration(AWSProperty):
+    """
+    `JwtConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-authorizer-jwtconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "DefaultAlgorithms": ([str], True),
+        "Issuers": ([JwtIssuer], True),
+    }
+
+
 class Authorizer(AWSObject):
     """
     `Authorizer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-authorizer.html>`__
@@ -74,6 +110,7 @@ class Authorizer(AWSObject):
         "AuthorizerUri": (str, False),
         "IdentitySource": (str, False),
         "IdentityValidationExpression": (str, False),
+        "JwtConfiguration": (JwtConfiguration, False),
         "Name": (str, True),
         "ProviderARNs": ([str], False),
         "RestApiId": (str, True),

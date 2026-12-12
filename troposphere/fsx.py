@@ -29,6 +29,24 @@ class Backup(AWSObject):
     }
 
 
+class ClusterPeer(AWSObject):
+    """
+    `ClusterPeer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-fsx-clusterpeer.html>`__
+    """
+
+    resource_type = "AWS::FSx::ClusterPeer"
+
+    props: PropsDictType = {
+        "AllowedSvmIds": ([str], False),
+        "AllowedSvmMode": (str, True),
+        "FileSystemId": (str, True),
+        "PassphraseSecretArn": (str, False),
+        "PeerAddresses": ([str], True),
+        "PeerClusterName": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
 class AutoExportPolicy(AWSProperty):
     """
     `AutoExportPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-datarepositoryassociation-autoexportpolicy.html>`__
@@ -506,6 +524,76 @@ class S3AccessPointAttachment(AWSObject):
     }
 
 
+class RetentionRule(AWSProperty):
+    """
+    `RetentionRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-snapmirrorpolicy-retentionrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Count": (integer, True),
+        "CreationSchedule": (str, False),
+        "Label": (str, True),
+    }
+
+
+class SnapmirrorPolicy(AWSObject):
+    """
+    `SnapmirrorPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-fsx-snapmirrorpolicy.html>`__
+    """
+
+    resource_type = "AWS::FSx::SnapmirrorPolicy"
+
+    props: PropsDictType = {
+        "FileSystemId": (str, False),
+        "Name": (str, True),
+        "NetworkCompressionEnabled": (boolean, False),
+        "RetentionRules": ([RetentionRule], False),
+        "SnapshotCopyMode": (str, False),
+        "StorageVirtualMachineId": (str, False),
+        "Tags": (Tags, False),
+        "ThrottleInKbps": (integer, False),
+        "TransferSchedule": (str, False),
+    }
+
+
+class Destination(AWSProperty):
+    """
+    `Destination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-snapmirrorrelationship-destination.html>`__
+    """
+
+    props: PropsDictType = {
+        "Path": (str, False),
+        "VolumeId": (str, True),
+    }
+
+
+class Source(AWSProperty):
+    """
+    `Source <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-snapmirrorrelationship-source.html>`__
+    """
+
+    props: PropsDictType = {
+        "Path": (str, True),
+    }
+
+
+class SnapmirrorRelationship(AWSObject):
+    """
+    `SnapmirrorRelationship <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-fsx-snapmirrorrelationship.html>`__
+    """
+
+    resource_type = "AWS::FSx::SnapmirrorRelationship"
+
+    props: PropsDictType = {
+        "Destination": (Destination, True),
+        "PolicyId": (str, False),
+        "Source": (Source, True),
+        "Tags": (Tags, False),
+        "ThrottleInKbps": (integer, False),
+        "TransferSchedule": (str, False),
+    }
+
+
 class Snapshot(AWSObject):
     """
     `Snapshot <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-fsx-snapshot.html>`__
@@ -517,6 +605,48 @@ class Snapshot(AWSObject):
         "Name": (str, True),
         "Tags": (Tags, False),
         "VolumeId": (str, True),
+    }
+
+
+class SnapshotPolicyRetentionPeriod(AWSProperty):
+    """
+    `SnapshotPolicyRetentionPeriod <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-snapshotpolicy-snapshotpolicyretentionperiod.html>`__
+    """
+
+    props: PropsDictType = {
+        "Type": (str, True),
+        "Value": (integer, False),
+    }
+
+
+class SnapshotPolicySchedule(AWSProperty):
+    """
+    `SnapshotPolicySchedule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-snapshotpolicy-snapshotpolicyschedule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Count": (integer, True),
+        "Name": (str, True),
+        "Prefix": (str, False),
+        "RetentionPeriod": (SnapshotPolicyRetentionPeriod, False),
+        "SnapmirrorLabel": (str, False),
+    }
+
+
+class SnapshotPolicy(AWSObject):
+    """
+    `SnapshotPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-fsx-snapshotpolicy.html>`__
+    """
+
+    resource_type = "AWS::FSx::SnapshotPolicy"
+
+    props: PropsDictType = {
+        "Enabled": (boolean, False),
+        "FileSystemId": (str, False),
+        "Name": (str, True),
+        "Schedules": ([SnapshotPolicySchedule], True),
+        "StorageVirtualMachineId": (str, False),
+        "Tags": (Tags, False),
     }
 
 
@@ -547,6 +677,23 @@ class StorageVirtualMachine(AWSObject):
         "Name": (str, True),
         "RootVolumeSecurityStyle": (str, False),
         "SvmAdminPassword": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class StorageVirtualMachinePeer(AWSObject):
+    """
+    `StorageVirtualMachinePeer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-fsx-storagevirtualmachinepeer.html>`__
+    """
+
+    resource_type = "AWS::FSx::StorageVirtualMachinePeer"
+
+    props: PropsDictType = {
+        "Applications": ([str], True),
+        "PeerClusterName": (str, False),
+        "PeerSvmAlias": (str, False),
+        "PeerSvmName": (str, True),
+        "StorageVirtualMachineId": (str, True),
         "Tags": (Tags, False),
     }
 
@@ -610,6 +757,17 @@ class AggregateConfiguration(AWSProperty):
     props: PropsDictType = {
         "Aggregates": ([str], False),
         "ConstituentsPerAggregate": (integer, False),
+    }
+
+
+class CloneConfiguration(AWSProperty):
+    """
+    `CloneConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-cloneconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ParentVolumeId": (str, True),
+        "SnapshotId": (str, False),
     }
 
 
@@ -680,6 +838,7 @@ class VolumeOntapConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "AggregateConfiguration": (AggregateConfiguration, False),
+        "CloneConfiguration": (CloneConfiguration, False),
         "CopyTagsToBackups": (str, False),
         "JunctionPath": (str, False),
         "OntapVolumeType": (str, False),
@@ -740,4 +899,15 @@ class Volume(AWSObject):
         "OpenZFSConfiguration": (VolumeOpenZFSConfiguration, False),
         "Tags": (Tags, False),
         "VolumeType": (str, False),
+    }
+
+
+class AuthenticationStatus(AWSProperty):
+    """
+    `AuthenticationStatus <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-clusterpeer-authenticationstatus.html>`__
+    """
+
+    props: PropsDictType = {
+        "InUse": (str, False),
+        "State": (str, False),
     }

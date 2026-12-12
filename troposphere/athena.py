@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -133,6 +133,20 @@ class Session(AWSObject):
         "EngineConfiguration": (EngineConfiguration, True),
         "ExecutionRole": (str, False),
         "WorkGroup": (str, True),
+    }
+
+
+class SystemTables(AWSObject):
+    """
+    `SystemTables <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-athena-systemtables.html>`__
+    """
+
+    resource_type = "AWS::Athena::SystemTables"
+
+    props: PropsDictType = {
+        "KmsKeyArn": (str, False),
+        "TableName": (str, True),
+        "Tags": (Tags, False),
     }
 
 

@@ -256,6 +256,7 @@ class GitHubConfiguration(AWSProperty):
     props: PropsDictType = {
         "Owner": (str, True),
         "OwnerType": (str, True),
+        "ReleaseManagementAssociationId": (str, False),
         "RepoId": (str, True),
         "RepoName": (str, True),
     }
@@ -271,6 +272,7 @@ class GitLabConfiguration(AWSProperty):
         "InstanceIdentifier": (str, False),
         "ProjectId": (str, True),
         "ProjectPath": (str, True),
+        "ReleaseManagementAssociationId": (str, False),
     }
 
 

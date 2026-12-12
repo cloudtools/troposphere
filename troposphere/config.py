@@ -245,6 +245,27 @@ class ConformancePackInputParameter(AWSProperty):
     }
 
 
+class ConformancePackScope(AWSProperty):
+    """
+    `ConformancePackScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-scope.html>`__
+    """
+
+    props: PropsDictType = {
+        "TagKey": (str, True),
+        "TagValue": (str, False),
+    }
+
+
+class ConformancePackSource(AWSProperty):
+    """
+    `ConformancePackSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-source.html>`__
+    """
+
+    props: PropsDictType = {
+        "SourceIdentifier": (str, True),
+    }
+
+
 class TemplateSSMDocumentDetails(AWSProperty):
     """
     `TemplateSSMDocumentDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-templatessmdocumentdetails.html>`__
@@ -268,6 +289,8 @@ class ConformancePack(AWSObject):
         "ConformancePackName": (str, True),
         "DeliveryS3Bucket": (str, False),
         "DeliveryS3KeyPrefix": (str, False),
+        "Scope": (ConformancePackScope, False),
+        "Source": (ConformancePackSource, False),
         "Tags": (Tags, False),
         "TemplateBody": (str, False),
         "TemplateS3Uri": (str, False),
@@ -286,6 +309,18 @@ class AzureConnectorConfiguration(AWSProperty):
     }
 
 
+class GcpConnectorConfiguration(AWSProperty):
+    """
+    `GcpConnectorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-connector-gcpconnectorconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "GcpOrganizationId": (str, False),
+        "ServiceAccountEmail": (str, True),
+        "WorkloadIdentityPoolProvider": (str, True),
+    }
+
+
 class ConnectorConfiguration(AWSProperty):
     """
     `ConnectorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-connector-connectorconfiguration.html>`__
@@ -293,6 +328,7 @@ class ConnectorConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Azure": (AzureConnectorConfiguration, False),
+        "Gcp": (GcpConnectorConfiguration, False),
     }
 
 

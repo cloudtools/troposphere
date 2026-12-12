@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -21,6 +21,17 @@ class EncryptionConfiguration(AWSProperty):
     }
 
 
+class TextSearchConfiguration(AWSProperty):
+    """
+    `TextSearchConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-textsearchconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Language": (str, False),
+        "MetadataKey": (str, True),
+    }
+
+
 class MetadataConfiguration(AWSProperty):
     """
     `MetadataConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-metadataconfiguration.html>`__
@@ -28,6 +39,7 @@ class MetadataConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "NonFilterableMetadataKeys": ([str], False),
+        "TextSearchConfigurations": ([TextSearchConfiguration], False),
     }
 
 

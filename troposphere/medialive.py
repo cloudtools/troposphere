@@ -761,9 +761,19 @@ class ArchiveOutputSettings(AWSProperty):
     }
 
 
-class CmafIngestFrameCaptureOutputSettings(AWSProperty):
+class CmafIngestOutputSettings(AWSProperty):
     """
-    `CmafIngestFrameCaptureOutputSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-cmafingestframecaptureoutputsettings.html>`__
+    `CmafIngestOutputSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-cmafingestoutputsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "NameModifier": (str, False),
+    }
+
+
+class FrameCaptureOutputSettings(AWSProperty):
+    """
+    `FrameCaptureOutputSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-framecaptureoutputsettings.html>`__
     """
 
     props: PropsDictType = {
@@ -1042,8 +1052,8 @@ class OutputSettings(AWSProperty):
 
     props: PropsDictType = {
         "ArchiveOutputSettings": (ArchiveOutputSettings, False),
-        "CmafIngestOutputSettings": (CmafIngestFrameCaptureOutputSettings, False),
-        "FrameCaptureOutputSettings": (CmafIngestFrameCaptureOutputSettings, False),
+        "CmafIngestOutputSettings": (CmafIngestOutputSettings, False),
+        "FrameCaptureOutputSettings": (FrameCaptureOutputSettings, False),
         "HlsOutputSettings": (HlsOutputSettings, False),
         "MediaConnectRouterOutputSettings": (MediaConnectRouterOutputSettings, False),
         "MediaPackageOutputSettings": (MediaPackageOutputSettings, False),
@@ -1399,6 +1409,7 @@ class MediaPackageV2GroupSettings(AWSProperty):
     props: PropsDictType = {
         "AdditionalDestinations": ([AdditionalDestinations], False),
         "CaptionLanguageMappings": ([CaptionLanguageMapping], False),
+        "CaptionLanguageSetting": (str, False),
         "Id3Behavior": (str, False),
         "KlvBehavior": (str, False),
         "NielsenId3Behavior": (str, False),

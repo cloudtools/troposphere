@@ -764,6 +764,21 @@ class LogAlarm(AWSObject):
     }
 
 
+class MetricDataQueryDefinition(AWSObject):
+    """
+    `MetricDataQueryDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-metricdataquerydefinition.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::MetricDataQueryDefinition"
+
+    props: PropsDictType = {
+        "Expression": (str, True),
+        "Path": (str, True),
+        "Tags": (Tags, False),
+        "Type": (str, True),
+    }
+
+
 class MetricStreamFilter(AWSProperty):
     """
     `MetricStreamFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-metricstream-metricstreamfilter.html>`__

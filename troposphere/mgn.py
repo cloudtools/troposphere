@@ -192,6 +192,17 @@ class LaunchConfigurationTemplate(AWSObject):
     }
 
 
+class CidrMapping(AWSProperty):
+    """
+    `CidrMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-cidrmapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "OriginalCidr": (str, True),
+        "UpdatedCidr": (str, True),
+    }
+
+
 class SourceS3Configuration(AWSProperty):
     """
     `SourceS3Configuration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-sources3configuration.html>`__
@@ -247,6 +258,7 @@ class NetworkMigrationDefinition(AWSObject):
     resource_type = "AWS::MGN::NetworkMigrationDefinition"
 
     props: PropsDictType = {
+        "CidrMappings": ([CidrMapping], False),
         "Description": (str, False),
         "Name": (str, True),
         "ScopeTags": (dict, False),
@@ -255,6 +267,7 @@ class NetworkMigrationDefinition(AWSObject):
         "TargetDeployment": (str, False),
         "TargetNetwork": (TargetNetwork, True),
         "TargetS3Configuration": (TargetS3Configuration, True),
+        "VpcProvisioningStrategy": (str, False),
     }
 
 

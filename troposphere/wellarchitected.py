@@ -200,6 +200,8 @@ class Workload(AWSObject):
         "Lenses": ([str], True),
         "NonAwsRegions": ([str], False),
         "Notes": (str, False),
+        "PillarPriorities": ([str], False),
+        "ProfileArns": ([str], False),
         "ReviewOwner": (str, False),
         "Tags": ([TagsItems], False),
         "WorkloadName": (str, True),

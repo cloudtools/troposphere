@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -177,9 +177,11 @@ class Certificate(AWSObject):
         "CertificateAuthorityArn": (str, False),
         "CertificateExport": (str, False),
         "CertificateTransparencyLoggingPreference": (str, False),
+        "CertificateUsage": (str, False),
         "DomainName": (str, True),
         "DomainValidationOptions": ([DomainValidationOption], False),
         "KeyAlgorithm": (str, False),
+        "RootHierarchyType": (str, False),
         "SubjectAlternativeNames": ([str], False),
         "Tags": (validate_tags_or_list, False),
         "ValidationMethod": (str, False),

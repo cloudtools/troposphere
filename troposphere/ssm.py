@@ -131,13 +131,48 @@ class AzureConfiguration(AWSProperty):
     }
 
 
+class GcpProject(AWSProperty):
+    """
+    `GcpProject <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-gcpproject.html>`__
+    """
+
+    props: PropsDictType = {
+        "ProjectDisplayName": (str, False),
+        "ProjectId": (str, True),
+    }
+
+
+class GcpConfigurationTargets(AWSProperty):
+    """
+    `GcpConfigurationTargets <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-gcpconfigurationtargets.html>`__
+    """
+
+    props: PropsDictType = {
+        "Projects": ([GcpProject], True),
+    }
+
+
+class GcpConfiguration(AWSProperty):
+    """
+    `GcpConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-gcpconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "OrganizationId": (str, False),
+        "ServiceAccountEmail": (str, True),
+        "Targets": (GcpConfigurationTargets, False),
+        "WorkloadIdentityPoolProvider": (str, True),
+    }
+
+
 class CloudConnectorConfiguration(AWSProperty):
     """
     `CloudConnectorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-cloudconnectorconfiguration.html>`__
     """
 
     props: PropsDictType = {
-        "AzureConfiguration": (AzureConfiguration, True),
+        "AzureConfiguration": (AzureConfiguration, False),
+        "GcpConfiguration": (GcpConfiguration, False),
     }
 
 
