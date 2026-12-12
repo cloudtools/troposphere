@@ -3285,6 +3285,35 @@ class ResourcePolicy(AWSObject):
     }
 
 
+class Instruction(AWSProperty):
+    """
+    `Instruction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrock-retrievalinstruction-instruction.html>`__
+    """
+
+    props: PropsDictType = {
+        "AnswerFormat": (str, False),
+        "AnswerPolicy": (str, False),
+        "Persona": (str, False),
+        "RetrievalGuidance": (str, False),
+    }
+
+
+class RetrievalInstruction(AWSObject):
+    """
+    `RetrievalInstruction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrock-retrievalinstruction.html>`__
+    """
+
+    resource_type = "AWS::Bedrock::RetrievalInstruction"
+
+    props: PropsDictType = {
+        "CustomerEncryptionKeyArn": (str, False),
+        "Description": (str, False),
+        "Instruction": (Instruction, True),
+        "Name": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class Session(AWSObject):
     """
     `Session <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrock-session.html>`__

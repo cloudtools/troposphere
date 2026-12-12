@@ -677,6 +677,29 @@ class NumericalScaleDefinition(AWSProperty):
     }
 
 
+class DimensionRatingScale(AWSProperty):
+    """
+    `DimensionRatingScale <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-dimensionratingscale.html>`__
+    """
+
+    props: PropsDictType = {
+        "Categorical": ([CategoricalScaleDefinition], False),
+        "Numerical": ([NumericalScaleDefinition], False),
+    }
+
+
+class EvaluationDimension(AWSProperty):
+    """
+    `EvaluationDimension <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-evaluationdimension.html>`__
+    """
+
+    props: PropsDictType = {
+        "DimensionInstruction": (str, True),
+        "DimensionName": (str, True),
+        "DimensionRatingScale": (DimensionRatingScale, True),
+    }
+
+
 class RatingScale(AWSProperty):
     """
     `RatingScale <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-ratingscale.html>`__
@@ -684,6 +707,7 @@ class RatingScale(AWSProperty):
 
     props: PropsDictType = {
         "Categorical": ([CategoricalScaleDefinition], False),
+        "MultiDimensional": ([EvaluationDimension], False),
         "Numerical": ([NumericalScaleDefinition], False),
     }
 
@@ -2626,6 +2650,16 @@ class CustomConfigurationInput(AWSProperty):
     }
 
 
+class RecordExpirySpecification(AWSProperty):
+    """
+    `RecordExpirySpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-memory-recordexpiryspecification.html>`__
+    """
+
+    props: PropsDictType = {
+        "RecordExpiryDurationDays": (integer, True),
+    }
+
+
 class CustomMemoryStrategy(AWSProperty):
     """
     `CustomMemoryStrategy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-memory-custommemorystrategy.html>`__
@@ -2639,6 +2673,8 @@ class CustomMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2670,6 +2706,8 @@ class EpisodicMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "ReflectionConfiguration": (EpisodicReflectionConfigurationInput, False),
         "Status": (str, False),
         "StrategyId": (str, False),
@@ -2690,6 +2728,8 @@ class SemanticMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2709,6 +2749,8 @@ class SummaryMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2728,6 +2770,8 @@ class UserPreferenceMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -3588,6 +3632,28 @@ class AuthorizationData(AWSProperty):
     }
 
 
+class ClaimMatchValue(AWSProperty):
+    """
+    `ClaimMatchValue <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentmanager-claimmatchvalue.html>`__
+    """
+
+    props: PropsDictType = {
+        "MatchValueString": (str, False),
+        "MatchValueStringList": ([str], False),
+    }
+
+
+class AuthorizingClaimMatchValue(AWSProperty):
+    """
+    `AuthorizingClaimMatchValue <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentmanager-authorizingclaimmatchvalue.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClaimMatchOperator": (str, True),
+        "ClaimMatchValue": (ClaimMatchValue, True),
+    }
+
+
 class ClientSecretArn(AWSProperty):
     """
     `ClientSecretArn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-clientsecretarn.html>`__
@@ -3621,6 +3687,20 @@ class CoinbaseCdpConfigurationOutput(AWSProperty):
         "WalletSecretArn": (SecretInfo, False),
         "WalletSecretJsonKey": (str, False),
         "WalletSecretSource": (str, False),
+    }
+
+
+class CustomJWTAuthorizer(AWSProperty):
+    """
+    `CustomJWTAuthorizer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentmanager-customjwtauthorizer.html>`__
+    """
+
+    props: PropsDictType = {
+        "AllowedAudience": ([str], False),
+        "AllowedClients": ([str], False),
+        "AllowedScopes": ([str], False),
+        "CustomClaims": ([CustomClaimValidationType], False),
+        "DiscoveryUrl": (str, True),
     }
 
 

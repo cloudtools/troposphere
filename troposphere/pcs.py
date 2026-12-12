@@ -78,7 +78,7 @@ class CustomLaunchTemplate(AWSProperty):
 
     props: PropsDictType = {
         "TemplateId": (str, False),
-        "Version": (str, True),
+        "Version": (str, False),
     }
 
 

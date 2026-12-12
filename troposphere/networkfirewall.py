@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -59,6 +59,37 @@ class AvailabilityZoneMapping(AWSProperty):
     }
 
 
+class NatGatewayMapping(AWSProperty):
+    """
+    `NatGatewayMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaymapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "NatGatewayId": (str, True),
+    }
+
+
+class ListenerProperty(AWSProperty):
+    """
+    `ListenerProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-listenerproperty.html>`__
+    """
+
+    props: PropsDictType = {
+        "Port": (integer, False),
+        "Type": (str, False),
+    }
+
+
+class ProxySettings(AWSProperty):
+    """
+    `ProxySettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-proxysettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "ListenerProperties": ([ListenerProperty], False),
+    }
+
+
 class SubnetMapping(AWSProperty):
     """
     `SubnetMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-vpcendpointassociation-subnetmapping.html>`__
@@ -67,6 +98,17 @@ class SubnetMapping(AWSProperty):
     props: PropsDictType = {
         "IPAddressType": (str, False),
         "SubnetId": (str, True),
+    }
+
+
+class VpcEndpoint(AWSProperty):
+    """
+    `VpcEndpoint <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-vpcendpoint.html>`__
+    """
+
+    props: PropsDictType = {
+        "SubnetMappings": ([SubnetMapping], False),
+        "VpcId": (str, False),
     }
 
 
@@ -86,10 +128,14 @@ class Firewall(AWSObject):
         "FirewallName": (str, True),
         "FirewallPolicyArn": (str, True),
         "FirewallPolicyChangeProtection": (boolean, False),
+        "NatGatewayMappings": ([NatGatewayMapping], False),
+        "NoSourcePreservation": (boolean, False),
+        "ProxySettings": (ProxySettings, False),
         "SubnetChangeProtection": (boolean, False),
         "SubnetMappings": ([SubnetMapping], False),
         "Tags": (Tags, False),
         "TransitGatewayId": (str, False),
+        "VpcEndpoint": (VpcEndpoint, False),
         "VpcId": (str, False),
     }
 

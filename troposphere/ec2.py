@@ -452,6 +452,21 @@ class DHCPOptions(AWSObject):
     }
 
 
+class DeclarativePoliciesReport(AWSObject):
+    """
+    `DeclarativePoliciesReport <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-declarativepoliciesreport.html>`__
+    """
+
+    resource_type = "AWS::EC2::DeclarativePoliciesReport"
+
+    props: PropsDictType = {
+        "S3Bucket": (str, True),
+        "S3Prefix": (str, False),
+        "Tags": (Tags, False),
+        "TargetId": (str, True),
+    }
+
+
 class EBSBlockDevice(AWSProperty):
     """
     `EBSBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-ebs.html>`__
@@ -975,6 +990,32 @@ class EnclaveCertificateIamRoleAssociation(AWSObject):
     props: PropsDictType = {
         "CertificateArn": (str, True),
         "RoleArn": (str, True),
+    }
+
+
+class S3ExportLocation(AWSProperty):
+    """
+    `S3ExportLocation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-exportimagetask-s3exportlocation.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3Bucket": (str, True),
+        "S3Prefix": (str, False),
+    }
+
+
+class ExportImageTask(AWSObject):
+    """
+    `ExportImageTask <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-exportimagetask.html>`__
+    """
+
+    resource_type = "AWS::EC2::ExportImageTask"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "ImageId": (str, True),
+        "S3ExportLocation": (S3ExportLocation, True),
+        "Tags": (Tags, False),
     }
 
 
@@ -3591,6 +3632,33 @@ class TransitGatewayAttachment(AWSObject):
         "Tags": (validate_tags_or_list, False),
         "TransitGatewayId": (str, True),
         "VpcId": (str, True),
+    }
+
+
+class NatRule(AWSProperty):
+    """
+    `NatRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-transitgatewayattachmentnatconfiguration-natrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "MatchSourceCidr": (str, True),
+        "NatCidr": (str, True),
+        "RuleNumber": (integer, True),
+    }
+
+
+class TransitGatewayAttachmentNatConfiguration(AWSObject):
+    """
+    `TransitGatewayAttachmentNatConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-transitgatewayattachmentnatconfiguration.html>`__
+    """
+
+    resource_type = "AWS::EC2::TransitGatewayAttachmentNatConfiguration"
+
+    props: PropsDictType = {
+        "NatGatewayRules": ([NatRule], True),
+        "NatGatewaySupport": (str, True),
+        "NatSystemRouteSupport": (str, False),
+        "TransitGatewayAttachmentId": (str, True),
     }
 
 

@@ -912,6 +912,7 @@ class Attributes(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AutoMuteAgentOnHold": (boolean, False),
         "AutoResolveBestVoices": (boolean, False),
         "ContactLens": (boolean, False),
         "ContactflowLogs": (boolean, False),

@@ -17,6 +17,28 @@ from .validators.cloudwatch import (
 )
 
 
+class AlarmTagsPropagation(AWSProperty):
+    """
+    `AlarmTagsPropagation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-logalarm-alarmtagspropagation.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
+        "ExcludedTagKeys": ([str], False),
+        "IncludedTagKeys": ([str], False),
+    }
+
+
+class ActionConfiguration(AWSProperty):
+    """
+    `ActionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-logalarm-actionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AlarmTagsPropagation": (AlarmTagsPropagation, False),
+    }
+
+
 class AlarmPromQLCriteria(AWSProperty):
     """
     `AlarmPromQLCriteria <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-alarmpromqlcriteria.html>`__
@@ -131,6 +153,7 @@ class Alarm(AWSObject):
     resource_type = "AWS::CloudWatch::Alarm"
 
     props: PropsDictType = {
+        "ActionConfiguration": (ActionConfiguration, False),
         "ActionsEnabled": (boolean, False),
         "AlarmActions": ([str], False),
         "AlarmDescription": (str, False),
@@ -296,6 +319,7 @@ class CompositeAlarm(AWSObject):
     resource_type = "AWS::CloudWatch::CompositeAlarm"
 
     props: PropsDictType = {
+        "ActionConfiguration": (ActionConfiguration, False),
         "ActionsEnabled": (boolean, False),
         "ActionsSuppressor": (str, False),
         "ActionsSuppressorExtensionPeriod": (integer, False),
@@ -426,6 +450,7 @@ class LogAlarm(AWSObject):
     resource_type = "AWS::CloudWatch::LogAlarm"
 
     props: PropsDictType = {
+        "ActionConfiguration": (ActionConfiguration, False),
         "ActionLogLineCount": (integer, False),
         "ActionLogLineRoleArn": (str, False),
         "ActionsEnabled": (boolean, False),
