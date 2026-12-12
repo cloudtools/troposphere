@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -8,6 +8,20 @@
 
 from . import AWSObject, AWSProperty, PropsDictType
 from .validators import boolean, double, integer
+
+
+class ActionTarget(AWSObject):
+    """
+    `ActionTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityhub-actiontarget.html>`__
+    """
+
+    resource_type = "AWS::SecurityHub::ActionTarget"
+
+    props: PropsDictType = {
+        "Description": (str, True),
+        "Id": (str, True),
+        "Name": (str, True),
+    }
 
 
 class AggregatorV2(AWSObject):

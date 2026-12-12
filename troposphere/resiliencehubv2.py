@@ -95,6 +95,16 @@ class AssociatedSystem(AWSProperty):
     }
 
 
+class DevOpsAgentConfiguration(AWSProperty):
+    """
+    `DevOpsAgentConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resiliencehubv2-service-devopsagentconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AgentSpaceArn": (str, True),
+    }
+
+
 class EksLabelSelectorRequirement(AWSProperty):
     """
     `EksLabelSelectorRequirement <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resiliencehubv2-service-ekslabelselectorrequirement.html>`__
@@ -230,6 +240,7 @@ class Service(AWSObject):
         "AssociatedSystems": ([AssociatedSystem], False),
         "DependencyDiscovery": (str, False),
         "Description": (str, False),
+        "DevOpsAgentConfiguration": (DevOpsAgentConfiguration, False),
         "InputSources": ([InputSourceDefinition], False),
         "KmsKeyId": (str, False),
         "Name": (str, True),

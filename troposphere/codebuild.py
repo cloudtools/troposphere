@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -277,6 +277,7 @@ class BatchRestrictions(AWSProperty):
 
     props: PropsDictType = {
         "ComputeTypesAllowed": ([str], False),
+        "FleetsAllowed": ([str], False),
         "MaximumBuildsAllowed": (integer, False),
     }
 

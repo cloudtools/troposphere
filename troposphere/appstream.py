@@ -432,6 +432,7 @@ class Stack(AWSObject):
         "FeedbackURL": (str, False),
         "Name": (str, False),
         "RedirectURL": (str, False),
+        "StorageConnectorAuthentication": (str, False),
         "StorageConnectors": ([StorageConnector], False),
         "StreamingExperienceSettings": (StreamingExperienceSettings, False),
         "Tags": (validate_tags_or_list, False),

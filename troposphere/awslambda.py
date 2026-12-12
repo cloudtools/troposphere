@@ -887,6 +887,7 @@ class VpcEgressConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "AssociatedComputeResourceTypes": ([str], True),
+        "ElasticIpConfiguration": (dict, False),
         "NetworkProtocol": (str, True),
         "SecurityGroupIds": ([str], True),
         "SubnetIds": ([str], True),

@@ -1228,6 +1228,7 @@ class ClusterInstanceGroup(AWSProperty):
         "CurrentCount": (integer, False),
         "ExecutionRole": (str, True),
         "ImageId": (str, False),
+        "ImageReleaseVersion": (str, False),
         "InstanceCount": (integer, True),
         "InstanceGroupName": (str, True),
         "InstanceRequirements": (InstanceRequirements, False),
@@ -1448,6 +1449,85 @@ class CodeRepository(AWSObject):
     props: PropsDictType = {
         "CodeRepositoryName": (str, False),
         "GitConfig": (GitConfig, True),
+        "Tags": (Tags, False),
+    }
+
+
+class AcceleratorPartitionConfig(AWSProperty):
+    """
+    `AcceleratorPartitionConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-computequota-acceleratorpartitionconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Count": (integer, True),
+        "Type": (str, True),
+    }
+
+
+class ComputeQuotaResourceConfig(AWSProperty):
+    """
+    `ComputeQuotaResourceConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-computequota-computequotaresourceconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AcceleratorPartition": (AcceleratorPartitionConfig, False),
+        "Accelerators": (integer, False),
+        "Count": (integer, False),
+        "InstanceType": (str, True),
+        "MemoryInGiB": (double, False),
+        "VCpu": (double, False),
+    }
+
+
+class ResourceSharingConfig(AWSProperty):
+    """
+    `ResourceSharingConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-computequota-resourcesharingconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AbsoluteBorrowLimits": ([ComputeQuotaResourceConfig], False),
+        "BorrowLimit": (integer, False),
+        "Strategy": (str, True),
+    }
+
+
+class ComputeQuotaConfig(AWSProperty):
+    """
+    `ComputeQuotaConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-computequota-computequotaconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ComputeQuotaResources": ([ComputeQuotaResourceConfig], False),
+        "PreemptTeamTasks": (str, False),
+        "ResourceSharingConfig": (ResourceSharingConfig, False),
+    }
+
+
+class ComputeQuotaTarget(AWSProperty):
+    """
+    `ComputeQuotaTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-computequota-computequotatarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "FairShareWeight": (integer, False),
+        "TeamName": (str, True),
+    }
+
+
+class ComputeQuota(AWSObject):
+    """
+    `ComputeQuota <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sagemaker-computequota.html>`__
+    """
+
+    resource_type = "AWS::SageMaker::ComputeQuota"
+
+    props: PropsDictType = {
+        "ActivationState": (str, False),
+        "ClusterArn": (str, True),
+        "ComputeQuotaConfig": (ComputeQuotaConfig, True),
+        "ComputeQuotaTarget": (ComputeQuotaTarget, True),
+        "Description": (str, False),
+        "Name": (str, True),
         "Tags": (Tags, False),
     }
 

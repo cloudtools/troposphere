@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -301,6 +301,7 @@ class ReplicaSpecification(AWSProperty):
     props: PropsDictType = {
         "ContributorInsightsSpecification": (ContributorInsightsSpecification, False),
         "DeletionProtectionEnabled": (boolean, False),
+        "DisassociationProtectionEnabled": (boolean, False),
         "GlobalSecondaryIndexes": ([ReplicaGlobalSecondaryIndexSpecification], False),
         "GlobalTableSettingsReplicationMode": (str, False),
         "KinesisStreamSpecification": (KinesisStreamSpecification, False),
@@ -400,6 +401,7 @@ class GlobalTable(AWSObject):
         "SSESpecification": (GlobalTableSSESpecification, False),
         "StreamSpecification": (StreamSpecification, False),
         "TableName": (str, False),
+        "TableType": (str, False),
         "TimeToLiveSpecification": (TimeToLiveSpecification, False),
         "VectorIndexes": ([VectorIndex], False),
         "WarmThroughput": (WarmThroughput, False),

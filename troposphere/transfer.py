@@ -162,7 +162,9 @@ class HostKey(AWSObject):
     props: PropsDictType = {
         "Description": (str, False),
         "HostKeyBody": (str, False),
+        "KmsKey": (str, False),
         "ServerId": (str, True),
+        "StorageType": (str, False),
         "Tags": (Tags, False),
     }
 

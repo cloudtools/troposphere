@@ -141,6 +141,7 @@ class Lambdas(AWSProperty):
         "Arn": (str, False),
         "CrossAccountRole": (str, False),
         "ExternalId": (str, False),
+        "Payload": (str, False),
     }
 
 
