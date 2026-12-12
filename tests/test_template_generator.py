@@ -43,6 +43,23 @@ class TestTemplateGenerator(unittest.TestCase):
         self.assertEqual("Foo", context.exception.resource)
         self.assertEqual("Some::Unknown::Type", context.exception.resource_type)
 
+    def test_update_replace_policy(self):
+        resources = {
+            "Archive": {
+                "Type": "AWS::S3::Bucket",
+                "DeletionPolicy": "Delete",
+                "UpdateReplacePolicy": "Retain",
+            },
+            "Data": {
+                "Type": "AWS::EC2::Volume",
+                "Properties": {"AvailabilityZone": "us-east-1a", "Size": 10},
+                "UpdateReplacePolicy": "Snapshot",
+            },
+            "Logs": {"Type": "AWS::S3::Bucket", "DeletionPolicy": "Retain"},
+        }
+        generated = TemplateGenerator({"Resources": resources}).to_dict()
+        self.assertDictEqual(resources, generated["Resources"])
+
     def test_custom_resource_override(self):
         """
         Ensures that a custom member can be defined.
