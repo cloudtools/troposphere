@@ -496,6 +496,29 @@ class AzureProviderConfiguration(AWSProperty):
     }
 
 
+class GcpScopeConfiguration(AWSProperty):
+    """
+    `GcpScopeConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpscopeconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ScopeType": (str, True),
+        "ScopeValues": ([str], False),
+    }
+
+
+class GcpProviderConfiguration(AWSProperty):
+    """
+    `GcpProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpproviderconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AWSConfigConnectorArn": (str, True),
+        "GCPRegions": ([str], True),
+        "ScopeConfiguration": (GcpScopeConfiguration, True),
+    }
+
+
 class JiraCloudProviderConfiguration(AWSProperty):
     """
     `JiraCloudProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-jiracloudproviderconfiguration.html>`__
@@ -524,6 +547,7 @@ class Provider(AWSProperty):
 
     props: PropsDictType = {
         "Azure": (AzureProviderConfiguration, False),
+        "GCP": (GcpProviderConfiguration, False),
         "JiraCloud": (JiraCloudProviderConfiguration, False),
         "ServiceNow": (ServiceNowProviderConfiguration, False),
     }

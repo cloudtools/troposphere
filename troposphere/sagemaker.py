@@ -2273,6 +2273,17 @@ class AsyncInferenceConfig(AWSProperty):
     }
 
 
+class CrossRegionTrafficConfig(AWSProperty):
+    """
+    `CrossRegionTrafficConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-endpointconfig-crossregiontrafficconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxCrossRegionPercentPerEndpoint": (integer, True),
+        "MaxInvocationsPerSecondPerInstance": (integer, True),
+    }
+
+
 class DataCaptureConfig(AWSProperty):
     """
     `DataCaptureConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-transformjob-datacaptureconfig.html>`__
@@ -2504,6 +2515,7 @@ class EndpointConfig(AWSObject):
 
     props: PropsDictType = {
         "AsyncInferenceConfig": (AsyncInferenceConfig, False),
+        "CrossRegionTrafficConfig": (CrossRegionTrafficConfig, False),
         "DataCaptureConfig": (DataCaptureConfig, False),
         "EnableNetworkIsolation": (boolean, False),
         "EndpointConfigName": (str, False),
@@ -2515,6 +2527,19 @@ class EndpointConfig(AWSObject):
         "ShadowProductionVariants": ([ProductionVariant], False),
         "Tags": (Tags, False),
         "VpcConfig": (VpcConfig, False),
+    }
+
+
+class EndpointPolicy(AWSObject):
+    """
+    `EndpointPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sagemaker-endpointpolicy.html>`__
+    """
+
+    resource_type = "AWS::SageMaker::EndpointPolicy"
+
+    props: PropsDictType = {
+        "EndpointArn": (str, True),
+        "PolicyDocument": (dict, True),
     }
 
 
@@ -2530,6 +2555,22 @@ class Experiment(AWSObject):
         "DisplayName": (str, False),
         "ExperimentName": (str, True),
         "Tags": ([TagsItems], False),
+    }
+
+
+class Extension(AWSObject):
+    """
+    `Extension <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sagemaker-extension.html>`__
+    """
+
+    resource_type = "AWS::SageMaker::Extension"
+
+    props: PropsDictType = {
+        "ClusterArn": (str, True),
+        "ConfigurationValues": (str, False),
+        "ExtensionName": (str, True),
+        "ExtensionVersion": (str, False),
+        "Tags": (Tags, False),
     }
 
 
@@ -3454,6 +3495,88 @@ class InferenceExperiment(AWSObject):
         "StatusReason": (str, False),
         "Tags": (Tags, False),
         "Type": (str, True),
+    }
+
+
+class Destination(AWSProperty):
+    """
+    `Destination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-inferencerouter-destination.html>`__
+    """
+
+    props: PropsDictType = {
+        "ResourceArn": (str, True),
+    }
+
+
+class InferenceRouterAsyncInferenceClientConfig(AWSProperty):
+    """
+    `InferenceRouterAsyncInferenceClientConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-inferencerouter-asyncinferenceclientconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxTimeInBacklogSeconds": (integer, False),
+    }
+
+
+class InferenceRouterAsyncInferenceNotificationConfig(AWSProperty):
+    """
+    `InferenceRouterAsyncInferenceNotificationConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-inferencerouter-asyncinferencenotificationconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ErrorTopic": (str, False),
+        "SuccessTopic": (str, False),
+    }
+
+
+class InferenceRouterAsyncInferenceOutputConfig(AWSProperty):
+    """
+    `InferenceRouterAsyncInferenceOutputConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-inferencerouter-asyncinferenceoutputconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "KmsKeyId": (str, False),
+        "NotificationConfig": (InferenceRouterAsyncInferenceNotificationConfig, False),
+        "S3FailurePath": (str, True),
+        "S3OutputPath": (str, True),
+    }
+
+
+class InferenceRouterAsyncInferenceConfig(AWSProperty):
+    """
+    `InferenceRouterAsyncInferenceConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-inferencerouter-asyncinferenceconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClientConfig": (InferenceRouterAsyncInferenceClientConfig, False),
+        "OutputConfig": (InferenceRouterAsyncInferenceOutputConfig, True),
+    }
+
+
+class RoutingTarget(AWSProperty):
+    """
+    `RoutingTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-inferencerouter-routingtarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "AsyncInferenceConfig": (InferenceRouterAsyncInferenceConfig, False),
+        "Destinations": ([Destination], True),
+        "Name": (str, True),
+        "RoutingPreference": (str, False),
+    }
+
+
+class InferenceRouter(AWSObject):
+    """
+    `InferenceRouter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-sagemaker-inferencerouter.html>`__
+    """
+
+    resource_type = "AWS::SageMaker::InferenceRouter"
+
+    props: PropsDictType = {
+        "InferenceRouterName": (str, False),
+        "RoutingTargets": ([RoutingTarget], True),
+        "Tags": (Tags, False),
     }
 
 
@@ -5788,6 +5911,17 @@ class EndpointMetadata(AWSProperty):
         "EndpointConfigName": (str, False),
         "EndpointName": (str, True),
         "EndpointStatus": (str, False),
+    }
+
+
+class ExtensionNodeSummary(AWSProperty):
+    """
+    `ExtensionNodeSummary <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-extension-extensionnodesummary.html>`__
+    """
+
+    props: PropsDictType = {
+        "ActiveCount": (integer, True),
+        "TotalCount": (integer, True),
     }
 
 

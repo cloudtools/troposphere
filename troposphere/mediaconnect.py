@@ -546,6 +546,49 @@ class NdiSourceSettings(AWSProperty):
     }
 
 
+class RtmpPushDetails(AWSProperty):
+    """
+    `RtmpPushDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-flowsource-rtmppushdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "ApplicationName": (str, True),
+        "StreamName": (str, True),
+    }
+
+
+class ManualRtmpPushNamingConfiguration(AWSProperty):
+    """
+    `ManualRtmpPushNamingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-manualrtmppushnamingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ApplicationName": (str, True),
+        "StreamName": (str, True),
+    }
+
+
+class RtmpPushNamingConfiguration(AWSProperty):
+    """
+    `RtmpPushNamingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-rtmppushnamingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Automatic": (dict, False),
+        "Manual": (ManualRtmpPushNamingConfiguration, False),
+    }
+
+
+class RtmpPushSettings(AWSProperty):
+    """
+    `RtmpPushSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-flowsource-rtmppushsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "NamingConfiguration": (RtmpPushNamingConfiguration, True),
+    }
+
+
 class Source(AWSProperty):
     """
     `Source <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-flow-source.html>`__
@@ -568,6 +611,8 @@ class Source(AWSProperty):
         "Protocol": (str, False),
         "RouterIntegrationState": (str, False),
         "RouterIntegrationTransitDecryption": (FlowTransitEncryption, False),
+        "RtmpPushDetails": (RtmpPushDetails, False),
+        "RtmpPushSettings": (RtmpPushSettings, False),
         "SourceArn": (str, False),
         "SourceIngestPort": (str, False),
         "SourceListenerAddress": (str, False),
@@ -737,6 +782,39 @@ class FlowOutputEncryption(AWSProperty):
     }
 
 
+class TlsEncryptionConfiguration(AWSProperty):
+    """
+    `TlsEncryptionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-tlsencryptionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Public": (dict, True),
+    }
+
+
+class TlsEncryption(AWSProperty):
+    """
+    `TlsEncryption <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-tlsencryption.html>`__
+    """
+
+    props: PropsDictType = {
+        "EncryptionConfiguration": (TlsEncryptionConfiguration, True),
+        "EncryptionType": (str, False),
+    }
+
+
+class FlowOutputRtmpPushSettings(AWSProperty):
+    """
+    `FlowOutputRtmpPushSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-flowoutput-rtmppushsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "ApplicationName": (str, True),
+        "StreamName": (str, True),
+        "TlsEncryption": (TlsEncryption, False),
+    }
+
+
 class DestinationConfiguration(AWSProperty):
     """
     `DestinationConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-flowoutput-destinationconfiguration.html>`__
@@ -800,6 +878,7 @@ class FlowOutput(AWSObject):
         "RemoteId": (str, False),
         "RouterIntegrationState": (str, False),
         "RouterIntegrationTransitEncryption": (FlowTransitEncryption, False),
+        "RtmpPushSettings": (FlowOutputRtmpPushSettings, False),
         "SmoothingLatency": (integer, False),
         "StreamId": (str, False),
         "Tags": (Tags, False),
@@ -825,6 +904,7 @@ class FlowSource(AWSObject):
         "MinLatency": (integer, False),
         "Name": (str, True),
         "Protocol": (str, False),
+        "RtmpPushSettings": (RtmpPushSettings, False),
         "SourceListenerAddress": (str, False),
         "SourceListenerPort": (integer, False),
         "StreamId": (str, False),
@@ -1018,6 +1098,18 @@ class RistRouterInputConfiguration(AWSProperty):
     }
 
 
+class RtmpPushRouterInputConfiguration(AWSProperty):
+    """
+    `RtmpPushRouterInputConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-rtmppushrouterinputconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "NamingConfiguration": (RtmpPushNamingConfiguration, True),
+        "NamingType": (str, False),
+        "Port": (integer, True),
+    }
+
+
 class RtpRouterInputConfiguration(AWSProperty):
     """
     `RtpRouterInputConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-rtprouterinputconfiguration.html>`__
@@ -1072,6 +1164,7 @@ class FailoverRouterInputProtocolConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Rist": (RistRouterInputConfiguration, False),
+        "RtmpPush": (RtmpPushRouterInputConfiguration, False),
         "Rtp": (RtpRouterInputConfiguration, False),
         "SrtCaller": (SrtCallerRouterInputConfiguration, False),
         "SrtListener": (SrtListenerRouterInputConfiguration, False),
@@ -1149,6 +1242,8 @@ class MergeRouterInputProtocolConfiguration(AWSProperty):
     props: PropsDictType = {
         "Rist": (RistRouterInputConfiguration, False),
         "Rtp": (RtpRouterInputConfiguration, False),
+        "SrtCaller": (SrtCallerRouterInputConfiguration, False),
+        "SrtListener": (SrtListenerRouterInputConfiguration, False),
     }
 
 
@@ -1171,6 +1266,7 @@ class RouterInputProtocolConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Rist": (RistRouterInputConfiguration, False),
+        "RtmpPush": (RtmpPushRouterInputConfiguration, False),
         "Rtp": (RtpRouterInputConfiguration, False),
         "SrtCaller": (SrtCallerRouterInputConfiguration, False),
         "SrtListener": (SrtListenerRouterInputConfiguration, False),
@@ -1365,27 +1461,6 @@ class RistRouterOutputConfiguration(AWSProperty):
     props: PropsDictType = {
         "DestinationAddress": (str, True),
         "DestinationPort": (integer, True),
-    }
-
-
-class TlsEncryptionConfiguration(AWSProperty):
-    """
-    `TlsEncryptionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-tlsencryptionconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "Public": (dict, True),
-    }
-
-
-class TlsEncryption(AWSProperty):
-    """
-    `TlsEncryption <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-tlsencryption.html>`__
-    """
-
-    props: PropsDictType = {
-        "EncryptionConfiguration": (TlsEncryptionConfiguration, True),
-        "EncryptionType": (str, False),
     }
 
 
@@ -1693,6 +1768,60 @@ class DestinationEndpointAssociatedResourceDetails(AWSProperty):
     }
 
 
+class RtmpPushStreamDetails(AWSProperty):
+    """
+    `RtmpPushStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-rtmppushstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "ApplicationName": (str, True),
+        "StreamName": (str, True),
+    }
+
+
+class FailoverRouterInputIndexedStreamDetails(AWSProperty):
+    """
+    `FailoverRouterInputIndexedStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "RtmpPush": (RtmpPushStreamDetails, False),
+        "SourceIndex": (integer, True),
+    }
+
+
+class FailoverRouterInputStreamDetails(AWSProperty):
+    """
+    `FailoverRouterInputStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-failoverrouterinputstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "SourceIndexOneStreamDetails": (FailoverRouterInputIndexedStreamDetails, True),
+        "SourceIndexZeroStreamDetails": (FailoverRouterInputIndexedStreamDetails, True),
+    }
+
+
+class MergeRouterInputIndexedStreamDetails(AWSProperty):
+    """
+    `MergeRouterInputIndexedStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-mergerouterinputindexedstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "SourceIndex": (integer, True),
+    }
+
+
+class MergeRouterInputStreamDetails(AWSProperty):
+    """
+    `MergeRouterInputStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-mergerouterinputstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "SourceIndexOneStreamDetails": (MergeRouterInputIndexedStreamDetails, True),
+        "SourceIndexZeroStreamDetails": (MergeRouterInputIndexedStreamDetails, True),
+    }
+
+
 class ResourceSpecification(AWSProperty):
     """
     `ResourceSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-reservation-resourcespecification.html>`__
@@ -1701,6 +1830,31 @@ class ResourceSpecification(AWSProperty):
     props: PropsDictType = {
         "ReservedBitrate": (integer, False),
         "ResourceType": (str, True),
+    }
+
+
+class StandardRouterInputStreamDetails(AWSProperty):
+    """
+    `StandardRouterInputStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-standardrouterinputstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "RtmpPush": (RtmpPushStreamDetails, False),
+    }
+
+
+class RouterInputStreamDetails(AWSProperty):
+    """
+    `RouterInputStreamDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routerinput-routerinputstreamdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "DestinationEndpoint": (dict, False),
+        "Failover": (FailoverRouterInputStreamDetails, False),
+        "MediaConnectFlow": (dict, False),
+        "MediaLiveChannel": (dict, False),
+        "Merge": (MergeRouterInputStreamDetails, False),
+        "Standard": (StandardRouterInputStreamDetails, False),
     }
 
 

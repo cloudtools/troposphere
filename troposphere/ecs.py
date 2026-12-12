@@ -1214,6 +1214,16 @@ class ForceNewDeployment(AWSProperty):
     }
 
 
+class GatewayConnectorDeregistrationDelay(AWSProperty):
+    """
+    `GatewayConnectorDeregistrationDelay <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnectorderegistrationdelay.html>`__
+    """
+
+    props: PropsDictType = {
+        "TimeoutSeconds": (integer, False),
+    }
+
+
 class GatewayConnectorFilters(AWSProperty):
     """
     `GatewayConnectorFilters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnectorfilters.html>`__
@@ -1258,6 +1268,7 @@ class GatewayConnector(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DeregistrationDelay": (GatewayConnectorDeregistrationDelay, False),
         "Filters": (GatewayConnectorFilters, False),
         "HealthCheck": (GatewayConnectorHealthCheck, False),
         "PortName": (str, True),
@@ -1777,6 +1788,17 @@ class RuntimePlatform(AWSProperty):
         validate_runtime_platform(self)
 
 
+class TrustedExecutionConfiguration(AWSProperty):
+    """
+    `TrustedExecutionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-taskdefinition-trustedexecutionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AttestationPolicy": (str, False),
+        "IsolationMode": (str, True),
+    }
+
+
 class TaskDefinition(AWSObject):
     """
     `TaskDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecs-taskdefinition.html>`__
@@ -1801,6 +1823,7 @@ class TaskDefinition(AWSObject):
         "RuntimePlatform": (RuntimePlatform, False),
         "Tags": (Tags, False),
         "TaskRoleArn": (str, False),
+        "TrustedExecutionConfiguration": (TrustedExecutionConfiguration, False),
         "Volumes": ([Volume], False),
     }
 

@@ -1622,6 +1622,48 @@ class BucketsAndRegions(AWSProperty):
     }
 
 
+class CostAndUsageReportsSelectionCriteria(AWSProperty):
+    """
+    `CostAndUsageReportsSelectionCriteria <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-storagelens-costandusagereportsselectioncriteria.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxDepth": (integer, False),
+        "MinDepth": (integer, False),
+    }
+
+
+class CostAndUsageReportsPrefixLevel(AWSProperty):
+    """
+    `CostAndUsageReportsPrefixLevel <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-storagelens-costandusagereportsprefixlevel.html>`__
+    """
+
+    props: PropsDictType = {
+        "IsEnabled": (boolean, True),
+        "SelectionCriteria": (CostAndUsageReportsSelectionCriteria, False),
+    }
+
+
+class CostAndUsageReportsPublish(AWSProperty):
+    """
+    `CostAndUsageReportsPublish <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-storagelens-costandusagereportspublish.html>`__
+    """
+
+    props: PropsDictType = {
+        "PrefixLevel": (CostAndUsageReportsPrefixLevel, False),
+    }
+
+
+class IntAccessTiers(AWSProperty):
+    """
+    `IntAccessTiers <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-storagelens-intaccesstiers.html>`__
+    """
+
+    props: PropsDictType = {
+        "IsEnabled": (boolean, False),
+    }
+
+
 class CloudWatchMetrics(AWSProperty):
     """
     `CloudWatchMetrics <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-storagelens-cloudwatchmetrics.html>`__
@@ -1710,11 +1752,13 @@ class StorageLensConfiguration(AWSProperty):
     props: PropsDictType = {
         "AccountLevel": (AccountLevel, True),
         "AwsOrg": (AwsOrg, False),
+        "CostAndUsageReportsPublish": (CostAndUsageReportsPublish, False),
         "DataExport": (StorageLensDataExport, False),
         "Exclude": (BucketsAndRegions, False),
         "ExpandedPrefixesDataExport": (StorageLensExpandedPrefixesDataExport, False),
         "Id": (str, True),
         "Include": (BucketsAndRegions, False),
+        "IntAccessTiers": (IntAccessTiers, False),
         "IsEnabled": (boolean, True),
         "PrefixDelimiter": (str, False),
         "StorageLensArn": (str, False),

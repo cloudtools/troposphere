@@ -1629,6 +1629,30 @@ class Actions(AWSProperty):
     }
 
 
+class PreEvaluationFilter(AWSProperty):
+    """
+    `PreEvaluationFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-preevaluationfilter.html>`__
+    """
+
+    props: PropsDictType = {
+        "FilterKey": (str, True),
+        "FilterType": (str, True),
+        "FilterValue": (str, True),
+        "Operator": (str, True),
+        "ResourceType": (str, True),
+    }
+
+
+class PreEvaluationFilters(AWSProperty):
+    """
+    `PreEvaluationFilters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-preevaluationfilters.html>`__
+    """
+
+    props: PropsDictType = {
+        "AndConditions": ([PreEvaluationFilter], False),
+    }
+
+
 class RuleTriggerEventSource(AWSProperty):
     """
     `RuleTriggerEventSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-ruletriggereventsource.html>`__
@@ -1652,6 +1676,7 @@ class Rule(AWSObject):
         "Function": (str, True),
         "InstanceArn": (str, True),
         "Name": (str, True),
+        "PreEvaluationFilters": (PreEvaluationFilters, False),
         "PublishStatus": (str, True),
         "Tags": (Tags, False),
         "TriggerEventSource": (RuleTriggerEventSource, True),
@@ -1810,6 +1835,16 @@ class Constraints(AWSProperty):
     }
 
 
+class ContactHooks(AWSProperty):
+    """
+    `ContactHooks <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-tasktemplate-contacthooks.html>`__
+    """
+
+    props: PropsDictType = {
+        "WrapUpFlowArn": (str, False),
+    }
+
+
 class DefaultFieldValue(AWSProperty):
     """
     `DefaultFieldValue <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-tasktemplate-defaultfieldvalue.html>`__
@@ -1832,6 +1867,7 @@ class TaskTemplate(AWSObject):
         "ClientToken": (str, False),
         "Constraints": (Constraints, False),
         "ContactFlowArn": (str, False),
+        "ContactHooks": (ContactHooks, False),
         "Defaults": ([DefaultFieldValue], False),
         "Description": (str, False),
         "Fields": ([Field], False),

@@ -167,6 +167,39 @@ class LabelSummary(AWSProperty):
     }
 
 
+class ConnectedAccountPrice(AWSProperty):
+    """
+    `ConnectedAccountPrice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-connectedaccountprice.html>`__
+    """
+
+    props: PropsDictType = {
+        "Amount": (str, True),
+        "Currency": (str, True),
+    }
+
+
+class ConnectedAccountChainConfig(AWSProperty):
+    """
+    `ConnectedAccountChainConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-connectedaccountchainconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Chain": (str, True),
+        "Prices": ([ConnectedAccountPrice], True),
+    }
+
+
+class ConnectedAccountConfig(AWSProperty):
+    """
+    `ConnectedAccountConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-connectedaccountconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ConnectedAccountArn": (str, True),
+        "PaymentNetworks": ([ConnectedAccountChainConfig], True),
+    }
+
+
 class Price(AWSProperty):
     """
     `Price <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-price.html>`__
@@ -206,6 +239,7 @@ class MonetizationConfig(AWSProperty):
     """
 
     props: PropsDictType = {
+        "ConnectedAccountConfigs": ([ConnectedAccountConfig], False),
         "CryptoConfig": (CryptoConfig, False),
         "CurrencyMode": (str, False),
     }
@@ -1151,6 +1185,16 @@ class RuleGroup(AWSObject):
     }
 
 
+class AnalyticsConfig(AWSProperty):
+    """
+    `AnalyticsConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-analyticsconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Mode": (str, True),
+    }
+
+
 class ApplicationAttribute(AWSProperty):
     """
     `ApplicationAttribute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-applicationattribute.html>`__
@@ -1285,6 +1329,7 @@ class WebACL(AWSObject):
     resource_type = "AWS::WAFv2::WebACL"
 
     props: PropsDictType = {
+        "AnalyticsConfig": (AnalyticsConfig, False),
         "ApplicationConfig": (ApplicationConfig, False),
         "AssociationConfig": (AssociationConfig, False),
         "CaptchaConfig": (CaptchaConfig, False),
@@ -1314,37 +1359,4 @@ class WebACLAssociation(AWSObject):
     props: PropsDictType = {
         "ResourceArn": (str, True),
         "WebACLArn": (str, True),
-    }
-
-
-class ConnectedAccountPrice(AWSProperty):
-    """
-    `ConnectedAccountPrice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-connectedaccountprice.html>`__
-    """
-
-    props: PropsDictType = {
-        "Amount": (str, True),
-        "Currency": (str, True),
-    }
-
-
-class ConnectedAccountChainConfig(AWSProperty):
-    """
-    `ConnectedAccountChainConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-connectedaccountchainconfig.html>`__
-    """
-
-    props: PropsDictType = {
-        "Chain": (str, True),
-        "Prices": ([ConnectedAccountPrice], True),
-    }
-
-
-class ConnectedAccountConfig(AWSProperty):
-    """
-    `ConnectedAccountConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-connectedaccountconfig.html>`__
-    """
-
-    props: PropsDictType = {
-        "ConnectedAccountArn": (str, True),
-        "PaymentNetworks": ([ConnectedAccountChainConfig], True),
     }

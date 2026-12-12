@@ -80,6 +80,51 @@ class ConnectPeer(AWSObject):
     }
 
 
+class Connection(AWSObject):
+    """
+    `Connection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-connection.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::Connection"
+
+    props: PropsDictType = {
+        "ConnectedDeviceId": (str, True),
+        "ConnectedLinkId": (str, False),
+        "Description": (str, False),
+        "DeviceId": (str, True),
+        "GlobalNetworkId": (str, True),
+        "LinkId": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class ContextStore(AWSObject):
+    """
+    `ContextStore <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-contextstore.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::ContextStore"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "GlobalNetworkId": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class ContextStoreAssociation(AWSObject):
+    """
+    `ContextStoreAssociation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-contextstoreassociation.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::ContextStoreAssociation"
+
+    props: PropsDictType = {
+        "ContextStoreId": (str, True),
+        "ResourceArn": (str, True),
+    }
+
+
 class CoreNetwork(AWSObject):
     """
     `CoreNetwork <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-corenetwork.html>`__

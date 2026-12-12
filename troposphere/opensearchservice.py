@@ -453,6 +453,19 @@ class Domain(AWSObject):
     }
 
 
+class ReplicationPeer(AWSObject):
+    """
+    `ReplicationPeer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-opensearchservice-replicationpeer.html>`__
+    """
+
+    resource_type = "AWS::OpenSearchService::ReplicationPeer"
+
+    props: PropsDictType = {
+        "DomainName": (str, True),
+        "PeerDomainArn": (str, True),
+    }
+
+
 class ServiceSoftwareOptions(AWSProperty):
     """
     `ServiceSoftwareOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-opensearchservice-domain-servicesoftwareoptions.html>`__

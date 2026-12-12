@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -16,7 +16,7 @@ class ContactHandling(AWSProperty):
     """
 
     props: PropsDictType = {
-        "Scope": (str, True),
+        "Scope": (str, False),
     }
 
 
@@ -47,7 +47,19 @@ class ApplicationSourceConfig(AWSProperty):
     """
 
     props: PropsDictType = {
-        "ExternalUrlConfig": (ExternalUrlConfig, True),
+        "ExternalUrlConfig": (ExternalUrlConfig, False),
+    }
+
+
+class AuthConfig(AWSProperty):
+    """
+    `AuthConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-appintegrations-application-authconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AudienceOverride": (str, False),
+        "AuthType": (str, True),
+        "CredentialProviderIdentifier": (str, False),
     }
 
 
@@ -73,6 +85,7 @@ class Application(AWSObject):
         "ApplicationConfig": (ApplicationConfig, False),
         "ApplicationSourceConfig": (ApplicationSourceConfig, True),
         "ApplicationType": (str, False),
+        "AuthConfig": (AuthConfig, False),
         "Description": (str, False),
         "IframeConfig": (IframeConfig, False),
         "InitializationTimeout": (integer, False),

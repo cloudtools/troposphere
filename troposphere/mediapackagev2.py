@@ -335,6 +335,7 @@ class DashManifestConfiguration(AWSProperty):
             DashAvailabilityStartTimeConfiguration,
             False,
         ),
+        "BandwidthReportingMode": (str, False),
         "BaseUrls": ([DashBaseUrl], False),
         "Compactness": (str, False),
         "DrmSignaling": (str, False),

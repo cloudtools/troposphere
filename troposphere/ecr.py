@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -116,6 +116,16 @@ class RegistryScanningConfiguration(AWSObject):
     }
 
 
+class DeleteReplication(AWSProperty):
+    """
+    `DeleteReplication <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-replicationconfiguration-deletereplication.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
+    }
+
+
 class ReplicationDestination(AWSProperty):
     """
     `ReplicationDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-replicationconfiguration-replicationdestination.html>`__
@@ -133,6 +143,7 @@ class ReplicationRule(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DeleteReplication": (DeleteReplication, False),
         "Destinations": ([ReplicationDestination], True),
         "RepositoryFilters": ([RepositoryFilter], False),
     }

@@ -77,8 +77,10 @@ class HealthCheckConfig(AWSProperty):
         "AlarmIdentifier": (AlarmIdentifier, False),
         "ChildHealthChecks": ([str], False),
         "EnableSNI": (boolean, False),
+        "EndpointType": (str, False),
         "FailureThreshold": (integer, False),
         "FullyQualifiedDomainName": (str, False),
+        "HealthCheckSourceId": (str, False),
         "HealthThreshold": (integer, False),
         "IPAddress": (str, False),
         "InsufficientDataHealthStatus": (str, False),
@@ -107,6 +109,42 @@ class HealthCheck(AWSObject):
     }
 
 
+class SubnetConfiguration(AWSProperty):
+    """
+    `SubnetConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-healthchecksource-subnetconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AvailabilityZoneId": (str, True),
+        "SecurityGroupIdList": ([str], True),
+        "SubnetId": (str, True),
+    }
+
+
+class HealthCheckSourceConfig(AWSProperty):
+    """
+    `HealthCheckSourceConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-healthchecksource-healthchecksourceconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "SubnetConfigurationList": ([SubnetConfiguration], True),
+        "VpcId": (str, True),
+    }
+
+
+class HealthCheckSource(AWSObject):
+    """
+    `HealthCheckSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-healthchecksource.html>`__
+    """
+
+    resource_type = "AWS::Route53::HealthCheckSource"
+
+    props: PropsDictType = {
+        "HealthCheckSourceConfig": (HealthCheckSourceConfig, True),
+        "Tags": (Tags, False),
+    }
+
+
 class HostedZoneConfiguration(AWSProperty):
     """
     `HostedZoneConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-hostedzoneconfig.html>`__
@@ -114,6 +152,29 @@ class HostedZoneConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Comment": (str, False),
+        "HostedZoneTier": (str, False),
+    }
+
+
+class ChangeGuardrail(AWSProperty):
+    """
+    `ChangeGuardrail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-changeguardrail.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "Status": (str, True),
+    }
+
+
+class ChangeHistory(AWSProperty):
+    """
+    `ChangeHistory <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-changehistory.html>`__
+    """
+
+    props: PropsDictType = {
+        "RetentionStartsAt": (str, False),
+        "Status": (str, False),
     }
 
 
@@ -123,7 +184,10 @@ class HostedZoneFeatures(AWSProperty):
     """
 
     props: PropsDictType = {
+        "ChangeGuardrails": ([ChangeGuardrail], False),
+        "ChangeHistory": (ChangeHistory, False),
         "EnableAcceleratedRecovery": (boolean, False),
+        "EnablePublicDNSFallback": (boolean, False),
     }
 
 
@@ -281,6 +345,32 @@ class RecordSetGroup(AWSObject):
     }
 
 
+class RecordSetProtection(AWSObject):
+    """
+    `RecordSetProtection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-recordsetprotection.html>`__
+    """
+
+    resource_type = "AWS::Route53::RecordSetProtection"
+
+    props: PropsDictType = {
+        "Comment": (str, False),
+        "HostedZoneId": (str, True),
+        "RecordName": (str, True),
+        "RecordType": (str, True),
+    }
+
+
+class AZAffinity(AWSProperty):
+    """
+    `AZAffinity <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-recordset-azaffinity.html>`__
+    """
+
+    props: PropsDictType = {
+        "LocationId": (str, True),
+        "LocationType": (str, True),
+    }
+
+
 class RecordSetType(AWSObject):
     """
     `RecordSetType <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-recordset.html>`__
@@ -289,6 +379,7 @@ class RecordSetType(AWSObject):
     resource_type = "AWS::Route53::RecordSet"
 
     props: PropsDictType = {
+        "AZAffinity": (AZAffinity, False),
         "AliasTarget": (AliasTarget, False),
         "CidrRoutingConfig": (CidrRoutingConfig, False),
         "Comment": (str, False),

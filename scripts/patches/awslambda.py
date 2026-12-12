@@ -50,4 +50,16 @@ patches = [
         "path": "/ResourceTypes/AWS::Lambda::Function/Properties/VpcConfig/Type",
         "value": "VPCConfig",
     },
+    # Spec 273.0.0 added Function.RuntimeConfig, which collides with
+    # WebFunctionRevision.RuntimeConfig. Keep the existing type and rename the new one.
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::Lambda::Function.RuntimeConfig",
+        "path": "/PropertyTypes/AWS::Lambda::Function.FunctionRuntimeConfig",
+    },
+    {
+        "op": "replace",
+        "path": "/ResourceTypes/AWS::Lambda::Function/Properties/RuntimeConfig/Type",
+        "value": "FunctionRuntimeConfig",
+    },
 ]

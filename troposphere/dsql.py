@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -8,6 +8,16 @@
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean
+
+
+class MetricGroup(AWSProperty):
+    """
+    `MetricGroup <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-metricgroup.html>`__
+    """
+
+    props: PropsDictType = {
+        "MetricGroup": (str, True),
+    }
 
 
 class MultiRegionProperties(AWSProperty):
@@ -31,6 +41,7 @@ class Cluster(AWSObject):
     props: PropsDictType = {
         "DeletionProtectionEnabled": (boolean, False),
         "KmsEncryptionKey": (str, False),
+        "MetricGroups": ([MetricGroup], False),
         "MultiRegionProperties": (MultiRegionProperties, False),
         "PolicyDocument": (str, False),
         "Tags": (Tags, False),
