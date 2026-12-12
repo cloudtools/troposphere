@@ -873,6 +873,7 @@ class MicrovmImage(AWSObject):
         "EgressNetworkConnectors": ([str], True),
         "EnvironmentVariables": ([EnvironmentVariable], True),
         "Hooks": (Hooks, True),
+        "KmsKeyIdentifier": (str, False),
         "Logging": (Logging, True),
         "Name": (str, True),
         "Resources": ([Resources], True),

@@ -266,6 +266,7 @@ class InstanceLaunchTemplate(AWSProperty):
         "LocalStorageConfiguration": (ManagedInstancesLocalStorageConfiguration, False),
         "Monitoring": (str, False),
         "NetworkConfiguration": (ManagedInstancesNetworkConfiguration, True),
+        "NitroEnclavesEnabled": (boolean, False),
         "StorageConfiguration": (ManagedInstancesStorageConfiguration, False),
     }
 
@@ -2174,6 +2175,16 @@ class IngressPathSummary(AWSProperty):
     props: PropsDictType = {
         "AccessType": (str, False),
         "Endpoint": (str, False),
+    }
+
+
+class LogDriverVolumeConfiguration(AWSProperty):
+    """
+    `LogDriverVolumeConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-daemontaskdefinition-logdrivervolumeconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Driver": (str, True),
     }
 
 

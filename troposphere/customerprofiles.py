@@ -362,6 +362,51 @@ class EventTriggerLimits(AWSProperty):
     }
 
 
+class Intent(AWSProperty):
+    """
+    `Intent <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-customerprofiles-eventtrigger-intent.html>`__
+    """
+
+    props: PropsDictType = {
+        "IntentDomain": (str, True),
+        "Type": (str, True),
+    }
+
+
+class IntentFilterCondition(AWSProperty):
+    """
+    `IntentFilterCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-customerprofiles-eventtrigger-intentfiltercondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "ComparisonOperator": (str, True),
+        "Intent": (Intent, True),
+        "Values": ([str], True),
+    }
+
+
+class IntentFilterGroup(AWSProperty):
+    """
+    `IntentFilterGroup <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-customerprofiles-eventtrigger-intentfiltergroup.html>`__
+    """
+
+    props: PropsDictType = {
+        "Conditions": ([IntentFilterCondition], True),
+        "LogicalOperator": (str, True),
+    }
+
+
+class IntentFilterDefinition(AWSProperty):
+    """
+    `IntentFilterDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-customerprofiles-eventtrigger-intentfilterdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "Groups": ([IntentFilterGroup], True),
+        "LogicalOperator": (str, True),
+    }
+
+
 class EventTrigger(AWSObject):
     """
     `EventTrigger <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-customerprofiles-eventtrigger.html>`__
@@ -375,6 +420,7 @@ class EventTrigger(AWSObject):
         "EventTriggerConditions": ([EventTriggerCondition], True),
         "EventTriggerLimits": (EventTriggerLimits, False),
         "EventTriggerName": (str, True),
+        "IntentFilterDefinition": (IntentFilterDefinition, False),
         "ObjectTypeName": (str, True),
         "SegmentFilter": (str, False),
         "Tags": (Tags, False),
