@@ -761,9 +761,19 @@ class ArchiveOutputSettings(AWSProperty):
     }
 
 
-class CmafIngestFrameCaptureOutputSettings(AWSProperty):
+class CmafIngestOutputSettings(AWSProperty):
     """
-    `CmafIngestFrameCaptureOutputSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-cmafingestframecaptureoutputsettings.html>`__
+    `CmafIngestOutputSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-cmafingestoutputsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "NameModifier": (str, False),
+    }
+
+
+class FrameCaptureOutputSettings(AWSProperty):
+    """
+    `FrameCaptureOutputSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-framecaptureoutputsettings.html>`__
     """
 
     props: PropsDictType = {
@@ -1042,8 +1052,8 @@ class OutputSettings(AWSProperty):
 
     props: PropsDictType = {
         "ArchiveOutputSettings": (ArchiveOutputSettings, False),
-        "CmafIngestOutputSettings": (CmafIngestFrameCaptureOutputSettings, False),
-        "FrameCaptureOutputSettings": (CmafIngestFrameCaptureOutputSettings, False),
+        "CmafIngestOutputSettings": (CmafIngestOutputSettings, False),
+        "FrameCaptureOutputSettings": (FrameCaptureOutputSettings, False),
         "HlsOutputSettings": (HlsOutputSettings, False),
         "MediaConnectRouterOutputSettings": (MediaConnectRouterOutputSettings, False),
         "MediaPackageOutputSettings": (MediaPackageOutputSettings, False),
@@ -1399,6 +1409,7 @@ class MediaPackageV2GroupSettings(AWSProperty):
     props: PropsDictType = {
         "AdditionalDestinations": ([AdditionalDestinations], False),
         "CaptionLanguageMappings": ([CaptionLanguageMapping], False),
+        "CaptionLanguageSetting": (str, False),
         "Id3Behavior": (str, False),
         "KlvBehavior": (str, False),
         "NielsenId3Behavior": (str, False),
@@ -1568,6 +1579,44 @@ class Av1ColorSpaceSettings(AWSProperty):
     }
 
 
+class AutoFilterSettings(AWSProperty):
+    """
+    `AutoFilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-autofiltersettings.html>`__
+    """
+
+    props: PropsDictType = {}
+
+
+class NoneFilterSettings(AWSProperty):
+    """
+    `NoneFilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-nonefiltersettings.html>`__
+    """
+
+    props: PropsDictType = {}
+
+
+class PerceptualFilterSettings(AWSProperty):
+    """
+    `PerceptualFilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-perceptualfiltersettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "Strength": (str, False),
+    }
+
+
+class Av1FilterSettings(AWSProperty):
+    """
+    `Av1FilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-av1filtersettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "AutoFilterSettings": (AutoFilterSettings, False),
+        "NoneFilterSettings": (NoneFilterSettings, False),
+        "PerceptualFilterSettings": (PerceptualFilterSettings, False),
+    }
+
+
 class TimecodeBurninSettings(AWSProperty):
     """
     `TimecodeBurninSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-timecodeburninsettings.html>`__
@@ -1591,6 +1640,7 @@ class Av1Settings(AWSProperty):
         "Bitrate": (integer, False),
         "BufSize": (integer, False),
         "ColorSpaceSettings": (Av1ColorSpaceSettings, False),
+        "FilterSettings": (Av1FilterSettings, False),
         "FixedAfd": (str, False),
         "FramerateDenominator": (integer, False),
         "FramerateNumerator": (integer, False),
@@ -1665,7 +1715,10 @@ class H264H265FilterSettings(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AutoFilterSettings": (AutoFilterSettings, False),
         "BandwidthReductionFilterSettings": (BandwidthReductionFilterSettings, False),
+        "NoneFilterSettings": (NoneFilterSettings, False),
+        "PerceptualFilterSettings": (PerceptualFilterSettings, False),
         "TemporalFilterSettings": (TemporalFilterSettings, False),
     }
 
@@ -1678,6 +1731,7 @@ class H264Settings(AWSProperty):
     props: PropsDictType = {
         "AdaptiveQuantization": (str, False),
         "AfdSignaling": (str, False),
+        "AllowExplicitWeightedPrediction": (str, False),
         "Bitrate": (integer, False),
         "BufFillPct": (integer, False),
         "BufSize": (integer, False),
@@ -2642,9 +2696,9 @@ class EventBridgeRuleTemplateGroup(AWSObject):
     }
 
 
-class InputRequestDestinationRoute(AWSProperty):
+class InputDestinationRoute(AWSProperty):
     """
-    `InputRequestDestinationRoute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputrequestdestinationroute.html>`__
+    `InputDestinationRoute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputdestinationroute.html>`__
     """
 
     props: PropsDictType = {
@@ -2653,16 +2707,31 @@ class InputRequestDestinationRoute(AWSProperty):
     }
 
 
-class InputDestinationRequest(AWSProperty):
+class InputDestinationVpc(AWSProperty):
     """
-    `InputDestinationRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputdestinationrequest.html>`__
+    `InputDestinationVpc <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputdestinationvpc.html>`__
     """
 
     props: PropsDictType = {
+        "AvailabilityZone": (str, False),
+        "NetworkInterfaceId": (str, False),
+    }
+
+
+class InputDestination(AWSProperty):
+    """
+    `InputDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputdestination.html>`__
+    """
+
+    props: PropsDictType = {
+        "Ip": (str, False),
         "Network": (str, False),
-        "NetworkRoutes": ([InputRequestDestinationRoute], False),
+        "NetworkRoutes": ([InputDestinationRoute], False),
+        "Port": (str, False),
         "StaticIpAddress": (str, False),
         "StreamName": (str, False),
+        "Url": (str, False),
+        "Vpc": (InputDestinationVpc, False),
     }
 
 
@@ -2676,9 +2745,9 @@ class InputDeviceSettings(AWSProperty):
     }
 
 
-class InputSourceRequest(AWSProperty):
+class InputSource(AWSProperty):
     """
-    `InputSourceRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputsourcerequest.html>`__
+    `InputSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputsource.html>`__
     """
 
     props: PropsDictType = {
@@ -2699,9 +2768,9 @@ class InputVpcRequest(AWSProperty):
     }
 
 
-class MediaConnectFlowRequest(AWSProperty):
+class MediaConnectFlow(AWSProperty):
     """
-    `MediaConnectFlowRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-mediaconnectflowrequest.html>`__
+    `MediaConnectFlow <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-mediaconnectflow.html>`__
     """
 
     props: PropsDictType = {
@@ -2709,24 +2778,24 @@ class MediaConnectFlowRequest(AWSProperty):
     }
 
 
-class MulticastSourceCreateRequest(AWSProperty):
+class MulticastSource(AWSProperty):
     """
-    `MulticastSourceCreateRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsourcecreaterequest.html>`__
+    `MulticastSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsource.html>`__
     """
 
     props: PropsDictType = {
         "SourceIp": (str, False),
-        "Url": (str, False),
+        "Url": (str, True),
     }
 
 
-class MulticastSettingsCreateRequest(AWSProperty):
+class MulticastSettings(AWSProperty):
     """
-    `MulticastSettingsCreateRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsettingscreaterequest.html>`__
+    `MulticastSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsettings.html>`__
     """
 
     props: PropsDictType = {
-        "Sources": ([MulticastSourceCreateRequest], False),
+        "Sources": ([MulticastSource], False),
     }
 
 
@@ -2736,7 +2805,8 @@ class RouterDestinationSettings(AWSProperty):
     """
 
     props: PropsDictType = {
-        "AvailabilityZoneName": (str, False),
+        "AvailabilityZoneName": (str, True),
+        "RouterOutputArn": (str, False),
     }
 
 
@@ -2795,9 +2865,9 @@ class Smpte2110ReceiverGroupSettings(AWSProperty):
     }
 
 
-class SrtCallerDecryptionRequest(AWSProperty):
+class SrtCallerDecryption(AWSProperty):
     """
-    `SrtCallerDecryptionRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtcallerdecryptionrequest.html>`__
+    `SrtCallerDecryption <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtcallerdecryption.html>`__
     """
 
     props: PropsDictType = {
@@ -2806,13 +2876,13 @@ class SrtCallerDecryptionRequest(AWSProperty):
     }
 
 
-class SrtCallerSourceRequest(AWSProperty):
+class SrtCallerSource(AWSProperty):
     """
-    `SrtCallerSourceRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtcallersourcerequest.html>`__
+    `SrtCallerSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtcallersource.html>`__
     """
 
     props: PropsDictType = {
-        "Decryption": (SrtCallerDecryptionRequest, False),
+        "Decryption": (SrtCallerDecryption, False),
         "MinimumLatency": (integer, False),
         "SrtListenerAddress": (str, False),
         "SrtListenerPort": (str, False),
@@ -2820,9 +2890,9 @@ class SrtCallerSourceRequest(AWSProperty):
     }
 
 
-class SrtListenerDecryptionRequest(AWSProperty):
+class SrtListenerDecryption(AWSProperty):
     """
-    `SrtListenerDecryptionRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtlistenerdecryptionrequest.html>`__
+    `SrtListenerDecryption <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtlistenerdecryption.html>`__
     """
 
     props: PropsDictType = {
@@ -2831,26 +2901,26 @@ class SrtListenerDecryptionRequest(AWSProperty):
     }
 
 
-class SrtListenerSettingsRequest(AWSProperty):
+class SrtListenerSettings(AWSProperty):
     """
-    `SrtListenerSettingsRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtlistenersettingsrequest.html>`__
+    `SrtListenerSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtlistenersettings.html>`__
     """
 
     props: PropsDictType = {
-        "Decryption": (SrtListenerDecryptionRequest, False),
+        "Decryption": (SrtListenerDecryption, False),
         "MinimumLatency": (integer, False),
         "StreamId": (str, False),
     }
 
 
-class SrtSettingsRequest(AWSProperty):
+class SrtSettings(AWSProperty):
     """
-    `SrtSettingsRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtsettingsrequest.html>`__
+    `SrtSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-srtsettings.html>`__
     """
 
     props: PropsDictType = {
-        "SrtCallerSources": ([SrtCallerSourceRequest], False),
-        "SrtListenerSettings": (SrtListenerSettingsRequest, False),
+        "SrtCallerSources": ([SrtCallerSource], False),
+        "SrtListenerSettings": (SrtListenerSettings, False),
     }
 
 
@@ -2862,23 +2932,33 @@ class Input(AWSObject):
     resource_type = "AWS::MediaLive::Input"
 
     props: PropsDictType = {
-        "Destinations": ([InputDestinationRequest], False),
+        "Destinations": ([InputDestination], False),
         "InputDevices": ([InputDeviceSettings], False),
         "InputNetworkLocation": (str, False),
         "InputSecurityGroups": ([str], False),
-        "MediaConnectFlows": ([MediaConnectFlowRequest], False),
-        "MulticastSettings": (MulticastSettingsCreateRequest, False),
+        "MediaConnectFlows": ([MediaConnectFlow], False),
+        "MulticastSettings": (MulticastSettings, False),
         "Name": (str, False),
         "RoleArn": (str, False),
         "RouterSettings": (RouterSettings, False),
         "SdiSources": ([str], False),
         "Smpte2110ReceiverGroupSettings": (Smpte2110ReceiverGroupSettings, False),
-        "Sources": ([InputSourceRequest], False),
-        "SrtSettings": (SrtSettingsRequest, False),
+        "Sources": ([InputSource], False),
+        "SrtSettings": (SrtSettings, False),
         "Tags": (dict, False),
         "Type": (str, False),
         "Vpc": (InputVpcRequest, False),
     }
+
+
+class InputDevice(AWSObject):
+    """
+    `InputDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-medialive-inputdevice.html>`__
+    """
+
+    resource_type = "AWS::MediaLive::InputDevice"
+
+    props: PropsDictType = {}
 
 
 class InputWhitelistRule(AWSProperty):
@@ -3183,13 +3263,81 @@ class SignalMap(AWSObject):
     }
 
 
-class InputDeviceRequest(AWSProperty):
+class InputDeviceHdSettings(AWSProperty):
     """
-    `InputDeviceRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-inputdevicerequest.html>`__
+    `InputDeviceHdSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdevicehdsettings.html>`__
     """
 
     props: PropsDictType = {
-        "Id": (str, False),
+        "ActiveInput": (str, False),
+        "ConfiguredInput": (str, False),
+        "DeviceState": (str, False),
+        "Framerate": (double, False),
+        "Height": (integer, False),
+        "LatencyMs": (integer, False),
+        "MaxBitrate": (integer, False),
+        "ScanType": (str, False),
+        "Width": (integer, False),
+    }
+
+
+class InputDeviceMediaConnectSettings(AWSProperty):
+    """
+    `InputDeviceMediaConnectSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdevicemediaconnectsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "FlowArn": (str, False),
+        "RoleArn": (str, False),
+        "SecretArn": (str, False),
+        "SourceName": (str, False),
+    }
+
+
+class InputDeviceNetworkSettings(AWSProperty):
+    """
+    `InputDeviceNetworkSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdevicenetworksettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "DnsAddresses": ([str], False),
+        "Gateway": (str, False),
+        "IpAddress": (str, False),
+        "IpScheme": (str, False),
+        "SubnetMask": (str, False),
+    }
+
+
+class InputDeviceUhdAudioChannelPairConfig(AWSProperty):
+    """
+    `InputDeviceUhdAudioChannelPairConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdeviceuhdaudiochannelpairconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Id": (integer, False),
+        "Profile": (str, False),
+    }
+
+
+class InputDeviceUhdSettings(AWSProperty):
+    """
+    `InputDeviceUhdSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-inputdevice-inputdeviceuhdsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "ActiveInput": (str, False),
+        "AudioChannelPairs": ([InputDeviceUhdAudioChannelPairConfig], False),
+        "Codec": (str, False),
+        "ConfiguredInput": (str, False),
+        "DeviceState": (str, False),
+        "Framerate": (double, False),
+        "Height": (integer, False),
+        "InputResolution": (str, False),
+        "LatencyMs": (integer, False),
+        "MaxBitrate": (integer, False),
+        "MediaconnectSettings": (InputDeviceMediaConnectSettings, False),
+        "ScanType": (str, False),
+        "Width": (integer, False),
     }
 
 
@@ -3240,27 +3388,6 @@ class MonitorDeployment(AWSProperty):
     }
 
 
-class MulticastSourceUpdateRequest(AWSProperty):
-    """
-    `MulticastSourceUpdateRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsourceupdaterequest.html>`__
-    """
-
-    props: PropsDictType = {
-        "SourceIp": (str, False),
-        "Url": (str, False),
-    }
-
-
-class MulticastSettingsUpdateRequest(AWSProperty):
-    """
-    `MulticastSettingsUpdateRequest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsettingsupdaterequest.html>`__
-    """
-
-    props: PropsDictType = {
-        "Sources": ([MulticastSourceUpdateRequest], False),
-    }
-
-
 class RenewalSettings(AWSProperty):
     """
     `RenewalSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-reservation-renewalsettings.html>`__
@@ -3291,7 +3418,7 @@ class ReservationResourceSpecification(AWSProperty):
 
 class SpecialRouterSettings(AWSProperty):
     """
-    `SpecialRouterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-specialroutersettings.html>`__
+    `SpecialRouterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-specialroutersettings.html>`__
     """
 
     props: PropsDictType = {

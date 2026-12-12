@@ -57,4 +57,48 @@ patches = [
         "path": "/PropertyTypes/AWS::SageMaker::ModelPackage.TransformJobDefinition/Properties/Environment/PrimitiveType",
         "value": "Json",
     },
+    # Spec 273.0.0 added InferenceRouter with its own AsyncInference* property
+    # types, which collide with the EndpointConfig ones. Keep the EndpointConfig
+    # types backward compatible and rename the InferenceRouter ones (including
+    # the AsyncInferenceConfig wrapper, whose references now differ).
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::SageMaker::InferenceRouter.AsyncInferenceConfig",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceConfig",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.RoutingTarget/Properties/AsyncInferenceConfig/Type",
+        "value": "InferenceRouterAsyncInferenceConfig",
+    },
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::SageMaker::InferenceRouter.AsyncInferenceClientConfig",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceClientConfig",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceConfig/Properties/ClientConfig/Type",
+        "value": "InferenceRouterAsyncInferenceClientConfig",
+    },
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::SageMaker::InferenceRouter.AsyncInferenceOutputConfig",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceOutputConfig",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceConfig/Properties/OutputConfig/Type",
+        "value": "InferenceRouterAsyncInferenceOutputConfig",
+    },
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::SageMaker::InferenceRouter.AsyncInferenceNotificationConfig",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceNotificationConfig",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::SageMaker::InferenceRouter.InferenceRouterAsyncInferenceOutputConfig/Properties/NotificationConfig/Type",
+        "value": "InferenceRouterAsyncInferenceNotificationConfig",
+    },
 ]

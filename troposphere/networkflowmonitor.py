@@ -47,6 +47,32 @@ class Monitor(AWSObject):
     }
 
 
+class PerformanceMonitorTarget(AWSProperty):
+    """
+    `PerformanceMonitorTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkflowmonitor-performancemonitor-performancemonitortarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "Identifier": (str, True),
+        "Type": (str, True),
+    }
+
+
+class PerformanceMonitor(AWSObject):
+    """
+    `PerformanceMonitor <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkflowmonitor-performancemonitor.html>`__
+    """
+
+    resource_type = "AWS::NetworkFlowMonitor::PerformanceMonitor"
+
+    props: PropsDictType = {
+        "MonitorName": (str, True),
+        "ScopeArn": (str, False),
+        "Tags": (Tags, False),
+        "Targets": ([PerformanceMonitorTarget], True),
+    }
+
+
 class TargetId(AWSProperty):
     """
     `TargetId <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkflowmonitor-scope-targetid.html>`__

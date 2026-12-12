@@ -170,6 +170,65 @@ class Channel(AWSObject):
     }
 
 
+class DeadLetterConfiguration(AWSProperty):
+    """
+    `DeadLetterConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesis-queue-deadletterconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxReceiveCount": (integer, False),
+        "TargetType": (str, True),
+    }
+
+
+class QueueAttributes(AWSProperty):
+    """
+    `QueueAttributes <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesis-queue-queueattributes.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeadLetterConfiguration": (DeadLetterConfiguration, False),
+        "VisibilityTimeoutSeconds": (integer, False),
+    }
+
+
+class QueueStartingPosition(AWSProperty):
+    """
+    `QueueStartingPosition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesis-queue-queuestartingposition.html>`__
+    """
+
+    props: PropsDictType = {
+        "Timestamp": (str, False),
+        "Type": (str, True),
+    }
+
+
+class QueueStreamConfiguration(AWSProperty):
+    """
+    `QueueStreamConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesis-queue-queuestreamconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "StartingPosition": (QueueStartingPosition, False),
+        "StreamARN": (str, True),
+    }
+
+
+class Queue(AWSObject):
+    """
+    `Queue <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kinesis-queue.html>`__
+    """
+
+    resource_type = "AWS::Kinesis::Queue"
+
+    props: PropsDictType = {
+        "QueueAttributes": (QueueAttributes, False),
+        "QueueName": (str, True),
+        "StreamConfigurationList": ([QueueStreamConfiguration], True),
+        "Tags": (Tags, False),
+    }
+
+
 class ResourcePolicy(AWSObject):
     """
     `ResourcePolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kinesis-resourcepolicy.html>`__

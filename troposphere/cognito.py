@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -9,6 +9,22 @@
 from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean, integer
 from .validators.cognito import validate_recoveryoption_name
+
+
+class CIMDPolicy(AWSObject):
+    """
+    `CIMDPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-cimdpolicy.html>`__
+    """
+
+    resource_type = "AWS::Cognito::CIMDPolicy"
+
+    props: PropsDictType = {
+        "CacheDuration": (integer, False),
+        "ClientId": (str, True),
+        "PolicyName": (str, True),
+        "URLPatterns": ([str], True),
+        "UserPoolId": (str, True),
+    }
 
 
 class CognitoIdentityProvider(AWSProperty):
@@ -281,6 +297,20 @@ class AdminCreateUserConfig(AWSProperty):
         "AllowAdminCreateUserOnly": (boolean, False),
         "InviteMessageTemplate": (InviteMessageTemplate, False),
         "UnusedAccountValidityDays": (integer, False),
+    }
+
+
+class DcrConfiguration(AWSProperty):
+    """
+    `DcrConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-dcrconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AllowedScopes": ([str], False),
+        "AuthenticatedGrantTypes": ([str], False),
+        "EnableStatus": (str, False),
+        "OpenDcrEnabled": (boolean, False),
+        "OpenDcrGrantTypes": ([str], False),
     }
 
 
@@ -570,6 +600,7 @@ class UserPool(AWSObject):
         "AdminCreateUserConfig": (AdminCreateUserConfig, False),
         "AliasAttributes": ([str], False),
         "AutoVerifiedAttributes": ([str], False),
+        "DcrConfiguration": (DcrConfiguration, False),
         "DeletionProtection": (str, False),
         "DeviceConfiguration": (DeviceConfiguration, False),
         "EmailAuthenticationMessage": (str, False),
@@ -669,6 +700,30 @@ class UserPoolClient(AWSObject):
         "TokenValidityUnits": (TokenValidityUnits, False),
         "UserPoolId": (str, True),
         "WriteAttributes": ([str], False),
+    }
+
+
+class SSOSession(AWSProperty):
+    """
+    `SSOSession <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolclientsessionconfigurationattachment-ssosession.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxValidityMinutes": (integer, True),
+    }
+
+
+class UserPoolClientSessionConfigurationAttachment(AWSObject):
+    """
+    `UserPoolClientSessionConfigurationAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolclientsessionconfigurationattachment.html>`__
+    """
+
+    resource_type = "AWS::Cognito::UserPoolClientSessionConfigurationAttachment"
+
+    props: PropsDictType = {
+        "ClientId": (str, True),
+        "SSOSession": (SSOSession, True),
+        "UserPoolId": (str, True),
     }
 
 
@@ -922,6 +977,30 @@ class UserPoolRiskConfigurationAttachment(AWSObject):
         ),
         "RiskExceptionConfiguration": (RiskExceptionConfigurationType, False),
         "UserPoolId": (str, True),
+    }
+
+
+class TokenSession(AWSProperty):
+    """
+    `TokenSession <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolsessionconfigurationattachment-tokensession.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxPerUser": (integer, True),
+    }
+
+
+class UserPoolSessionConfigurationAttachment(AWSObject):
+    """
+    `UserPoolSessionConfigurationAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolsessionconfigurationattachment.html>`__
+    """
+
+    resource_type = "AWS::Cognito::UserPoolSessionConfigurationAttachment"
+
+    props: PropsDictType = {
+        "TokenSession": (TokenSession, True),
+        "UserPoolId": (str, True),
+        "UserSessionTracking": (str, True),
     }
 
 

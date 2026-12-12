@@ -162,7 +162,9 @@ class HostKey(AWSObject):
     props: PropsDictType = {
         "Description": (str, False),
         "HostKeyBody": (str, False),
+        "KmsKey": (str, False),
         "ServerId": (str, True),
+        "StorageType": (str, False),
         "Tags": (Tags, False),
     }
 
@@ -220,6 +222,17 @@ class ProxyConfig(AWSProperty):
     }
 
 
+class SftpPortWithOptions(AWSProperty):
+    """
+    `SftpPortWithOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-transfer-server-sftpportwithoptions.html>`__
+    """
+
+    props: PropsDictType = {
+        "CommunicationMode": (str, False),
+        "SftpPort": (integer, True),
+    }
+
+
 class ProtocolDetails(AWSProperty):
     """
     `ProtocolDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-transfer-server-protocoldetails.html>`__
@@ -230,6 +243,7 @@ class ProtocolDetails(AWSProperty):
         "PassiveIp": (str, False),
         "ProxyConfig": (ProxyConfig, False),
         "SetStatOption": (str, False),
+        "SftpPorts": ([SftpPortWithOptions], False),
         "TlsSessionResumptionMode": (str, False),
     }
 
@@ -558,5 +572,6 @@ class Workflow(AWSObject):
         "Description": (str, False),
         "OnExceptionSteps": ([WorkflowStep], False),
         "Steps": ([WorkflowStep], True),
+        "StructuredLogDestinations": ([str], False),
         "Tags": (Tags, False),
     }

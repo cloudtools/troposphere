@@ -79,6 +79,9 @@ class OrganizationConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "AccountIds": ([str], False),
+        "ExcludedAccountIds": ([str], False),
+        "ExcludedOrganizationalUnitIds": ([str], False),
+        "OrganizationalUnitIds": ([str], False),
         "RuleApplyOrder": (str, False),
     }
 

@@ -88,6 +88,7 @@ class InfluxDBCluster(AWSObject):
         "DbStorageType": (str, False),
         "DeploymentType": (str, False),
         "FailoverMode": (str, False),
+        "KmsKeyId": (str, False),
         "LogDeliveryConfiguration": (LogDeliveryConfiguration, False),
         "MaintenanceSchedule": (MaintenanceSchedule, False),
         "Name": (str, False),
@@ -117,6 +118,7 @@ class InfluxDBInstance(AWSObject):
         "DbParameterGroupIdentifier": (str, False),
         "DbStorageType": (str, False),
         "DeploymentType": (str, False),
+        "KmsKeyId": (str, False),
         "LogDeliveryConfiguration": (LogDeliveryConfiguration, False),
         "MaintenanceSchedule": (MaintenanceSchedule, False),
         "Name": (str, False),
@@ -559,4 +561,15 @@ class ClusterConfiguration(AWSProperty):
         "DedicatedCompactor": (boolean, False),
         "IngestQueryInstances": (integer, False),
         "QueryOnlyInstances": (integer, False),
+    }
+
+
+class MemberModeCount(AWSProperty):
+    """
+    `MemberModeCount <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-membermodecount.html>`__
+    """
+
+    props: PropsDictType = {
+        "Count": (integer, True),
+        "Mode": (str, True),
     }

@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -7,6 +7,7 @@
 
 
 from . import AWSObject, PropsDictType, Tags
+from .validators import integer
 
 
 class Profile(AWSObject):
@@ -32,6 +33,7 @@ class ProfileAssociation(AWSObject):
     props: PropsDictType = {
         "Arn": (str, False),
         "Name": (str, True),
+        "Priority": (integer, False),
         "ProfileId": (str, True),
         "ResourceId": (str, True),
         "Tags": (Tags, False),

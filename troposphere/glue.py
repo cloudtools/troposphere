@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -61,6 +61,65 @@ class CatalogProperties(AWSProperty):
     }
 
 
+class ErrorDetail(AWSProperty):
+    """
+    `ErrorDetail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-catalog-errordetail.html>`__
+    """
+
+    props: PropsDictType = {
+        "ErrorCode": (str, False),
+        "ErrorMessage": (str, False),
+    }
+
+
+class ManagedCrawlerDetails(AWSProperty):
+    """
+    `ManagedCrawlerDetails <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-catalog-managedcrawlerdetails.html>`__
+    """
+
+    props: PropsDictType = {
+        "CrawlerArn": (str, False),
+        "Error": (ErrorDetail, False),
+        "Status": (str, False),
+    }
+
+
+class AssetsSyncConfiguration(AWSProperty):
+    """
+    `AssetsSyncConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-catalog-assetssyncconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ManagedCrawlerDetails": (ManagedCrawlerDetails, False),
+        "RefreshIntervalMinutes": (integer, False),
+        "Status": (str, True),
+    }
+
+
+class LineageSyncConfiguration(AWSProperty):
+    """
+    `LineageSyncConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-catalog-lineagesyncconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ManagedCrawlerDetails": (ManagedCrawlerDetails, False),
+        "RefreshIntervalMinutes": (integer, False),
+        "Status": (str, True),
+    }
+
+
+class SyncConfiguration(AWSProperty):
+    """
+    `SyncConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-catalog-syncconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AssetsSyncConfiguration": (AssetsSyncConfiguration, False),
+        "LineageSyncConfiguration": (LineageSyncConfiguration, False),
+        "RoleArn": (str, True),
+    }
+
+
 class FederatedCatalog(AWSProperty):
     """
     `FederatedCatalog <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-catalog-federatedcatalog.html>`__
@@ -68,7 +127,9 @@ class FederatedCatalog(AWSProperty):
 
     props: PropsDictType = {
         "ConnectionName": (str, False),
+        "ConnectionType": (str, False),
         "Identifier": (str, False),
+        "SyncConfiguration": (SyncConfiguration, False),
     }
 
 
@@ -2017,6 +2078,7 @@ class ResourceUri(AWSProperty):
     """
 
     props: PropsDictType = {
+        "LastModified": (str, False),
         "ResourceType": (str, False),
         "Uri": (str, False),
     }
@@ -2030,10 +2092,12 @@ class UserDefinedFunction(AWSObject):
     resource_type = "AWS::Glue::UserDefinedFunction"
 
     props: PropsDictType = {
+        "ArtifactLocation": (str, False),
         "ClassName": (str, False),
         "DatabaseName": (str, True),
         "FunctionName": (str, True),
         "FunctionType": (str, False),
+        "GovernanceMode": (str, False),
         "OwnerName": (str, False),
         "OwnerType": (str, False),
         "ResourceUris": ([ResourceUri], False),

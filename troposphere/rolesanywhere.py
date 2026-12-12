@@ -121,6 +121,7 @@ class TrustAnchor(AWSObject):
     resource_type = "AWS::RolesAnywhere::TrustAnchor"
 
     props: PropsDictType = {
+        "CrlDpRevocationEnabled": (boolean, False),
         "Enabled": (boolean, False),
         "Name": (str, True),
         "NotificationSettings": ([NotificationSetting], False),

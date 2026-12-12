@@ -111,6 +111,18 @@ class ChannelPolicy(AWSObject):
     }
 
 
+class HttpRequestCacheConfiguration(AWSProperty):
+    """
+    `HttpRequestCacheConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-httprequestcacheconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, False),
+        "TtlMaximumSeconds": (integer, True),
+        "TtlMinimumSeconds": (integer, True),
+    }
+
+
 class AwsServiceRequestConfiguration(AWSProperty):
     """
     `AwsServiceRequestConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-awsservicerequestconfiguration.html>`__
@@ -118,6 +130,7 @@ class AwsServiceRequestConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Body": (str, False),
+        "Cache": (HttpRequestCacheConfiguration, False),
         "Headers": (dict, False),
         "MethodType": (str, True),
         "Output": (dict, False),
@@ -173,6 +186,7 @@ class HttpRequestConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Body": (str, False),
+        "Cache": (HttpRequestCacheConfiguration, False),
         "Headers": (dict, False),
         "MethodType": (str, True),
         "Output": (dict, False),
@@ -202,6 +216,7 @@ class VastRequestConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "Body": (str, False),
+        "Cache": (HttpRequestCacheConfiguration, False),
         "Headers": (dict, False),
         "MethodType": (str, True),
         "Output": (dict, False),

@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -20,6 +20,18 @@ class ConnectAttachmentOptions(AWSProperty):
     }
 
 
+class NatRule(AWSProperty):
+    """
+    `NatRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkmanager-vpcattachment-natrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "MatchSourceCidr": (str, True),
+        "NatCidr": (str, True),
+        "RuleNumber": (integer, True),
+    }
+
+
 class ConnectAttachment(AWSObject):
     """
     `ConnectAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-connectattachment.html>`__
@@ -30,6 +42,8 @@ class ConnectAttachment(AWSObject):
     props: PropsDictType = {
         "CoreNetworkId": (str, True),
         "EdgeLocation": (str, True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
         "NetworkFunctionGroupName": (str, False),
         "Options": (ConnectAttachmentOptions, True),
         "RoutingPolicyLabel": (str, False),
@@ -63,6 +77,51 @@ class ConnectPeer(AWSObject):
         "PeerAddress": (str, True),
         "SubnetArn": (str, False),
         "Tags": (Tags, False),
+    }
+
+
+class Connection(AWSObject):
+    """
+    `Connection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-connection.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::Connection"
+
+    props: PropsDictType = {
+        "ConnectedDeviceId": (str, True),
+        "ConnectedLinkId": (str, False),
+        "Description": (str, False),
+        "DeviceId": (str, True),
+        "GlobalNetworkId": (str, True),
+        "LinkId": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class ContextStore(AWSObject):
+    """
+    `ContextStore <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-contextstore.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::ContextStore"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "GlobalNetworkId": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class ContextStoreAssociation(AWSObject):
+    """
+    `ContextStoreAssociation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-contextstoreassociation.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::ContextStoreAssociation"
+
+    props: PropsDictType = {
+        "ContextStoreId": (str, True),
+        "ResourceArn": (str, True),
     }
 
 
@@ -165,6 +224,9 @@ class DirectConnectGatewayAttachment(AWSObject):
         "CoreNetworkId": (str, True),
         "DirectConnectGatewayArn": (str, True),
         "EdgeLocations": ([str], True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
+        "NatSystemRouteSupport": (boolean, False),
         "RoutingPolicyLabel": (str, False),
         "Tags": (Tags, False),
     }
@@ -252,10 +314,53 @@ class SiteToSiteVpnAttachment(AWSObject):
 
     props: PropsDictType = {
         "CoreNetworkId": (str, True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
+        "NatSystemRouteSupport": (boolean, False),
         "NetworkFunctionGroupName": (str, False),
         "RoutingPolicyLabel": (str, False),
         "Tags": (Tags, False),
         "VpnConnectionArn": (str, True),
+    }
+
+
+class SseRegion(AWSProperty):
+    """
+    `SseRegion <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkmanager-sseconnect-sseregion.html>`__
+    """
+
+    props: PropsDictType = {
+        "RegionName": (str, True),
+    }
+
+
+class SseConnect(AWSObject):
+    """
+    `SseConnect <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-sseconnect.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::SseConnect"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "SseLicenseModel": (str, False),
+        "SseRegions": ([SseRegion], True),
+        "SseVendor": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class SseConnectTransitGatewayAttachment(AWSObject):
+    """
+    `SseConnectTransitGatewayAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-sseconnecttransitgatewayattachment.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::SseConnectTransitGatewayAttachment"
+
+    props: PropsDictType = {
+        "SseConnectId": (str, True),
+        "Tags": (Tags, False),
+        "TransitGatewayArn": (str, True),
     }
 
 
@@ -324,6 +429,8 @@ class VpcAttachment(AWSObject):
 
     props: PropsDictType = {
         "CoreNetworkId": (str, True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
         "Options": (VpcOptions, False),
         "RoutingPolicyLabel": (str, False),
         "SubnetArns": ([str], True),

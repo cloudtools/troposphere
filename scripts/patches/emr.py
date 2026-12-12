@@ -83,6 +83,34 @@ patches = [
             "Type": "List",
         },
     },
+    # backward compatibility: spec 271.0.0 renamed Cluster.Configuration to
+    # EMRConfiguration. Keep the public emr.Configuration class (and its
+    # validators) and point every reference back at it.
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::EMR::Cluster.EMRConfiguration",
+        "path": "/PropertyTypes/AWS::EMR::Cluster.Configuration",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::EMR::Cluster.Configuration/Properties/Configurations/ItemType",
+        "value": "Configuration",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::EMR::Cluster.InstanceGroupConfig/Properties/Configurations/ItemType",
+        "value": "Configuration",
+    },
+    {
+        "op": "replace",
+        "path": "/PropertyTypes/AWS::EMR::Cluster.InstanceTypeConfig/Properties/Configurations/ItemType",
+        "value": "Configuration",
+    },
+    {
+        "op": "replace",
+        "path": "/ResourceTypes/AWS::EMR::Cluster/Properties/Configurations/ItemType",
+        "value": "Configuration",
+    },
     # EMR Session adds a different Configuration property type. Preserve the
     # existing public emr.Configuration class and give Session its own type.
     {

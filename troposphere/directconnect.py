@@ -131,6 +131,21 @@ class PublicVirtualInterface(AWSObject):
     }
 
 
+class ResiliencyGroup(AWSObject):
+    """
+    `ResiliencyGroup <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-directconnect-resiliencygroup.html>`__
+    """
+
+    resource_type = "AWS::DirectConnect::ResiliencyGroup"
+
+    props: PropsDictType = {
+        "ConnectionArns": ([str], False),
+        "IntendedResiliencyModel": (str, False),
+        "ResiliencyGroupName": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class TransitVirtualInterface(AWSObject):
     """
     `TransitVirtualInterface <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-directconnect-transitvirtualinterface.html>`__

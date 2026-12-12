@@ -266,6 +266,7 @@ class InstanceLaunchTemplate(AWSProperty):
         "LocalStorageConfiguration": (ManagedInstancesLocalStorageConfiguration, False),
         "Monitoring": (str, False),
         "NetworkConfiguration": (ManagedInstancesNetworkConfiguration, True),
+        "NitroEnclavesEnabled": (boolean, False),
         "StorageConfiguration": (ManagedInstancesStorageConfiguration, False),
     }
 
@@ -940,6 +941,129 @@ class ExpressGatewayService(AWSObject):
     }
 
 
+class GatewayTestTrafficHeader(AWSProperty):
+    """
+    `GatewayTestTrafficHeader <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewaytesttrafficheader.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "Values": ([str], True),
+    }
+
+
+class GatewayAlbTestTrafficRules(AWSProperty):
+    """
+    `GatewayAlbTestTrafficRules <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewayalbtesttrafficrules.html>`__
+    """
+
+    props: PropsDictType = {
+        "Header": (GatewayTestTrafficHeader, False),
+    }
+
+
+class GatewayElbAccessLogS3Destination(AWSProperty):
+    """
+    `GatewayElbAccessLogS3Destination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewayelbaccesslogs3destination.html>`__
+    """
+
+    props: PropsDictType = {
+        "Bucket": (str, True),
+        "Prefix": (str, False),
+    }
+
+
+class GatewayElbAccessLogDestination(AWSProperty):
+    """
+    `GatewayElbAccessLogDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewayelbaccesslogdestination.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3": (GatewayElbAccessLogS3Destination, True),
+    }
+
+
+class GatewayElbAccessLogConfiguration(AWSProperty):
+    """
+    `GatewayElbAccessLogConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewayelbaccesslogconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Destination": (GatewayElbAccessLogDestination, False),
+    }
+
+
+class GatewayElbNetworkConfiguration(AWSProperty):
+    """
+    `GatewayElbNetworkConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewayelbnetworkconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "InboundSecurityGroup": (str, False),
+        "IpAddressType": (str, False),
+        "Subnets": ([str], False),
+    }
+
+
+class HostSharedAlbConfiguration(AWSProperty):
+    """
+    `HostSharedAlbConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-hostsharedalbconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AccessLogs": (GatewayElbAccessLogConfiguration, False),
+        "CurrentAlbCount": (integer, False),
+        "HttpDesync": (str, False),
+        "MaxAlbCount": (integer, False),
+        "NetworkConfiguration": (GatewayElbNetworkConfiguration, False),
+        "Port": (integer, False),
+        "Protocol": (str, False),
+        "Scheme": (str, False),
+        "TestTrafficRules": (GatewayAlbTestTrafficRules, False),
+        "WebACLArn": (str, False),
+    }
+
+
+class GatewayConfiguration(AWSProperty):
+    """
+    `GatewayConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-gateway-gatewayconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "HostSharedAlb": (HostSharedAlbConfiguration, True),
+    }
+
+
+class Gateway(AWSObject):
+    """
+    `Gateway <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecs-gateway.html>`__
+    """
+
+    resource_type = "AWS::ECS::Gateway"
+
+    props: PropsDictType = {
+        "Configuration": (GatewayConfiguration, True),
+        "DeletionProtection": (boolean, False),
+        "GatewayName": (str, True),
+        "InfrastructureRoleArn": (str, True),
+        "PropagateTags": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class GatewayClusterAssociations(AWSObject):
+    """
+    `GatewayClusterAssociations <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecs-gatewayclusterassociations.html>`__
+    """
+
+    resource_type = "AWS::ECS::GatewayClusterAssociations"
+
+    props: PropsDictType = {
+        "Cluster": (str, True),
+        "Gateway": (str, True),
+    }
+
+
 class PrimaryTaskSet(AWSObject):
     """
     `PrimaryTaskSet <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecs-primarytaskset.html>`__
@@ -1087,6 +1211,67 @@ class ForceNewDeployment(AWSProperty):
     props: PropsDictType = {
         "EnableForceNewDeployment": (boolean, True),
         "ForceNewDeploymentNonce": (str, False),
+    }
+
+
+class GatewayConnectorDeregistrationDelay(AWSProperty):
+    """
+    `GatewayConnectorDeregistrationDelay <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnectorderegistrationdelay.html>`__
+    """
+
+    props: PropsDictType = {
+        "TimeoutSeconds": (integer, False),
+    }
+
+
+class GatewayConnectorFilters(AWSProperty):
+    """
+    `GatewayConnectorFilters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnectorfilters.html>`__
+    """
+
+    props: PropsDictType = {
+        "AccessTypes": ([str], False),
+    }
+
+
+class GatewayConnectorHealthCheckMatcher(AWSProperty):
+    """
+    `GatewayConnectorHealthCheckMatcher <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnectorhealthcheckmatcher.html>`__
+    """
+
+    props: PropsDictType = {
+        "GrpcCode": (str, False),
+        "HttpCode": (str, False),
+    }
+
+
+class GatewayConnectorHealthCheck(AWSProperty):
+    """
+    `GatewayConnectorHealthCheck <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnectorhealthcheck.html>`__
+    """
+
+    props: PropsDictType = {
+        "HealthCheckIntervalSeconds": (integer, False),
+        "HealthCheckPath": (str, False),
+        "HealthCheckPort": (integer, False),
+        "HealthCheckProtocol": (str, False),
+        "HealthCheckTimeoutSeconds": (integer, False),
+        "HealthyThresholdCount": (integer, False),
+        "Matcher": (GatewayConnectorHealthCheckMatcher, False),
+        "UnhealthyThresholdCount": (integer, False),
+    }
+
+
+class GatewayConnector(AWSProperty):
+    """
+    `GatewayConnector <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-gatewayconnector.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeregistrationDelay": (GatewayConnectorDeregistrationDelay, False),
+        "Filters": (GatewayConnectorFilters, False),
+        "HealthCheck": (GatewayConnectorHealthCheck, False),
+        "PortName": (str, True),
     }
 
 
@@ -1383,6 +1568,7 @@ class Service(AWSObject):
         "EnableECSManagedTags": (boolean, False),
         "EnableExecuteCommand": (boolean, False),
         "ForceNewDeployment": (ForceNewDeployment, False),
+        "GatewayConnectors": ([GatewayConnector], False),
         "HealthCheckGracePeriodSeconds": (integer, False),
         "LaunchType": (launch_type_validator, False),
         "LoadBalancers": ([LoadBalancer], False),
@@ -1471,12 +1657,34 @@ class PortMapping(AWSProperty):
     }
 
 
+class NvidiaMpsAllocation(AWSProperty):
+    """
+    `NvidiaMpsAllocation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-taskdefinition-nvidiampsallocation.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxComputePercent": (integer, False),
+        "Memory": (integer, True),
+    }
+
+
+class SharingStrategy(AWSProperty):
+    """
+    `SharingStrategy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-taskdefinition-sharingstrategy.html>`__
+    """
+
+    props: PropsDictType = {
+        "NvidiaMps": (NvidiaMpsAllocation, True),
+    }
+
+
 class ResourceRequirement(AWSProperty):
     """
     `ResourceRequirement <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-taskdefinition-resourcerequirement.html>`__
     """
 
     props: PropsDictType = {
+        "SharingStrategy": (SharingStrategy, False),
         "Type": (str, True),
         "Value": (str, False),
     }
@@ -1580,6 +1788,17 @@ class RuntimePlatform(AWSProperty):
         validate_runtime_platform(self)
 
 
+class TrustedExecutionConfiguration(AWSProperty):
+    """
+    `TrustedExecutionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-taskdefinition-trustedexecutionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AttestationPolicy": (str, False),
+        "IsolationMode": (str, True),
+    }
+
+
 class TaskDefinition(AWSObject):
     """
     `TaskDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecs-taskdefinition.html>`__
@@ -1604,6 +1823,7 @@ class TaskDefinition(AWSObject):
         "RuntimePlatform": (RuntimePlatform, False),
         "Tags": (Tags, False),
         "TaskRoleArn": (str, False),
+        "TrustedExecutionConfiguration": (TrustedExecutionConfiguration, False),
         "Volumes": ([Volume], False),
     }
 
@@ -1981,6 +2201,16 @@ class IngressPathSummary(AWSProperty):
     }
 
 
+class LogDriverVolumeConfiguration(AWSProperty):
+    """
+    `LogDriverVolumeConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-daemontaskdefinition-logdrivervolumeconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Driver": (str, True),
+    }
+
+
 class ServiceRevisionLoadBalancer(AWSProperty):
     """
     `ServiceRevisionLoadBalancer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-servicerevision-servicerevisionloadbalancer.html>`__
@@ -2014,6 +2244,16 @@ class Resource(AWSProperty):
         "Name": (str, False),
         "StringSetValue": ([str], False),
         "Type": (str, False),
+    }
+
+
+class ServiceConnectContainerConfiguration(AWSProperty):
+    """
+    `ServiceConnectContainerConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecs-service-serviceconnectcontainerconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "LogLevel": (str, False),
     }
 
 

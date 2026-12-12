@@ -17,6 +17,110 @@ from .validators.cloudwatch import (
 )
 
 
+class AccessGrantPrincipalAttribute(AWSProperty):
+    """
+    `AccessGrantPrincipalAttribute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-accessgrant-accessgrantprincipalattribute.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, True),
+        "Value": (str, True),
+    }
+
+
+class AccessGrantPrincipal(AWSProperty):
+    """
+    `AccessGrantPrincipal <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-accessgrant-accessgrantprincipal.html>`__
+    """
+
+    props: PropsDictType = {
+        "PrincipalAttributes": ([AccessGrantPrincipalAttribute], False),
+        "PrincipalId": (str, False),
+        "PrincipalType": (str, True),
+    }
+
+
+class ResourceScope(AWSProperty):
+    """
+    `ResourceScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-accessgrant-resourcescope.html>`__
+    """
+
+    props: PropsDictType = {
+        "ResourceArns": ([str], False),
+        "ResourceType": (str, True),
+        "RowScopeGroups": (dict, False),
+        "SignalTypes": ([str], False),
+        "Tags": (dict, False),
+    }
+
+
+class ScopedActions(AWSProperty):
+    """
+    `ScopedActions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-accessgrant-scopedactions.html>`__
+    """
+
+    props: PropsDictType = {
+        "Actions": ([str], True),
+        "ContextConditions": (dict, False),
+        "Resources": ([ResourceScope], False),
+    }
+
+
+class AccessGrant(AWSObject):
+    """
+    `AccessGrant <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-accessgrant.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::AccessGrant"
+
+    props: PropsDictType = {
+        "DomainId": (str, True),
+        "Name": (str, True),
+        "Permission": (str, True),
+        "Principal": (AccessGrantPrincipal, True),
+        "ScopedActions": ([ScopedActions], False),
+        "SpaceId": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class AccessProfile(AWSObject):
+    """
+    `AccessProfile <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-accessprofile.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::AccessProfile"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, True),
+        "SpaceId": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class AlarmTagsPropagation(AWSProperty):
+    """
+    `AlarmTagsPropagation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-logalarm-alarmtagspropagation.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
+        "ExcludedTagKeys": ([str], False),
+        "IncludedTagKeys": ([str], False),
+    }
+
+
+class ActionConfiguration(AWSProperty):
+    """
+    `ActionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-logalarm-actionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AlarmTagsPropagation": (AlarmTagsPropagation, False),
+    }
+
+
 class AlarmPromQLCriteria(AWSProperty):
     """
     `AlarmPromQLCriteria <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-alarmpromqlcriteria.html>`__
@@ -131,6 +235,7 @@ class Alarm(AWSObject):
     resource_type = "AWS::CloudWatch::Alarm"
 
     props: PropsDictType = {
+        "ActionConfiguration": (ActionConfiguration, False),
         "ActionsEnabled": (boolean, False),
         "AlarmActions": ([str], False),
         "AlarmDescription": (str, False),
@@ -209,6 +314,189 @@ class AlarmMuteRule(AWSObject):
         "Name": (str, False),
         "Rule": (Rule, True),
         "StartDate": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
+class NoData(AWSProperty):
+    """
+    `NoData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-nodata.html>`__
+    """
+
+    props: PropsDictType = {
+        "TreatAs": (str, True),
+    }
+
+
+class SloBurnRateCondition(AWSProperty):
+    """
+    `SloBurnRateCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloburnratecondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "CriticalThreshold": (double, False),
+        "ShortWindowMinutes": (integer, False),
+        "WarningThreshold": (double, False),
+        "WindowMinutes": (integer, True),
+    }
+
+
+class SloErrorBudgetCondition(AWSProperty):
+    """
+    `SloErrorBudgetCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloerrorbudgetcondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "CriticalThreshold": (double, False),
+        "WarningThreshold": (double, False),
+    }
+
+
+class SloAlertCondition(AWSProperty):
+    """
+    `SloAlertCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloalertcondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "BurnRate": (SloBurnRateCondition, False),
+        "ErrorBudget": (SloErrorBudgetCondition, False),
+    }
+
+
+class SloEvaluation(AWSProperty):
+    """
+    `SloEvaluation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloevaluation.html>`__
+    """
+
+    props: PropsDictType = {
+        "IntervalSeconds": (integer, True),
+        "PendingDurationSeconds": (integer, False),
+        "RecoveryDurationSeconds": (integer, False),
+    }
+
+
+class SloRule(AWSProperty):
+    """
+    `SloRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-slorule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Condition": (SloAlertCondition, True),
+        "Evaluation": (SloEvaluation, True),
+        "NoData": (NoData, False),
+        "SloId": (str, True),
+    }
+
+
+class Condition(AWSProperty):
+    """
+    `Condition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-condition.html>`__
+    """
+
+    props: PropsDictType = {
+        "Comparator": (str, False),
+        "CriticalThreshold": (double, False),
+        "ThresholdField": (str, False),
+        "ThresholdMode": (str, False),
+        "WarningThreshold": (double, False),
+    }
+
+
+class Evaluation(AWSProperty):
+    """
+    `Evaluation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-evaluation.html>`__
+    """
+
+    props: PropsDictType = {
+        "IntervalSeconds": (integer, True),
+        "PendingDurationSeconds": (integer, False),
+        "RecoveryDurationSeconds": (integer, False),
+    }
+
+
+class Query(AWSProperty):
+    """
+    `Query <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-query.html>`__
+    """
+
+    props: PropsDictType = {
+        "Expression": (str, True),
+        "Language": (str, True),
+    }
+
+
+class TelemetryRule(AWSProperty):
+    """
+    `TelemetryRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-telemetryrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Condition": (Condition, True),
+        "Evaluation": (Evaluation, True),
+        "NoData": (NoData, False),
+        "Query": (Query, True),
+    }
+
+
+class AlertRule(AWSProperty):
+    """
+    `AlertRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-rule.html>`__
+    """
+
+    props: PropsDictType = {
+        "SloRule": (SloRule, False),
+        "TelemetryRule": (TelemetryRule, False),
+    }
+
+
+class Target(AWSProperty):
+    """
+    `Target <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-target.html>`__
+    """
+
+    props: PropsDictType = {
+        "Arn": (str, True),
+        "Metadata": (dict, False),
+        "Type": (str, True),
+    }
+
+
+class Trigger(AWSProperty):
+    """
+    `Trigger <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-trigger.html>`__
+    """
+
+    props: PropsDictType = {
+        "StateValues": ([str], False),
+    }
+
+
+class NotificationRule(AWSProperty):
+    """
+    `NotificationRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-notificationrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Target": (Target, True),
+        "Trigger": (Trigger, True),
+    }
+
+
+class Alert(AWSObject):
+    """
+    `Alert <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-alert.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::Alert"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, True),
+        "NotificationRules": ([NotificationRule], False),
+        "NotificationsEnabled": (boolean, False),
+        "ProfileId": (str, True),
+        "Rule": (AlertRule, True),
+        "SpaceId": (str, True),
         "Tags": (Tags, False),
     }
 
@@ -296,6 +584,7 @@ class CompositeAlarm(AWSObject):
     resource_type = "AWS::CloudWatch::CompositeAlarm"
 
     props: PropsDictType = {
+        "ActionConfiguration": (ActionConfiguration, False),
         "ActionsEnabled": (boolean, False),
         "ActionsSuppressor": (str, False),
         "ActionsSuppressorExtensionPeriod": (integer, False),
@@ -325,6 +614,181 @@ class Dashboard(AWSObject):
 
     def validate(self):
         validate_dashboard(self)
+
+
+class IdentityCenterConfiguration(AWSProperty):
+    """
+    `IdentityCenterConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-domainfororganization-identitycenterconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "IdentityCenterInstanceArn": (str, False),
+    }
+
+
+class IdentityProviderConfiguration(AWSProperty):
+    """
+    `IdentityProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-domainfororganization-identityproviderconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "IdentityCenterConfiguration": (IdentityCenterConfiguration, False),
+    }
+
+
+class Domain(AWSObject):
+    """
+    `Domain <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-domain.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::Domain"
+
+    props: PropsDictType = {
+        "IdentityProviderConfiguration": (IdentityProviderConfiguration, False),
+        "IdentityProviders": ([str], True),
+        "Name": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class PrincipalAttribute(AWSProperty):
+    """
+    `PrincipalAttribute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-domainaccessgrantfororganization-principalattribute.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, True),
+        "Value": (str, True),
+    }
+
+
+class OrganizationAccessGrantPrincipal(AWSProperty):
+    """
+    `OrganizationAccessGrantPrincipal <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-domainaccessgrantfororganization-organizationaccessgrantprincipal.html>`__
+    """
+
+    props: PropsDictType = {
+        "PrincipalAttributes": ([PrincipalAttribute], False),
+        "PrincipalId": (str, False),
+        "PrincipalType": (str, True),
+    }
+
+
+class DomainAccessGrantForOrganization(AWSObject):
+    """
+    `DomainAccessGrantForOrganization <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-domainaccessgrantfororganization.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::DomainAccessGrantForOrganization"
+
+    props: PropsDictType = {
+        "DomainId": (str, True),
+        "Name": (str, True),
+        "Permission": (str, True),
+        "Principal": (OrganizationAccessGrantPrincipal, True),
+        "Tags": (Tags, False),
+    }
+
+
+class DomainForOrganization(AWSObject):
+    """
+    `DomainForOrganization <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-domainfororganization.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::DomainForOrganization"
+
+    props: PropsDictType = {
+        "DomainAccessRoleArn": (str, True),
+        "IdentityProviderConfiguration": (IdentityProviderConfiguration, False),
+        "IdentityProviders": ([str], True),
+        "Name": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class DatasetExperimentConfig(AWSProperty):
+    """
+    `DatasetExperimentConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-datasetexperimentconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "CollectTraceStats": (boolean, False),
+        "ExecutionRoleArn": (str, True),
+        "ResultsLogGroup": (str, True),
+        "TraceLogGroups": ([str], False),
+    }
+
+
+class ExperimentConfig(AWSProperty):
+    """
+    `ExperimentConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-experimentconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Dataset": (DatasetExperimentConfig, True),
+    }
+
+
+class AgentCoreRuntimeDefinition(AWSProperty):
+    """
+    `AgentCoreRuntimeDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-agentcoreruntimedefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "RuntimeArn": (str, True),
+    }
+
+
+class HttpsEndpointDefinition(AWSProperty):
+    """
+    `HttpsEndpointDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-httpsendpointdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "BaseUrl": (str, True),
+    }
+
+
+class TargetDefinition(AWSProperty):
+    """
+    `TargetDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-targetdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "AgentCoreRuntime": (AgentCoreRuntimeDefinition, False),
+        "Custom": (dict, False),
+        "HttpsEndpoint": (HttpsEndpointDefinition, False),
+    }
+
+
+class ExperimentTarget(AWSProperty):
+    """
+    `ExperimentTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-experimenttarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "Definition": (TargetDefinition, True),
+        "Environment": (str, True),
+        "Name": (str, False),
+        "ServiceName": (str, True),
+    }
+
+
+class Experiment(AWSObject):
+    """
+    `Experiment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-experiment.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::Experiment"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "ExperimentConfig": (ExperimentConfig, True),
+        "ExperimentType": (str, True),
+        "Name": (str, False),
+        "Tags": (Tags, False),
+        "Target": (ExperimentTarget, True),
+    }
 
 
 class InsightRule(AWSObject):
@@ -426,6 +890,7 @@ class LogAlarm(AWSObject):
     resource_type = "AWS::CloudWatch::LogAlarm"
 
     props: PropsDictType = {
+        "ActionConfiguration": (ActionConfiguration, False),
         "ActionLogLineCount": (integer, False),
         "ActionLogLineRoleArn": (str, False),
         "ActionsEnabled": (boolean, False),
@@ -442,6 +907,21 @@ class LogAlarm(AWSObject):
         "Threshold": (double, True),
         "TreatMissingData": (str, False),
         "WarmUpConfiguration": (WarmUpConfiguration, False),
+    }
+
+
+class MetricDataQueryDefinition(AWSObject):
+    """
+    `MetricDataQueryDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-metricdataquerydefinition.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::MetricDataQueryDefinition"
+
+    props: PropsDictType = {
+        "Expression": (str, True),
+        "Path": (str, True),
+        "Tags": (Tags, False),
+        "Type": (str, True),
     }
 
 
@@ -522,6 +1002,22 @@ class OTelEnrichment(AWSObject):
     }
 
 
+class OmniDashboard(AWSObject):
+    """
+    `OmniDashboard <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-omnidashboard.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::OmniDashboard"
+
+    props: PropsDictType = {
+        "Body": (str, True),
+        "Description": (str, False),
+        "Name": (str, True),
+        "SpaceId": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class ResourceMetricSelection(AWSProperty):
     """
     `ResourceMetricSelection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-resourcemetricsconfiguration-resourcemetricselection.html>`__
@@ -542,6 +1038,34 @@ class ResourceMetricsConfiguration(AWSObject):
     props: PropsDictType = {
         "MetricSelections": ([ResourceMetricSelection], False),
         "ResourceArn": (str, True),
+    }
+
+
+class EncryptionConfiguration(AWSProperty):
+    """
+    `EncryptionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-space-encryptionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "EncryptionStrategy": (str, True),
+        "KmsKeyArn": (str, False),
+    }
+
+
+class Space(AWSObject):
+    """
+    `Space <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-space.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::Space"
+
+    props: PropsDictType = {
+        "AgentCoreEvaluationRoleArn": (str, False),
+        "DataAccessRoleArn": (str, True),
+        "DomainId": (str, True),
+        "EncryptionConfiguration": (EncryptionConfiguration, False),
+        "Name": (str, True),
+        "Tags": (Tags, False),
     }
 
 

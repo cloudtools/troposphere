@@ -182,6 +182,7 @@ class DBCluster(AWSObject):
         "Tags": (validate_tags_or_list, False),
         "UseLatestRestorableTime": (boolean, False),
         "VpcSecurityGroupIds": ([str], False),
+        "WithExpressConfiguration": (boolean, False),
     }
 
 

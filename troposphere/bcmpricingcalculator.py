@@ -9,6 +9,21 @@
 from . import AWSObject, AWSProperty, PropsDictType, Tags
 
 
+class BillEstimate(AWSObject):
+    """
+    `BillEstimate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bcmpricingcalculator-billestimate.html>`__
+    """
+
+    resource_type = "AWS::BcmPricingCalculator::BillEstimate"
+
+    props: PropsDictType = {
+        "BillScenarioId": (str, False),
+        "ExpiresAt": (str, False),
+        "Name": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class BillScenario(AWSObject):
     """
     `BillScenario <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bcmpricingcalculator-billscenario.html>`__

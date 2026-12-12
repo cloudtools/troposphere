@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -9,6 +9,38 @@
 from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean
 from .validators.ecr import policytypes
+
+
+class PublicPremiumRepositoryCatalogData(AWSProperty):
+    """
+    `PublicPremiumRepositoryCatalogData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-publicpremiumrepository-repositorycatalogdata.html>`__
+    """
+
+    props: PropsDictType = {
+        "AboutText": (str, False),
+        "Architectures": ([str], False),
+        "Categories": ([str], False),
+        "OperatingSystems": ([str], False),
+        "RepositoryDescription": (str, False),
+        "UsageText": (str, False),
+    }
+
+
+class PublicPremiumRepository(AWSObject):
+    """
+    `PublicPremiumRepository <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecr-publicpremiumrepository.html>`__
+    """
+
+    resource_type = "AWS::ECR::PublicPremiumRepository"
+
+    props: PropsDictType = {
+        "MarketplaceProducts": ([str], True),
+        "RepositoryCatalogData": (PublicPremiumRepositoryCatalogData, False),
+        "RepositoryName": (str, True),
+        "RepositoryPolicyText": (dict, False),
+        "State": (str, False),
+        "Tags": (Tags, False),
+    }
 
 
 class RepositoryCatalogData(AWSProperty):
@@ -54,6 +86,7 @@ class PullThroughCacheRule(AWSObject):
         "UpstreamRegistry": (str, False),
         "UpstreamRegistryUrl": (str, False),
         "UpstreamRepositoryPrefix": (str, False),
+        "UpstreamRoleArn": (str, False),
     }
 
 
@@ -116,6 +149,16 @@ class RegistryScanningConfiguration(AWSObject):
     }
 
 
+class DeleteReplication(AWSProperty):
+    """
+    `DeleteReplication <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-replicationconfiguration-deletereplication.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
+    }
+
+
 class ReplicationDestination(AWSProperty):
     """
     `ReplicationDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-replicationconfiguration-replicationdestination.html>`__
@@ -133,6 +176,7 @@ class ReplicationRule(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DeleteReplication": (DeleteReplication, False),
         "Destinations": ([ReplicationDestination], True),
         "RepositoryFilters": ([RepositoryFilter], False),
     }

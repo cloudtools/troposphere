@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -333,6 +333,17 @@ class EcrConfiguration(AWSProperty):
     }
 
 
+class ScanResultCondition(AWSProperty):
+    """
+    `ScanResultCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-imagepipeline-scanresultcondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "FixAvailable": (boolean, False),
+        "MaximumSeverityLabel": (str, True),
+    }
+
+
 class ImageScanningConfiguration(AWSProperty):
     """
     `ImageScanningConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-imagepipeline-imagescanningconfiguration.html>`__
@@ -341,6 +352,8 @@ class ImageScanningConfiguration(AWSProperty):
     props: PropsDictType = {
         "EcrConfiguration": (EcrConfiguration, False),
         "ImageScanningEnabled": (boolean, False),
+        "ImageScanningTypes": ([str], False),
+        "ScanResultCondition": (ScanResultCondition, False),
     }
 
 
@@ -553,6 +566,27 @@ class Logging(AWSProperty):
     }
 
 
+class AutoScalingGroup(AWSProperty):
+    """
+    `AutoScalingGroup <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-infrastructureconfiguration-autoscalinggroup.html>`__
+    """
+
+    props: PropsDictType = {
+        "CapacityWaitTimeoutSeconds": (integer, False),
+        "Name": (str, True),
+    }
+
+
+class ParentInstance(AWSProperty):
+    """
+    `ParentInstance <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-infrastructureconfiguration-parentinstance.html>`__
+    """
+
+    props: PropsDictType = {
+        "AutoScalingGroup": (AutoScalingGroup, True),
+    }
+
+
 class Placement(AWSProperty):
     """
     `Placement <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-infrastructureconfiguration-placement.html>`__
@@ -581,12 +615,14 @@ class InfrastructureConfiguration(AWSObject):
         "KeyPair": (str, False),
         "Logging": (Logging, False),
         "Name": (str, True),
+        "ParentInstance": (ParentInstance, False),
         "Placement": (Placement, False),
         "ResourceTags": (dict, False),
         "SecurityGroupIds": ([str], False),
         "SnsTopicArn": (str, False),
         "SubnetId": (str, False),
         "Tags": (dict, False),
+        "TerminateInstanceOnCompletion": (boolean, False),
         "TerminateInstanceOnFailure": (boolean, False),
     }
 

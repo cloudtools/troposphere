@@ -20,6 +20,14 @@ tests.test\_apigatewayv2 module
    :undoc-members:
    :show-inheritance:
 
+tests.test\_appconfig module
+----------------------------
+
+.. automodule:: tests.test_appconfig
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 tests.test\_appsync module
 --------------------------
 
@@ -60,6 +68,14 @@ tests.test\_cloudformation module
    :undoc-members:
    :show-inheritance:
 
+tests.test\_cloudfront module
+-----------------------------
+
+.. automodule:: tests.test_cloudfront
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 tests.test\_cloudwatch module
 -----------------------------
 
@@ -92,10 +108,26 @@ tests.test\_config module
    :undoc-members:
    :show-inheritance:
 
+tests.test\_controltower module
+-------------------------------
+
+.. automodule:: tests.test_controltower
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 tests.test\_dict module
 -----------------------
 
 .. automodule:: tests.test_dict
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_dlm module
+----------------------
+
+.. automodule:: tests.test_dlm
    :members:
    :undoc-members:
    :show-inheritance:
@@ -172,6 +204,30 @@ tests.test\_examples\_template\_generator module
    :undoc-members:
    :show-inheritance:
 
+tests.test\_findinmap module
+----------------------------
+
+.. automodule:: tests.test_findinmap
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_fix\_copyright module
+---------------------------------
+
+.. automodule:: tests.test_fix_copyright
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_fsx module
+----------------------
+
+.. automodule:: tests.test_fsx
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 tests.test\_guardduty module
 ----------------------------
 
@@ -188,6 +244,22 @@ tests.test\_int\_type module
    :undoc-members:
    :show-inheritance:
 
+tests.test\_iottwinmaker module
+-------------------------------
+
+.. automodule:: tests.test_iottwinmaker
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_language\_extensions module
+---------------------------------------
+
+.. automodule:: tests.test_language_extensions
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 tests.test\_logs module
 -----------------------
 
@@ -200,6 +272,14 @@ tests.test\_mappings module
 ---------------------------
 
 .. automodule:: tests.test_mappings
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_networkfirewall module
+----------------------------------
+
+.. automodule:: tests.test_networkfirewall
    :members:
    :undoc-members:
    :show-inheritance:
@@ -244,10 +324,34 @@ tests.test\_rds module
    :undoc-members:
    :show-inheritance:
 
+tests.test\_resiliencehub module
+--------------------------------
+
+.. automodule:: tests.test_resiliencehub
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_route53 module
+--------------------------
+
+.. automodule:: tests.test_route53
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 tests.test\_s3 module
 ---------------------
 
 .. automodule:: tests.test_s3
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_scheduler module
+----------------------------
+
+.. automodule:: tests.test_scheduler
    :members:
    :undoc-members:
    :show-inheritance:
@@ -264,6 +368,14 @@ tests.test\_sqs module
 ----------------------
 
 .. automodule:: tests.test_sqs
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_ssm module
+----------------------
+
+.. automodule:: tests.test_ssm
    :members:
    :undoc-members:
    :show-inheritance:
@@ -312,6 +424,14 @@ tests.test\_validators module
 -----------------------------
 
 .. automodule:: tests.test_validators
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+tests.test\_wafv2 module
+------------------------
+
+.. automodule:: tests.test_wafv2
    :members:
    :undoc-members:
    :show-inheritance:

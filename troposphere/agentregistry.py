@@ -10,6 +10,29 @@ from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean
 
 
+class Identifier(AWSProperty):
+    """
+    `Identifier <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-publisher-identifier.html>`__
+    """
+
+    props: PropsDictType = {
+        "Domain": (str, True),
+    }
+
+
+class Publisher(AWSObject):
+    """
+    `Publisher <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-agentregistry-publisher.html>`__
+    """
+
+    resource_type = "AWS::AgentRegistry::Publisher"
+
+    props: PropsDictType = {
+        "Tags": (Tags, False),
+        "Value": (Identifier, True),
+    }
+
+
 class ApprovalConfiguration(AWSProperty):
     """
     `ApprovalConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registry-approvalconfiguration.html>`__
@@ -254,12 +277,37 @@ class AgUiDescriptor(AWSProperty):
     }
 
 
+class SkillSourceCredentialProviderUnion(AWSProperty):
+    """
+    `SkillSourceCredentialProviderUnion <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillsourcecredentialproviderunion.html>`__
+    """
+
+    props: PropsDictType = {
+        "IamCredentialProvider": (RegistryRecordIamCredentialProvider, False),
+    }
+
+
+class SkillSourceCredentialProviderConfiguration(AWSProperty):
+    """
+    `SkillSourceCredentialProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillsourcecredentialproviderconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "CredentialProvider": (SkillSourceCredentialProviderUnion, True),
+        "CredentialProviderType": (str, True),
+    }
+
+
 class SkillMdSourceFromUrl(AWSProperty):
     """
     `SkillMdSourceFromUrl <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillmdsourcefromurl.html>`__
     """
 
     props: PropsDictType = {
+        "CredentialProviderConfigurations": (
+            [SkillSourceCredentialProviderConfiguration],
+            False,
+        ),
         "Url": (str, True),
     }
 
@@ -286,6 +334,36 @@ class AgentSkillsMdDescriptor(AWSProperty):
     }
 
 
+class AgentSkillsPackageDescriptor(AWSProperty):
+    """
+    `AgentSkillsPackageDescriptor <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillspackagedescriptor.html>`__
+    """
+
+    props: PropsDictType = {
+        "Source": (SkillMdSource, False),
+    }
+
+
+class S3SourceConfiguration(AWSProperty):
+    """
+    `S3SourceConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-s3sourceconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "BucketOwnerAccountId": (str, False),
+    }
+
+
+class AgentSkillsSourceConfiguration(AWSProperty):
+    """
+    `AgentSkillsSourceConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillssourceconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3": (S3SourceConfiguration, True),
+    }
+
+
 class AgentSkillsAdditionalData(AWSProperty):
     """
     `AgentSkillsAdditionalData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillsadditionaldata.html>`__
@@ -293,6 +371,8 @@ class AgentSkillsAdditionalData(AWSProperty):
 
     props: PropsDictType = {
         "SkillMd": (AgentSkillsMdDescriptor, False),
+        "SkillPackage": (AgentSkillsPackageDescriptor, False),
+        "SourceConfiguration": (AgentSkillsSourceConfiguration, False),
     }
 
 
@@ -394,4 +474,36 @@ class RegistryRecord(AWSObject):
         "RecordVersion": (str, False),
         "RegistryId": (str, False),
         "Tags": (Tags, False),
+    }
+
+
+class RegistryRecordArtifact(AWSProperty):
+    """
+    `RegistryRecordArtifact <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-registryrecordartifact.html>`__
+    """
+
+    props: PropsDictType = {
+        "Sha256": (str, False),
+    }
+
+
+class S3SynchronizedSource(AWSProperty):
+    """
+    `S3SynchronizedSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-s3synchronizedsource.html>`__
+    """
+
+    props: PropsDictType = {
+        "ETag": (str, False),
+        "SynchronizedAt": (str, True),
+        "VersionId": (str, False),
+    }
+
+
+class RegistryRecordSynchronizedSource(AWSProperty):
+    """
+    `RegistryRecordSynchronizedSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-registryrecordsynchronizedsource.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3": (S3SynchronizedSource, True),
     }

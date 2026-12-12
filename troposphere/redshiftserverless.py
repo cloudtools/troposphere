@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -8,6 +8,60 @@
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean, integer
+
+
+class ConfigParameter(AWSProperty):
+    """
+    `ConfigParameter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-workgroup-configparameter.html>`__
+    """
+
+    props: PropsDictType = {
+        "ParameterKey": (str, False),
+        "ParameterValue": (str, False),
+    }
+
+
+class S3TablePublishStatus(AWSProperty):
+    """
+    `S3TablePublishStatus <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-expressconfiguration-s3tablepublishstatus.html>`__
+    """
+
+    props: PropsDictType = {
+        "EnabledAll": (boolean, False),
+        "LastIngestionTimes": (dict, False),
+        "S3TableNamespace": (str, False),
+        "S3Tables": ([str], False),
+    }
+
+
+class LoggingConfiguration(AWSProperty):
+    """
+    `LoggingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-expressconfiguration-loggingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "LogDestinationType": (str, False),
+        "LogExports": ([str], False),
+        "S3TableAction": (str, False),
+        "S3TableGranularity": (str, False),
+        "S3TableKmsKeyId": (str, False),
+        "S3TableNames": ([str], False),
+        "S3TablePublishStatus": (S3TablePublishStatus, False),
+    }
+
+
+class ExpressConfiguration(AWSObject):
+    """
+    `ExpressConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-redshiftserverless-expressconfiguration.html>`__
+    """
+
+    resource_type = "AWS::RedshiftServerless::ExpressConfiguration"
+
+    props: PropsDictType = {
+        "ConfigParameters": ([ConfigParameter], False),
+        "LoggingConfiguration": (LoggingConfiguration, False),
+        "MaxCapacity": (integer, False),
+    }
 
 
 class SnapshotCopyConfiguration(AWSProperty):
@@ -73,17 +127,6 @@ class Snapshot(AWSObject):
         "RetentionPeriod": (integer, False),
         "SnapshotName": (str, True),
         "Tags": (Tags, False),
-    }
-
-
-class ConfigParameter(AWSProperty):
-    """
-    `ConfigParameter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-workgroup-configparameter.html>`__
-    """
-
-    props: PropsDictType = {
-        "ParameterKey": (str, False),
-        "ParameterValue": (str, False),
     }
 
 
@@ -186,6 +229,17 @@ class Workgroup(AWSObject):
         "TrackName": (str, False),
         "Workgroup": (WorkgroupProperty, False),
         "WorkgroupName": (str, True),
+    }
+
+
+class ExpressConfigurationEndpoint(AWSProperty):
+    """
+    `ExpressConfigurationEndpoint <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-expressconfiguration-endpoint.html>`__
+    """
+
+    props: PropsDictType = {
+        "Address": (str, False),
+        "Port": (integer, False),
     }
 
 

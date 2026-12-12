@@ -10,6 +10,20 @@ from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean, double, integer
 
 
+class Application(AWSObject):
+    """
+    `Application <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-application.html>`__
+    """
+
+    resource_type = "AWS::MGN::Application"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class ConnectorSsmCommandConfig(AWSProperty):
     """
     `ConnectorSsmCommandConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-connector-connectorssmcommandconfig.html>`__
@@ -178,6 +192,17 @@ class LaunchConfigurationTemplate(AWSObject):
     }
 
 
+class CidrMapping(AWSProperty):
+    """
+    `CidrMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-cidrmapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "OriginalCidr": (str, True),
+        "UpdatedCidr": (str, True),
+    }
+
+
 class SourceS3Configuration(AWSProperty):
     """
     `SourceS3Configuration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-sources3configuration.html>`__
@@ -233,6 +258,7 @@ class NetworkMigrationDefinition(AWSObject):
     resource_type = "AWS::MGN::NetworkMigrationDefinition"
 
     props: PropsDictType = {
+        "CidrMappings": ([CidrMapping], False),
         "Description": (str, False),
         "Name": (str, True),
         "ScopeTags": (dict, False),
@@ -241,6 +267,34 @@ class NetworkMigrationDefinition(AWSObject):
         "TargetDeployment": (str, False),
         "TargetNetwork": (TargetNetwork, True),
         "TargetS3Configuration": (TargetS3Configuration, True),
+        "VpcProvisioningStrategy": (str, False),
+    }
+
+
+class ReplicationConfigurationTemplate(AWSObject):
+    """
+    `ReplicationConfigurationTemplate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-replicationconfigurationtemplate.html>`__
+    """
+
+    resource_type = "AWS::MGN::ReplicationConfigurationTemplate"
+
+    props: PropsDictType = {
+        "AssociateDefaultSecurityGroup": (boolean, True),
+        "BandwidthThrottling": (integer, True),
+        "CreatePublicIP": (boolean, True),
+        "DataPlaneRouting": (str, True),
+        "DefaultLargeStagingDiskType": (str, True),
+        "EbsEncryption": (str, True),
+        "EbsEncryptionKeyArn": (str, False),
+        "InternetProtocol": (str, False),
+        "ReplicationServerInstanceType": (str, True),
+        "ReplicationServersSecurityGroupsIDs": ([str], True),
+        "StagingAreaSubnetId": (str, True),
+        "StagingAreaTags": (dict, True),
+        "StoreSnapshotOnLocalZone": (boolean, False),
+        "Tags": (Tags, False),
+        "UseDedicatedReplicationServer": (boolean, True),
+        "UseFipsEndpoint": (boolean, False),
     }
 
 
@@ -252,6 +306,20 @@ class SourceServer(AWSObject):
     resource_type = "AWS::MGN::SourceServer"
 
     props: PropsDictType = {}
+
+
+class Wave(AWSObject):
+    """
+    `Wave <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-wave.html>`__
+    """
+
+    resource_type = "AWS::MGN::Wave"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, True),
+        "Tags": (Tags, False),
+    }
 
 
 class CPU(AWSProperty):
@@ -507,4 +575,16 @@ class SourceServerConnectorAction(AWSProperty):
     props: PropsDictType = {
         "ConnectorArn": (str, False),
         "CredentialsSecretArn": (str, False),
+    }
+
+
+class WaveAggregatedStatus(AWSProperty):
+    """
+    `WaveAggregatedStatus <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-wave-waveaggregatedstatus.html>`__
+    """
+
+    props: PropsDictType = {
+        "HealthStatus": (str, False),
+        "ProgressStatus": (str, False),
+        "TotalApplications": (integer, False),
     }

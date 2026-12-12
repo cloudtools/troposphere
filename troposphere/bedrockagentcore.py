@@ -200,6 +200,16 @@ class CapacityReservationSpecification(AWSProperty):
     }
 
 
+class CpuOptions(AWSProperty):
+    """
+    `CpuOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-cpuoptions.html>`__
+    """
+
+    props: PropsDictType = {
+        "NestedVirtualization": (str, False),
+    }
+
+
 class EphemeralEBSVolumeConfiguration(AWSProperty):
     """
     `EphemeralEBSVolumeConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-ephemeralebsvolumeconfiguration.html>`__
@@ -257,6 +267,7 @@ class LaunchParameters(AWSProperty):
 
     props: PropsDictType = {
         "CapacityReservationSpecification": (CapacityReservationSpecification, False),
+        "CpuOptions": (CpuOptions, False),
         "EphemeralVolumes": ([EphemeralBlockDeviceMapping], False),
         "InstanceProfileArn": (str, False),
         "InstanceRequirements": (InstanceRequirements, True),
@@ -556,7 +567,6 @@ class Dataset(AWSObject):
         "DatasetName": (str, True),
         "Description": (str, False),
         "KmsKeyArn": (str, False),
-        "SchemaType": (str, True),
         "Source": (DataSourceType, False),
         "Tags": (Tags, False),
     }
@@ -677,6 +687,29 @@ class NumericalScaleDefinition(AWSProperty):
     }
 
 
+class DimensionRatingScale(AWSProperty):
+    """
+    `DimensionRatingScale <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-dimensionratingscale.html>`__
+    """
+
+    props: PropsDictType = {
+        "Categorical": ([CategoricalScaleDefinition], False),
+        "Numerical": ([NumericalScaleDefinition], False),
+    }
+
+
+class EvaluationDimension(AWSProperty):
+    """
+    `EvaluationDimension <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-evaluationdimension.html>`__
+    """
+
+    props: PropsDictType = {
+        "DimensionInstruction": (str, True),
+        "DimensionName": (str, True),
+        "DimensionRatingScale": (DimensionRatingScale, True),
+    }
+
+
 class RatingScale(AWSProperty):
     """
     `RatingScale <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-ratingscale.html>`__
@@ -684,6 +717,7 @@ class RatingScale(AWSProperty):
 
     props: PropsDictType = {
         "Categorical": ([CategoricalScaleDefinition], False),
+        "MultiDimensional": ([EvaluationDimension], False),
         "Numerical": ([NumericalScaleDefinition], False),
     }
 
@@ -858,6 +892,17 @@ class AuthorizerConfiguration(AWSProperty):
     }
 
 
+class DomainOverride(AWSProperty):
+    """
+    `DomainOverride <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-domainoverride.html>`__
+    """
+
+    props: PropsDictType = {
+        "AlternateDomains": ([str], False),
+        "DefaultDomain": (str, True),
+    }
+
+
 class LambdaInterceptorConfiguration(AWSProperty):
     """
     `LambdaInterceptorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-lambdainterceptorconfiguration.html>`__
@@ -909,6 +954,16 @@ class InterceptorInputConfiguration(AWSProperty):
     }
 
 
+class ResponseStreamingConfiguration(AWSProperty):
+    """
+    `ResponseStreamingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-responsestreamingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "MaxEventsPerInvocation": (integer, False),
+    }
+
+
 class GatewayInterceptorConfiguration(AWSProperty):
     """
     `GatewayInterceptorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-gatewayinterceptorconfiguration.html>`__
@@ -918,6 +973,8 @@ class GatewayInterceptorConfiguration(AWSProperty):
         "InputConfiguration": (InterceptorInputConfiguration, False),
         "InterceptionPoints": ([str], True),
         "Interceptor": (InterceptorConfiguration, True),
+        "ResponseInterceptionMode": (str, False),
+        "ResponseStreamingConfiguration": (ResponseStreamingConfiguration, False),
     }
 
 
@@ -958,6 +1015,7 @@ class MCPGatewayConfiguration(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DisableMcpListToolsPagination": (boolean, False),
         "Instructions": (str, False),
         "SearchType": (str, False),
         "SessionConfiguration": (SessionConfiguration, False),
@@ -997,6 +1055,7 @@ class Gateway(AWSObject):
         "AuthorizerConfiguration": (AuthorizerConfiguration, False),
         "AuthorizerType": (str, True),
         "Description": (str, False),
+        "DomainOverride": (DomainOverride, False),
         "ExceptionLevel": (str, False),
         "InterceptorConfigurations": ([GatewayInterceptorConfiguration], False),
         "KmsKeyArn": (str, False),
@@ -1107,12 +1166,61 @@ class ConfigurationBundleAction(AWSProperty):
     }
 
 
+class CircuitBreakerConfiguration(AWSProperty):
+    """
+    `CircuitBreakerConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-circuitbreakerconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Mode": (dict, False),
+    }
+
+
+class FallbackTriggers(AWSProperty):
+    """
+    `FallbackTriggers <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-fallbacktriggers.html>`__
+    """
+
+    props: PropsDictType = {
+        "Errors": ([str], False),
+        "StatusCodes": ([str], False),
+    }
+
+
+class FallbackTarget(AWSProperty):
+    """
+    `FallbackTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-fallbacktarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "FirstByteTimeoutMilliseconds": (integer, False),
+        "Model": (str, False),
+        "TargetName": (str, True),
+        "TriggerOn": (FallbackTriggers, False),
+    }
+
+
+class Fallback(AWSProperty):
+    """
+    `Fallback <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-fallback.html>`__
+    """
+
+    props: PropsDictType = {
+        "CircuitBreaker": (CircuitBreakerConfiguration, False),
+        "FirstByteTimeoutMilliseconds": (integer, False),
+        "TargetFallback": ([FallbackTarget], True),
+        "TriggerOn": (FallbackTriggers, False),
+    }
+
+
 class StaticRoute(AWSProperty):
     """
     `StaticRoute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-staticroute.html>`__
     """
 
     props: PropsDictType = {
+        "Fallback": (Fallback, False),
+        "Model": (str, False),
         "TargetName": (str, True),
     }
 
@@ -1124,7 +1232,9 @@ class TargetTrafficSplitEntry(AWSProperty):
 
     props: PropsDictType = {
         "Description": (str, False),
+        "Fallback": (Fallback, False),
         "Metadata": (dict, False),
+        "Model": (str, False),
         "Name": (str, True),
         "TargetName": (str, True),
         "Weight": (double, True),
@@ -1160,6 +1270,27 @@ class Action(AWSProperty):
     props: PropsDictType = {
         "ConfigurationBundle": (ConfigurationBundleAction, False),
         "RouteToTarget": (RouteToTargetAction, False),
+    }
+
+
+class MatchModelEntry(AWSProperty):
+    """
+    `MatchModelEntry <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-matchmodelentry.html>`__
+    """
+
+    props: PropsDictType = {
+        "Operator": (dict, False),
+        "Value": (str, True),
+    }
+
+
+class MatchModels(AWSProperty):
+    """
+    `MatchModels <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-matchmodels.html>`__
+    """
+
+    props: PropsDictType = {
+        "AnyOf": ([MatchModelEntry], True),
     }
 
 
@@ -1210,6 +1341,7 @@ class Condition(AWSProperty):
     """
 
     props: PropsDictType = {
+        "MatchModels": (MatchModels, False),
         "MatchPaths": (MatchPaths, False),
         "MatchPrincipals": (MatchPrincipals, False),
     }
@@ -1231,6 +1363,38 @@ class GatewayRule(AWSObject):
     }
 
 
+class S3CertificateConfiguration(AWSProperty):
+    """
+    `S3CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-s3certificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "BucketOwnerAccountId": (str, False),
+        "Uri": (str, True),
+    }
+
+
+class SecretsManagerCertificateConfiguration(AWSProperty):
+    """
+    `SecretsManagerCertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-secretsmanagercertificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "SecretArn": (str, True),
+    }
+
+
+class CertificateConfiguration(AWSProperty):
+    """
+    `CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-certificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3": (S3CertificateConfiguration, False),
+        "SecretsManager": (SecretsManagerCertificateConfiguration, False),
+    }
+
+
 class ApiKeyCredentialProviderProperty(AWSProperty):
     """
     `ApiKeyCredentialProviderProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-apikeycredentialprovider.html>`__
@@ -1246,7 +1410,7 @@ class ApiKeyCredentialProviderProperty(AWSProperty):
 
 class IamCredentialProvider(AWSProperty):
     """
-    `IamCredentialProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-iamcredentialprovider.html>`__
+    `IamCredentialProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-harness-iamcredentialprovider.html>`__
     """
 
     props: PropsDictType = {
@@ -1693,6 +1857,7 @@ class GatewayTarget(AWSObject):
     resource_type = "AWS::BedrockAgentCore::GatewayTarget"
 
     props: PropsDictType = {
+        "CertificateConfigurations": ([CertificateConfiguration], False),
         "CredentialProviderConfigurations": ([CredentialProviderConfiguration], False),
         "Description": (str, False),
         "GatewayIdentifier": (str, False),
@@ -1745,6 +1910,20 @@ class EfsAccessPointConfiguration(AWSProperty):
     }
 
 
+class S3BucketMountConfiguration(AWSProperty):
+    """
+    `S3BucketMountConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3bucketmountconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Bucket": (str, True),
+        "MountPath": (str, True),
+        "Prefix": (str, False),
+        "S3BucketOwner": (str, False),
+        "S3BucketRegion": (str, False),
+    }
+
+
 class S3FilesAccessPointConfiguration(AWSProperty):
     """
     `S3FilesAccessPointConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3filesaccesspointconfiguration.html>`__
@@ -1774,6 +1953,7 @@ class FilesystemConfiguration(AWSProperty):
     props: PropsDictType = {
         "CapacityProviderVolume": (CapacityProviderVolumeConfiguration, False),
         "EfsAccessPoint": (EfsAccessPointConfiguration, False),
+        "S3BucketMount": (S3BucketMountConfiguration, False),
         "S3FilesAccessPoint": (S3FilesAccessPointConfiguration, False),
         "SessionStorage": (SessionStorageConfiguration, False),
     }
@@ -2174,6 +2354,17 @@ class HarnessInlineFunctionConfig(AWSProperty):
     }
 
 
+class HarnessRemoteMcpOutboundAuth(AWSProperty):
+    """
+    `HarnessRemoteMcpOutboundAuth <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-harness-harnessremotemcpoutboundauth.html>`__
+    """
+
+    props: PropsDictType = {
+        "AwsIam": (IamCredentialProvider, False),
+        "None": (dict, False),
+    }
+
+
 class HarnessRemoteMcpConfig(AWSProperty):
     """
     `HarnessRemoteMcpConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-harness-harnessremotemcpconfig.html>`__
@@ -2181,6 +2372,7 @@ class HarnessRemoteMcpConfig(AWSProperty):
 
     props: PropsDictType = {
         "Headers": (dict, False),
+        "OutboundAuth": (HarnessRemoteMcpOutboundAuth, False),
         "Url": (str, True),
     }
 
@@ -2626,6 +2818,16 @@ class CustomConfigurationInput(AWSProperty):
     }
 
 
+class RecordExpirySpecification(AWSProperty):
+    """
+    `RecordExpirySpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-memory-recordexpiryspecification.html>`__
+    """
+
+    props: PropsDictType = {
+        "RecordExpiryDurationDays": (integer, True),
+    }
+
+
 class CustomMemoryStrategy(AWSProperty):
     """
     `CustomMemoryStrategy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-memory-custommemorystrategy.html>`__
@@ -2639,6 +2841,8 @@ class CustomMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2670,6 +2874,8 @@ class EpisodicMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "ReflectionConfiguration": (EpisodicReflectionConfigurationInput, False),
         "Status": (str, False),
         "StrategyId": (str, False),
@@ -2690,6 +2896,8 @@ class SemanticMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2709,6 +2917,8 @@ class SummaryMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2728,6 +2938,8 @@ class UserPreferenceMemoryStrategy(AWSProperty):
         "Name": (str, True),
         "NamespaceTemplates": ([str], False),
         "Namespaces": ([str], False),
+        "RecordExpiryDurationDays": (integer, False),
+        "RecordExpirySpecification": (RecordExpirySpecification, False),
         "Status": (str, False),
         "StrategyId": (str, False),
         "Type": (str, False),
@@ -2932,6 +3144,7 @@ class CustomOauth2ProviderConfigInput(AWSProperty):
     """
 
     props: PropsDictType = {
+        "CertificateConfigurations": ([CertificateConfiguration], False),
         "ClientAuthenticationMethod": (str, False),
         "ClientId": (str, False),
         "ClientSecret": (str, False),
@@ -3241,7 +3454,10 @@ class CredentialsProviderConfiguration(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AmazonPay": (PaymentCredentialProviderConfiguration, False),
         "CoinbaseCDP": (PaymentCredentialProviderConfiguration, False),
+        "PayPal": (PaymentCredentialProviderConfiguration, False),
+        "Stripe": (PaymentCredentialProviderConfiguration, False),
         "StripePrivy": (PaymentCredentialProviderConfiguration, False),
     }
 
@@ -3263,6 +3479,22 @@ class PaymentConnector(AWSObject):
     }
 
 
+class AmazonPayConfigurationInput(AWSProperty):
+    """
+    `AmazonPayConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html>`__
+    """
+
+    props: PropsDictType = {
+        "AmazonPayRegion": (str, True),
+        "AuthorizationToken": (str, False),
+        "AuthorizationTokenConfig": (SecretReference, False),
+        "AuthorizationTokenSource": (str, False),
+        "Environment": (str, True),
+        "MerchantId": (str, True),
+        "StoreId": (str, True),
+    }
+
+
 class CoinbaseCdpConfigurationInput(AWSProperty):
     """
     `CoinbaseCdpConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-coinbasecdpconfigurationinput.html>`__
@@ -3276,6 +3508,33 @@ class CoinbaseCdpConfigurationInput(AWSProperty):
         "WalletSecret": (str, False),
         "WalletSecretConfig": (SecretReference, False),
         "WalletSecretSource": (str, False),
+    }
+
+
+class PayPalConfigurationInput(AWSProperty):
+    """
+    `PayPalConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClientId": (str, True),
+        "ClientSecret": (str, False),
+        "ClientSecretConfig": (SecretReference, False),
+        "ClientSecretSource": (str, False),
+        "Environment": (str, True),
+    }
+
+
+class StripeConfigurationInput(AWSProperty):
+    """
+    `StripeConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput.html>`__
+    """
+
+    props: PropsDictType = {
+        "PublishableKey": (str, False),
+        "RestrictedKey": (str, False),
+        "RestrictedKeyConfig": (SecretReference, False),
+        "RestrictedKeySource": (str, False),
     }
 
 
@@ -3302,7 +3561,10 @@ class PaymentProviderConfigurationInput(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AmazonPayConfiguration": (AmazonPayConfigurationInput, False),
         "CoinbaseCdpConfiguration": (CoinbaseCdpConfigurationInput, False),
+        "PayPalConfiguration": (PayPalConfigurationInput, False),
+        "StripeConfiguration": (StripeConfigurationInput, False),
         "StripePrivyConfiguration": (StripePrivyConfigurationInput, False),
     }
 
@@ -3492,6 +3754,67 @@ class RequestHeaderConfiguration(AWSProperty):
     }
 
 
+class ResourceConfiguration(AWSProperty):
+    """
+    `ResourceConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-resourceconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "MinimumMemoryInMiB": (integer, True),
+    }
+
+
+class HttpPostLifecycleHookAction(AWSProperty):
+    """
+    `HttpPostLifecycleHookAction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-httppostlifecyclehookaction.html>`__
+    """
+
+    props: PropsDictType = {
+        "Path": (str, True),
+        "Port": (integer, False),
+    }
+
+
+class LifecycleHookAction(AWSProperty):
+    """
+    `LifecycleHookAction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-lifecyclehookaction.html>`__
+    """
+
+    props: PropsDictType = {
+        "HttpPost": (HttpPostLifecycleHookAction, True),
+    }
+
+
+class LifecycleHook(AWSProperty):
+    """
+    `LifecycleHook <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-lifecyclehook.html>`__
+    """
+
+    props: PropsDictType = {
+        "Action": (LifecycleHookAction, True),
+    }
+
+
+class BuildLifecycleHooks(AWSProperty):
+    """
+    `BuildLifecycleHooks <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-buildlifecyclehooks.html>`__
+    """
+
+    props: PropsDictType = {
+        "Warmup": (LifecycleHook, False),
+    }
+
+
+class RuntimeHooksConfiguration(AWSProperty):
+    """
+    `RuntimeHooksConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-runtimehooksconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Build": (BuildLifecycleHooks, False),
+    }
+
+
 class Runtime(AWSObject):
     """
     `Runtime <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html>`__
@@ -3507,11 +3830,13 @@ class Runtime(AWSObject):
         "Description": (str, False),
         "EnvironmentVariables": (dict, False),
         "FilesystemConfigurations": ([FilesystemConfiguration], False),
+        "HooksConfiguration": (RuntimeHooksConfiguration, False),
         "LifecycleConfiguration": (LifecycleConfiguration, False),
         "NetworkConfiguration": (NetworkConfiguration, False),
         "PlatformVersion": (str, False),
         "ProtocolConfiguration": (str, False),
         "RequestHeaderConfiguration": (RequestHeaderConfiguration, False),
+        "ResourceConfigurations": ([ResourceConfiguration], False),
         "RoleArn": (str, True),
         "Tags": (dict, False),
     }
@@ -3557,6 +3882,32 @@ class WorkloadIdentity(AWSObject):
     }
 
 
+class SecretInfo(AWSProperty):
+    """
+    `SecretInfo <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-secretinfo.html>`__
+    """
+
+    props: PropsDictType = {
+        "SecretArn": (str, True),
+    }
+
+
+class AmazonPayConfigurationOutput(AWSProperty):
+    """
+    `AmazonPayConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html>`__
+    """
+
+    props: PropsDictType = {
+        "AmazonPayRegion": (str, False),
+        "AuthorizationTokenArn": (SecretInfo, True),
+        "AuthorizationTokenJsonKey": (str, False),
+        "AuthorizationTokenSource": (str, False),
+        "Environment": (str, True),
+        "MerchantId": (str, True),
+        "StoreId": (str, True),
+    }
+
+
 class ApiKeySecretArn(AWSProperty):
     """
     `ApiKeySecretArn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-apikeycredentialprovider-apikeysecretarn.html>`__
@@ -3591,16 +3942,6 @@ class AuthorizationData(AWSProperty):
 class ClientSecretArn(AWSProperty):
     """
     `ClientSecretArn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-clientsecretarn.html>`__
-    """
-
-    props: PropsDictType = {
-        "SecretArn": (str, True),
-    }
-
-
-class SecretInfo(AWSProperty):
-    """
-    `SecretInfo <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-secretinfo.html>`__
     """
 
     props: PropsDictType = {
@@ -3653,6 +3994,7 @@ class Oauth2ProviderConfigOutput(AWSProperty):
     """
 
     props: PropsDictType = {
+        "CertificateConfigurations": ([CertificateConfiguration], False),
         "ClientAuthenticationMethod": (str, False),
         "ClientId": (str, False),
         "OauthDiscovery": (Oauth2Discovery, False),
@@ -3660,6 +4002,33 @@ class Oauth2ProviderConfigOutput(AWSProperty):
         "PrivateEndpoint": (PrivateEndpoint, False),
         "PrivateEndpointOverrides": ([PrivateEndpointOverride], False),
         "PrivateKeyJwtConfig": (PrivateKeyJwtConfig, False),
+    }
+
+
+class PayPalConfigurationOutput(AWSProperty):
+    """
+    `PayPalConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClientId": (str, True),
+        "ClientSecretArn": (SecretInfo, True),
+        "ClientSecretJsonKey": (str, False),
+        "ClientSecretSource": (str, False),
+        "Environment": (str, True),
+    }
+
+
+class StripeConfigurationOutput(AWSProperty):
+    """
+    `StripeConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput.html>`__
+    """
+
+    props: PropsDictType = {
+        "PublishableKey": (str, False),
+        "RestrictedKeyArn": (SecretInfo, True),
+        "RestrictedKeyJsonKey": (str, False),
+        "RestrictedKeySource": (str, False),
     }
 
 
@@ -3686,7 +4055,10 @@ class PaymentProviderConfigurationOutput(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AmazonPayConfiguration": (AmazonPayConfigurationOutput, False),
         "CoinbaseCdpConfiguration": (CoinbaseCdpConfigurationOutput, False),
+        "PayPalConfiguration": (PayPalConfigurationOutput, False),
+        "StripeConfiguration": (StripeConfigurationOutput, False),
         "StripePrivyConfiguration": (StripePrivyConfigurationOutput, False),
     }
 

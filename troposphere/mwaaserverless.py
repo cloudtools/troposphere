@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -39,6 +39,16 @@ class EncryptionConfiguration(AWSProperty):
     props: PropsDictType = {
         "KmsKeyId": (str, False),
         "Type": (str, True),
+    }
+
+
+class Environment(AWSProperty):
+    """
+    `Environment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaaserverless-workflow-environment.html>`__
+    """
+
+    props: PropsDictType = {
+        "Variables": (dict, True),
     }
 
 
@@ -87,6 +97,7 @@ class Workflow(AWSObject):
         "DefinitionS3Location": (S3Location, True),
         "Description": (str, False),
         "EncryptionConfiguration": (EncryptionConfiguration, False),
+        "Environment": (Environment, False),
         "LoggingConfiguration": (LoggingConfiguration, False),
         "Name": (str, False),
         "NetworkConfiguration": (NetworkConfiguration, False),

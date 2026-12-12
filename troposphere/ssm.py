@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -131,13 +131,48 @@ class AzureConfiguration(AWSProperty):
     }
 
 
+class GcpProject(AWSProperty):
+    """
+    `GcpProject <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-gcpproject.html>`__
+    """
+
+    props: PropsDictType = {
+        "ProjectDisplayName": (str, False),
+        "ProjectId": (str, True),
+    }
+
+
+class GcpConfigurationTargets(AWSProperty):
+    """
+    `GcpConfigurationTargets <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-gcpconfigurationtargets.html>`__
+    """
+
+    props: PropsDictType = {
+        "Projects": ([GcpProject], True),
+    }
+
+
+class GcpConfiguration(AWSProperty):
+    """
+    `GcpConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-gcpconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "OrganizationId": (str, False),
+        "ServiceAccountEmail": (str, True),
+        "Targets": (GcpConfigurationTargets, False),
+        "WorkloadIdentityPoolProvider": (str, True),
+    }
+
+
 class CloudConnectorConfiguration(AWSProperty):
     """
     `CloudConnectorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ssm-cloudconnector-cloudconnectorconfiguration.html>`__
     """
 
     props: PropsDictType = {
-        "AzureConfiguration": (AzureConfiguration, True),
+        "AzureConfiguration": (AzureConfiguration, False),
+        "GcpConfiguration": (GcpConfiguration, False),
     }
 
 
@@ -155,6 +190,19 @@ class CloudConnector(AWSObject):
         "DisplayName": (str, True),
         "RoleArn": (str, True),
         "Tags": (Tags, False),
+    }
+
+
+class DefaultHostManagementConfiguration(AWSObject):
+    """
+    `DefaultHostManagementConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ssm-defaulthostmanagementconfiguration.html>`__
+    """
+
+    resource_type = "AWS::SSM::DefaultHostManagementConfiguration"
+
+    props: PropsDictType = {
+        "CustomerManagedRoleArn": (str, False),
+        "PermissionModel": (str, True),
     }
 
 

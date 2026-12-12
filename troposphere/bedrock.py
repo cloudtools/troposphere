@@ -453,6 +453,32 @@ class DataAutomationLibrary(AWSObject):
     }
 
 
+class OutputConfiguration(AWSProperty):
+    """
+    `OutputConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrock-dataautomationlibraryingestionjob-outputconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3Uri": (str, True),
+    }
+
+
+class DataAutomationLibraryIngestionJob(AWSObject):
+    """
+    `DataAutomationLibraryIngestionJob <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrock-dataautomationlibraryingestionjob.html>`__
+    """
+
+    resource_type = "AWS::Bedrock::DataAutomationLibraryIngestionJob"
+
+    props: PropsDictType = {
+        "EntityType": (str, True),
+        "LibraryArn": (str, True),
+        "OperationType": (str, True),
+        "OutputConfiguration": (OutputConfiguration, True),
+        "Tags": (Tags, False),
+    }
+
+
 class BlueprintItem(AWSProperty):
     """
     `BlueprintItem <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrock-dataautomationproject-blueprintitem.html>`__
@@ -3282,6 +3308,35 @@ class ResourcePolicy(AWSObject):
     props: PropsDictType = {
         "PolicyDocument": (dict, True),
         "ResourceArn": (str, True),
+    }
+
+
+class Instruction(AWSProperty):
+    """
+    `Instruction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrock-retrievalinstruction-instruction.html>`__
+    """
+
+    props: PropsDictType = {
+        "AnswerFormat": (str, False),
+        "AnswerPolicy": (str, False),
+        "Persona": (str, False),
+        "RetrievalGuidance": (str, False),
+    }
+
+
+class RetrievalInstruction(AWSObject):
+    """
+    `RetrievalInstruction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrock-retrievalinstruction.html>`__
+    """
+
+    resource_type = "AWS::Bedrock::RetrievalInstruction"
+
+    props: PropsDictType = {
+        "CustomerEncryptionKeyArn": (str, False),
+        "Description": (str, False),
+        "Instruction": (Instruction, True),
+        "Name": (str, True),
+        "Tags": (Tags, False),
     }
 
 

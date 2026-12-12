@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -8,6 +8,20 @@
 
 from . import AWSObject, AWSProperty, PropsDictType
 from .validators import boolean, double, integer
+
+
+class ActionTarget(AWSObject):
+    """
+    `ActionTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityhub-actiontarget.html>`__
+    """
+
+    resource_type = "AWS::SecurityHub::ActionTarget"
+
+    props: PropsDictType = {
+        "Description": (str, True),
+        "Id": (str, True),
+        "Name": (str, True),
+    }
 
 
 class AggregatorV2(AWSObject):
@@ -482,6 +496,29 @@ class AzureProviderConfiguration(AWSProperty):
     }
 
 
+class GcpScopeConfiguration(AWSProperty):
+    """
+    `GcpScopeConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpscopeconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ScopeType": (str, True),
+        "ScopeValues": ([str], False),
+    }
+
+
+class GcpProviderConfiguration(AWSProperty):
+    """
+    `GcpProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpproviderconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AWSConfigConnectorArn": (str, True),
+        "GCPRegions": ([str], True),
+        "ScopeConfiguration": (GcpScopeConfiguration, True),
+    }
+
+
 class JiraCloudProviderConfiguration(AWSProperty):
     """
     `JiraCloudProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-jiracloudproviderconfiguration.html>`__
@@ -510,6 +547,7 @@ class Provider(AWSProperty):
 
     props: PropsDictType = {
         "Azure": (AzureProviderConfiguration, False),
+        "GCP": (GcpProviderConfiguration, False),
         "JiraCloud": (JiraCloudProviderConfiguration, False),
         "ServiceNow": (ServiceNowProviderConfiguration, False),
     }

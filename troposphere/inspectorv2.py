@@ -262,13 +262,39 @@ class AzureProviderConfiguration(AWSProperty):
     }
 
 
+class GcpScopeConfigurationMap(AWSProperty):
+    """
+    `GcpScopeConfigurationMap <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-connector-gcpscopeconfigurationmap.html>`__
+    """
+
+    props: PropsDictType = {
+        "ContainerImageScanning": (ScopeConfiguration, False),
+        "ServerlessScanning": (ScopeConfiguration, False),
+        "VmScanning": (ScopeConfiguration, False),
+    }
+
+
+class GcpProviderConfiguration(AWSProperty):
+    """
+    `GcpProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-connector-gcpproviderconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AutoInstallVMScanner": (boolean, False),
+        "AwsConfigConnectorArn": (str, True),
+        "GcpRegions": ([str], True),
+        "ScopeConfiguration": (GcpScopeConfigurationMap, True),
+    }
+
+
 class ProviderConfiguration(AWSProperty):
     """
     `ProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-connector-providerconfiguration.html>`__
     """
 
     props: PropsDictType = {
-        "Azure": (AzureProviderConfiguration, True),
+        "Azure": (AzureProviderConfiguration, False),
+        "Gcp": (GcpProviderConfiguration, False),
     }
 
 

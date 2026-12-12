@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -20,6 +20,105 @@ class Namespace(AWSObject):
     props: PropsDictType = {
         "Namespace": (str, True),
         "TableBucketARN": (str, True),
+    }
+
+
+class AwsOrg(AWSProperty):
+    """
+    `AwsOrg <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-awsorg.html>`__
+    """
+
+    props: PropsDictType = {
+        "Arn": (str, True),
+    }
+
+
+class CloudWatchMetrics(AWSProperty):
+    """
+    `CloudWatchMetrics <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-cloudwatchmetrics.html>`__
+    """
+
+    props: PropsDictType = {
+        "IsEnabled": (boolean, True),
+    }
+
+
+class StorageLensEncryptionConfiguration(AWSProperty):
+    """
+    `StorageLensEncryptionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-encryptionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "KMSKeyArn": (str, False),
+        "SSEAlgorithm": (str, True),
+    }
+
+
+class S3BucketDestination(AWSProperty):
+    """
+    `S3BucketDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-s3bucketdestination.html>`__
+    """
+
+    props: PropsDictType = {
+        "AccountId": (str, True),
+        "Arn": (str, True),
+        "Encryption": (StorageLensEncryptionConfiguration, False),
+        "Format": (str, True),
+        "OutputSchemaVersion": (str, True),
+        "Prefix": (str, False),
+    }
+
+
+class StorageLensTableDestination(AWSProperty):
+    """
+    `StorageLensTableDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-storagelenstabledestination.html>`__
+    """
+
+    props: PropsDictType = {
+        "Encryption": (StorageLensEncryptionConfiguration, False),
+        "IsEnabled": (boolean, True),
+    }
+
+
+class DataExport(AWSProperty):
+    """
+    `DataExport <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-dataexport.html>`__
+    """
+
+    props: PropsDictType = {
+        "CloudWatchMetrics": (CloudWatchMetrics, False),
+        "S3BucketDestination": (S3BucketDestination, False),
+        "StorageLensTableDestination": (StorageLensTableDestination, False),
+    }
+
+
+class StorageLensScope(AWSProperty):
+    """
+    `StorageLensScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-storagelens-storagelensscope.html>`__
+    """
+
+    props: PropsDictType = {
+        "Regions": ([str], False),
+        "TableBuckets": ([str], False),
+    }
+
+
+class StorageLens(AWSObject):
+    """
+    `StorageLens <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3tables-storagelens.html>`__
+    """
+
+    resource_type = "AWS::S3Tables::StorageLens"
+
+    props: PropsDictType = {
+        "AdvancedMetricsCategories": ([str], True),
+        "AwsOrg": (AwsOrg, False),
+        "DataExport": (DataExport, False),
+        "Exclude": (StorageLensScope, False),
+        "Include": (StorageLensScope, False),
+        "IsEnabled": (boolean, True),
+        "StorageLensConfigurationId": (str, True),
+        "Tags": (Tags, False),
     }
 
 
@@ -200,6 +299,38 @@ class EncryptionConfiguration(AWSProperty):
     }
 
 
+class PartitionedPrefix(AWSProperty):
+    """
+    `PartitionedPrefix <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-partitionedprefix.html>`__
+    """
+
+    props: PropsDictType = {
+        "PartitionDateSource": (str, True),
+    }
+
+
+class TargetObjectKeyFormat(AWSProperty):
+    """
+    `TargetObjectKeyFormat <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-targetobjectkeyformat.html>`__
+    """
+
+    props: PropsDictType = {
+        "PartitionedPrefix": (PartitionedPrefix, True),
+    }
+
+
+class LoggingConfiguration(AWSProperty):
+    """
+    `LoggingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-loggingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "TargetBucket": (str, True),
+        "TargetObjectKeyFormat": (TargetObjectKeyFormat, True),
+        "TargetPrefix": (str, True),
+    }
+
+
 class MetricsConfiguration(AWSProperty):
     """
     `MetricsConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-metricsconfiguration.html>`__
@@ -262,6 +393,7 @@ class TableBucket(AWSObject):
 
     props: PropsDictType = {
         "EncryptionConfiguration": (EncryptionConfiguration, False),
+        "LoggingConfiguration": (LoggingConfiguration, False),
         "MetricsConfiguration": (MetricsConfiguration, False),
         "ReplicationConfiguration": (ReplicationConfiguration, False),
         "StorageClassConfiguration": (StorageClassConfiguration, False),

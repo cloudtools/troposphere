@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -125,6 +125,27 @@ class EventBridgeParameters(AWSProperty):
     }
 
 
+class EventBridgePutEventsV2Parameters(AWSProperty):
+    """
+    `EventBridgePutEventsV2Parameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-scheduler-schedule-eventbridgeputeventsv2parameters.html>`__
+    """
+
+    props: PropsDictType = {
+        "DetailType": (str, True),
+        "Source": (str, True),
+    }
+
+
+class EventBridgePutRawEventsParameters(AWSProperty):
+    """
+    `EventBridgePutRawEventsParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-scheduler-schedule-eventbridgeputraweventsparameters.html>`__
+    """
+
+    props: PropsDictType = {
+        "Metadata": (dict, False),
+    }
+
+
 class KinesisParameters(AWSProperty):
     """
     `KinesisParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-scheduler-schedule-kinesisparameters.html>`__
@@ -187,6 +208,8 @@ class Target(AWSProperty):
         "DeadLetterConfig": (DeadLetterConfig, False),
         "EcsParameters": (EcsParameters, False),
         "EventBridgeParameters": (EventBridgeParameters, False),
+        "EventBridgePutEventsV2Parameters": (EventBridgePutEventsV2Parameters, False),
+        "EventBridgePutRawEventsParameters": (EventBridgePutRawEventsParameters, False),
         "Input": (str, False),
         "KinesisParameters": (KinesisParameters, False),
         "RetryPolicy": (RetryPolicy, False),

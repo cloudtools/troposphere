@@ -15,6 +15,22 @@ from .validators.backup import (
 )
 
 
+class BackupAccessPoint(AWSObject):
+    """
+    `BackupAccessPoint <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-backup-backupaccesspoint.html>`__
+    """
+
+    resource_type = "AWS::Backup::BackupAccessPoint"
+
+    props: PropsDictType = {
+        "AccessPointInTime": (str, False),
+        "AccessPointPolicy": (dict, False),
+        "Name": (str, False),
+        "RecoveryPointArn": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class AdvancedBackupSettingResourceType(AWSProperty):
     """
     `AdvancedBackupSettingResourceType <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-backup-backupplan-advancedbackupsettingresourcetype.html>`__
@@ -515,6 +531,18 @@ class TieringConfiguration(AWSObject):
         "ResourceSelection": ([ResourceSelection], True),
         "TieringConfigurationName": (str, True),
         "TieringConfigurationTags": (dict, False),
+    }
+
+
+class AccessPointMetadata(AWSProperty):
+    """
+    `AccessPointMetadata <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-backup-backupaccesspoint-accesspointmetadata.html>`__
+    """
+
+    props: PropsDictType = {
+        "AccessPointInTime": (str, False),
+        "S3AccessPointAlias": (str, False),
+        "S3AccessPointArn": (str, False),
     }
 
 

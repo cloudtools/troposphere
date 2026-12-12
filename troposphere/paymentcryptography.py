@@ -79,8 +79,8 @@ class ReplicationStatusType(AWSProperty):
     """
 
     props: PropsDictType = {
-        "KmsKeyArn": (str, False),
-        "KmsKeyId": (str, False),
+        "KmsEncryptionKeyArn": (str, False),
+        "KmsEncryptionKeyId": (str, False),
         "Status": (str, True),
         "StatusMessage": (str, False),
     }

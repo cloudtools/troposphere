@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -97,6 +97,16 @@ class SamplingRule(AWSObject):
     }
 
 
+class CloudWatchLogsConfiguration(AWSProperty):
+    """
+    `CloudWatchLogsConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-xray-transactionsearchconfig-cloudwatchlogsconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "SpansLogGroupKmsKeyId": (str, False),
+    }
+
+
 class TransactionSearchConfig(AWSObject):
     """
     `TransactionSearchConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-xray-transactionsearchconfig.html>`__
@@ -105,5 +115,6 @@ class TransactionSearchConfig(AWSObject):
     resource_type = "AWS::XRay::TransactionSearchConfig"
 
     props: PropsDictType = {
+        "CloudWatchLogsConfiguration": (CloudWatchLogsConfiguration, False),
         "IndexingPercentage": (double, False),
     }

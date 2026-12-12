@@ -7,7 +7,7 @@
 
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
-from .validators import boolean
+from .validators import boolean, double, integer
 
 
 class VpcConfig(AWSProperty):
@@ -45,6 +45,29 @@ class CodeReviewSettings(AWSProperty):
     props: PropsDictType = {
         "ControlsScanning": (boolean, True),
         "GeneralPurposeScanning": (boolean, True),
+    }
+
+
+class AzureDevOpsCapabilitiesResource(AWSProperty):
+    """
+    `AzureDevOpsCapabilitiesResource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-agentspace-azuredevopscapabilitiesresource.html>`__
+    """
+
+    props: PropsDictType = {
+        "LeaveComments": (boolean, False),
+        "RemediateCode": (boolean, False),
+    }
+
+
+class AzureDevOpsRepositoryResource(AWSProperty):
+    """
+    `AzureDevOpsRepositoryResource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-agentspace-azuredevopsrepositoryresource.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "Organization": (str, False),
+        "Project": (str, True),
     }
 
 
@@ -146,6 +169,8 @@ class ProviderResource(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AzureDevOpsCapabilities": (AzureDevOpsCapabilitiesResource, False),
+        "AzureDevOpsRepository": (AzureDevOpsRepositoryResource, False),
         "BitbucketCapabilities": (BitbucketCapabilitiesResource, False),
         "BitbucketRepository": (BitbucketRepositoryResource, False),
         "ConfluenceCapabilities": (ConfluenceCapabilitiesResource, False),
@@ -335,6 +360,18 @@ class Actor(AWSProperty):
     }
 
 
+class ClientCertificate(AWSProperty):
+    """
+    `ClientCertificate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentest-clientcertificate.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "Origins": ([str], True),
+        "SecretArn": (str, True),
+    }
+
+
 class IntegratedDocument(AWSProperty):
     """
     `IntegratedDocument <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentestjob-integrateddocument.html>`__
@@ -419,11 +456,22 @@ class Assets(AWSProperty):
 
     props: PropsDictType = {
         "Actors": ([Actor], False),
+        "ClientCertificates": ([ClientCertificate], False),
         "Documents": ([DocumentInfo], False),
         "Endpoints": ([Endpoint], False),
         "IntegratedRepositories": ([IntegratedRepository], False),
         "SourceCode": ([SourceCodeRepository], False),
         "TrustedCaCertificates": ([TrustedCaCertificate], False),
+    }
+
+
+class CiCdConfiguration(AWSProperty):
+    """
+    `CiCdConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentest-cicdconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
     }
 
 
@@ -472,6 +520,46 @@ class NetworkTrafficConfig(AWSProperty):
     }
 
 
+class ReportDestination(AWSProperty):
+    """
+    `ReportDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentest-reportdestination.html>`__
+    """
+
+    props: PropsDictType = {
+        "ContainerId": (str, True),
+        "DocumentId": (str, False),
+        "IntegrationId": (str, True),
+        "ParentId": (str, False),
+    }
+
+
+class ReportFilters(AWSProperty):
+    """
+    `ReportFilters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentest-reportfilters.html>`__
+    """
+
+    props: PropsDictType = {
+        "AnnotationNotes": (boolean, False),
+        "ComplianceReport": (boolean, False),
+        "ConfidenceLevels": ([str], False),
+        "FindingTypes": ([str], False),
+        "RiskLevels": ([str], False),
+        "RiskTypes": ([str], False),
+        "Statuses": ([str], False),
+        "TaskStatuses": ([str], False),
+    }
+
+
+class TestScope(AWSProperty):
+    """
+    `TestScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentest-testscope.html>`__
+    """
+
+    props: PropsDictType = {
+        "Type": (str, True),
+    }
+
+
 class Pentest(AWSObject):
     """
     `Pentest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityagent-pentest.html>`__
@@ -482,13 +570,18 @@ class Pentest(AWSObject):
     props: PropsDictType = {
         "AgentSpaceId": (str, True),
         "Assets": (Assets, True),
+        "CiCdConfiguration": (CiCdConfiguration, False),
         "CleanUpStrategy": (str, False),
         "CodeRemediationStrategy": (str, False),
         "DisableManagedSkills": ([str], False),
         "ExcludeRiskTypes": ([str], False),
         "LogConfig": (CloudWatchLog, False),
+        "MaxTaskHours": (double, False),
         "NetworkTrafficConfig": (NetworkTrafficConfig, False),
+        "ReportDestination": (ReportDestination, False),
+        "ReportFilters": (ReportFilters, False),
         "ServiceRole": (str, True),
+        "TestScope": (TestScope, False),
         "Title": (str, False),
         "VpcConfig": (VpcConfig, False),
     }
@@ -516,6 +609,59 @@ class PentestTask(AWSObject):
 
     props: PropsDictType = {
         "AgentSpaceId": (str, False),
+    }
+
+
+class SelfManaged(AWSProperty):
+    """
+    `SelfManaged <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-privateconnection-selfmanaged.html>`__
+    """
+
+    props: PropsDictType = {
+        "ResourceConfigurationId": (str, True),
+    }
+
+
+class ServiceManaged(AWSProperty):
+    """
+    `ServiceManaged <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-privateconnection-servicemanaged.html>`__
+    """
+
+    props: PropsDictType = {
+        "DnsResolution": (str, False),
+        "HostAddress": (str, True),
+        "IpAddressType": (str, False),
+        "Ipv4AddressesPerEni": (integer, False),
+        "PortRanges": ([str], False),
+        "SecurityGroupIds": ([str], False),
+        "SubnetIds": ([str], True),
+        "VpcId": (str, True),
+    }
+
+
+class Mode(AWSProperty):
+    """
+    `Mode <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-privateconnection-mode.html>`__
+    """
+
+    props: PropsDictType = {
+        "SelfManaged": (SelfManaged, False),
+        "ServiceManaged": (ServiceManaged, False),
+    }
+
+
+class PrivateConnection(AWSObject):
+    """
+    `PrivateConnection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityagent-privateconnection.html>`__
+    """
+
+    resource_type = "AWS::SecurityAgent::PrivateConnection"
+
+    props: PropsDictType = {
+        "Certificate": (str, False),
+        "Mode": (Mode, False),
+        "PrivateConnectionName": (str, True),
+        "Tags": (Tags, False),
     }
 
 

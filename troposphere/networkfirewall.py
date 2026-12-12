@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -59,6 +59,39 @@ class AvailabilityZoneMapping(AWSProperty):
     }
 
 
+class NatGatewayCreateMapping(AWSProperty):
+    """
+    `NatGatewayCreateMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaycreatemapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "AllocationIds": ([str], True),
+        "PrivateIps": ([str], False),
+        "SubnetId": (str, True),
+    }
+
+
+class ListenerProperty(AWSProperty):
+    """
+    `ListenerProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-listenerproperty.html>`__
+    """
+
+    props: PropsDictType = {
+        "Port": (integer, False),
+        "Type": (str, False),
+    }
+
+
+class ProxySettings(AWSProperty):
+    """
+    `ProxySettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-proxysettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "ListenerProperties": ([ListenerProperty], False),
+    }
+
+
 class SubnetMapping(AWSProperty):
     """
     `SubnetMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-vpcendpointassociation-subnetmapping.html>`__
@@ -67,6 +100,17 @@ class SubnetMapping(AWSProperty):
     props: PropsDictType = {
         "IPAddressType": (str, False),
         "SubnetId": (str, True),
+    }
+
+
+class VpcEndpoint(AWSProperty):
+    """
+    `VpcEndpoint <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-vpcendpoint.html>`__
+    """
+
+    props: PropsDictType = {
+        "SubnetMappings": ([SubnetMapping], False),
+        "VpcId": (str, False),
     }
 
 
@@ -80,16 +124,21 @@ class Firewall(AWSObject):
     props: PropsDictType = {
         "AvailabilityZoneChangeProtection": (boolean, False),
         "AvailabilityZoneMappings": ([AvailabilityZoneMapping], False),
+        "DeleteAssociatedNatGateways": (boolean, False),
         "DeleteProtection": (boolean, False),
         "Description": (str, False),
         "EnabledAnalysisTypes": ([str], False),
         "FirewallName": (str, True),
         "FirewallPolicyArn": (str, True),
         "FirewallPolicyChangeProtection": (boolean, False),
+        "NatGatewayCreateMappings": ([NatGatewayCreateMapping], False),
+        "ProxySettings": (ProxySettings, False),
         "SubnetChangeProtection": (boolean, False),
         "SubnetMappings": ([SubnetMapping], False),
         "Tags": (Tags, False),
         "TransitGatewayId": (str, False),
+        "TransparentFilteringNatScope": (str, False),
+        "VpcEndpoint": (VpcEndpoint, False),
         "VpcId": (str, False),
     }
 
@@ -152,6 +201,30 @@ class PolicyVariables(AWSProperty):
 
     props: PropsDictType = {
         "RuleVariables": (dict, False),
+    }
+
+
+class Address(AWSProperty):
+    """
+    `Address <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-tlsinspectionconfiguration-address.html>`__
+    """
+
+    props: PropsDictType = {
+        "AddressDefinition": (str, True),
+    }
+
+
+class Route53ResolvedIPValidation(AWSProperty):
+    """
+    `Route53ResolvedIPValidation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewallpolicy-route53resolvedipvalidation.html>`__
+    """
+
+    props: PropsDictType = {
+        "Action": (str, True),
+        "BypassDestinationValidationIPRanges": ([Address], False),
+        "DNSExpiryExceptionPolicy": (str, True),
+        "DNSFirewallRuleGroupId": (str, True),
+        "SourceIPRanges": ([Address], False),
     }
 
 
@@ -219,6 +292,7 @@ class FirewallPolicyProperty(AWSProperty):
     props: PropsDictType = {
         "EnableTLSSessionHolding": (boolean, False),
         "PolicyVariables": (PolicyVariables, False),
+        "Route53ResolvedIPValidation": (Route53ResolvedIPValidation, False),
         "StatefulDefaultActions": ([str], False),
         "StatefulEngineOptions": (StatefulEngineOptions, False),
         "StatefulRuleGroupReferences": ([StatefulRuleGroupReference], False),
@@ -302,6 +376,16 @@ class ReferenceSets(AWSProperty):
     }
 
 
+class ContextSet(AWSProperty):
+    """
+    `ContextSet <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-contextset.html>`__
+    """
+
+    props: PropsDictType = {
+        "Definition": ([str], True),
+    }
+
+
 class PortSet(AWSProperty):
     """
     `PortSet <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-portset.html>`__
@@ -318,6 +402,7 @@ class RuleVariables(AWSProperty):
     """
 
     props: PropsDictType = {
+        "ContextSets": (dict, False),
         "IPSets": (dict, False),
         "PortSets": (dict, False),
     }
@@ -370,16 +455,6 @@ class StatefulRule(AWSProperty):
         "Action": (str, True),
         "Header": (Header, True),
         "RuleOptions": ([RuleOption], True),
-    }
-
-
-class Address(AWSProperty):
-    """
-    `Address <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-tlsinspectionconfiguration-address.html>`__
-    """
-
-    props: PropsDictType = {
-        "AddressDefinition": (str, True),
     }
 
 
@@ -544,6 +619,7 @@ class ServerCertificateScope(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DeploymentMode": (str, False),
         "DestinationPorts": ([PortRange], False),
         "Destinations": ([Address], False),
         "Protocols": ([integer], False),

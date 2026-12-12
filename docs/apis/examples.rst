@@ -76,6 +76,14 @@ examples.Batch module
    :undoc-members:
    :show-inheritance:
 
+examples.BatchEventSnsLambda module
+-----------------------------------
+
+.. automodule:: examples.BatchEventSnsLambda
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 examples.CertificateManagerSample module
 ----------------------------------------
 
@@ -152,6 +160,14 @@ examples.CodePipeline module
 ----------------------------
 
 .. automodule:: examples.CodePipeline
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+examples.ControlTower module
+----------------------------
+
+.. automodule:: examples.ControlTower
    :members:
    :undoc-members:
    :show-inheritance:
@@ -280,14 +296,6 @@ examples.EMR\_Cluster module
 ----------------------------
 
 .. automodule:: examples.EMR_Cluster
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-examples.ElastiCacheRedis module
---------------------------------
-
-.. automodule:: examples.ElastiCacheRedis
    :members:
    :undoc-members:
    :show-inheritance:
@@ -480,6 +488,14 @@ examples.RedshiftClusterInVpc module
 ------------------------------------
 
 .. automodule:: examples.RedshiftClusterInVpc
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+examples.RedshiftServerless module
+----------------------------------
+
+.. automodule:: examples.RedshiftServerless
    :members:
    :undoc-members:
    :show-inheritance:

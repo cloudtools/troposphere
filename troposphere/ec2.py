@@ -452,18 +452,35 @@ class DHCPOptions(AWSObject):
     }
 
 
-class EbsBlockDevice(AWSProperty):
+class DeclarativePoliciesReport(AWSObject):
     """
-    `EbsBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-ebsblockdevice.html>`__
+    `DeclarativePoliciesReport <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-declarativepoliciesreport.html>`__
+    """
+
+    resource_type = "AWS::EC2::DeclarativePoliciesReport"
+
+    props: PropsDictType = {
+        "S3Bucket": (str, True),
+        "S3Prefix": (str, False),
+        "Tags": (Tags, False),
+        "TargetId": (str, True),
+    }
+
+
+class EBSBlockDevice(AWSProperty):
+    """
+    `EBSBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-ebs.html>`__
     """
 
     props: PropsDictType = {
         "DeleteOnTermination": (boolean, False),
+        "EbsCardIndex": (integer, False),
         "Encrypted": (boolean, False),
         "Iops": (integer, False),
         "KmsKeyId": (str, False),
         "SnapshotId": (str, False),
         "Throughput": (integer, False),
+        "VolumeInitializationRate": (integer, False),
         "VolumeSize": (integer, False),
         "VolumeType": (str, False),
     }
@@ -471,12 +488,12 @@ class EbsBlockDevice(AWSProperty):
 
 class BlockDeviceMapping(AWSProperty):
     """
-    `BlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-blockdevicemapping.html>`__
+    `BlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-blockdevicemapping.html>`__
     """
 
     props: PropsDictType = {
-        "DeviceName": (str, False),
-        "Ebs": (EbsBlockDevice, False),
+        "DeviceName": (str, True),
+        "Ebs": (EBSBlockDevice, False),
         "NoDevice": (dict, False),
         "VirtualName": (str, False),
     }
@@ -976,6 +993,32 @@ class EnclaveCertificateIamRoleAssociation(AWSObject):
     }
 
 
+class S3ExportLocation(AWSProperty):
+    """
+    `S3ExportLocation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-exportimagetask-s3exportlocation.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3Bucket": (str, True),
+        "S3Prefix": (str, False),
+    }
+
+
+class ExportImageTask(AWSObject):
+    """
+    `ExportImageTask <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-exportimagetask.html>`__
+    """
+
+    resource_type = "AWS::EC2::ExportImageTask"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "ImageId": (str, True),
+        "S3ExportLocation": (S3ExportLocation, True),
+        "Tags": (Tags, False),
+    }
+
+
 class ExportToS3Task(AWSProperty):
     """
     `ExportToS3Task <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-exportinstancetask-exporttos3task.html>`__
@@ -1002,6 +1045,96 @@ class ExportInstanceTask(AWSObject):
         "InstanceId": (str, True),
         "Tags": (Tags, False),
         "TargetEnvironment": (str, True),
+    }
+
+
+class CidrMapping(AWSProperty):
+    """
+    `CidrMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-fcapolicy-cidrmapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "CidrLabel": (str, True),
+        "CidrRange": (str, True),
+    }
+
+
+class CidrRangeSpecifications(AWSProperty):
+    """
+    `CidrRangeSpecifications <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-fcapolicy-cidrrangespecifications.html>`__
+    """
+
+    props: PropsDictType = {
+        "Prefixes": ([CidrMapping], True),
+        "PrefixesType": (str, True),
+    }
+
+
+class InstanceFcaPolicyDocument(AWSProperty):
+    """
+    `InstanceFcaPolicyDocument <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-fcapolicy-instancefcapolicydocument.html>`__
+    """
+
+    props: PropsDictType = {
+        "CidrRangeSpecifications": (CidrRangeSpecifications, False),
+        "Dimensions": ([str], True),
+        "ReportingGranularity": ([str], True),
+    }
+
+
+class NatFcaPolicyDocument(AWSProperty):
+    """
+    `NatFcaPolicyDocument <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-fcapolicy-natfcapolicydocument.html>`__
+    """
+
+    props: PropsDictType = {
+        "CidrRangeSpecifications": (CidrRangeSpecifications, False),
+        "Dimensions": ([str], True),
+        "ReportingGranularity": ([str], True),
+    }
+
+
+class PcxFcaPolicyDocument(AWSProperty):
+    """
+    `PcxFcaPolicyDocument <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-fcapolicy-pcxfcapolicydocument.html>`__
+    """
+
+    props: PropsDictType = {
+        "CidrRangeSpecifications": (CidrRangeSpecifications, False),
+        "Dimensions": ([str], True),
+        "ReportingGranularity": ([str], True),
+    }
+
+
+class FcaPolicy(AWSObject):
+    """
+    `FcaPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-fcapolicy.html>`__
+    """
+
+    resource_type = "AWS::EC2::FcaPolicy"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "InstanceFcaPolicyDocument": (InstanceFcaPolicyDocument, False),
+        "NatFcaPolicyDocument": (NatFcaPolicyDocument, False),
+        "NetworkResourceType": (str, True),
+        "PcxFcaPolicyDocument": (PcxFcaPolicyDocument, False),
+        "ShowBackEnabled": (boolean, False),
+        "Tags": (Tags, False),
+    }
+
+
+class FcaPolicyAssociation(AWSObject):
+    """
+    `FcaPolicyAssociation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-fcapolicyassociation.html>`__
+    """
+
+    resource_type = "AWS::EC2::FcaPolicyAssociation"
+
+    props: PropsDictType = {
+        "FcaPolicyId": (str, True),
+        "NetworkResourceId": (str, True),
+        "NetworkResourceScopeType": (str, False),
     }
 
 
@@ -1390,6 +1523,16 @@ class IPv4Pool(AWSObject):
     props: PropsDictType = {
         "Tags": (Tags, False),
     }
+
+
+class IPv6Pool(AWSObject):
+    """
+    `IPv6Pool <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-ipv6pool.html>`__
+    """
+
+    resource_type = "AWS::EC2::IPv6Pool"
+
+    props: PropsDictType = {}
 
 
 class Image(AWSObject):
@@ -2084,25 +2227,6 @@ class InstanceRequirements(AWSProperty):
     }
 
 
-class EBSBlockDevice(AWSProperty):
-    """
-    `EBSBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-ebs.html>`__
-    """
-
-    props: PropsDictType = {
-        "DeleteOnTermination": (boolean, False),
-        "EbsCardIndex": (integer, False),
-        "Encrypted": (boolean, False),
-        "Iops": (integer, False),
-        "KmsKeyId": (str, False),
-        "SnapshotId": (str, False),
-        "Throughput": (integer, False),
-        "VolumeInitializationRate": (integer, False),
-        "VolumeSize": (integer, False),
-        "VolumeType": (str, False),
-    }
-
-
 class LaunchTemplateBlockDeviceMapping(AWSProperty):
     """
     `LaunchTemplateBlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-blockdevicemapping.html>`__
@@ -2282,6 +2406,16 @@ class LaunchTemplate(AWSObject):
         "TagSpecifications": ([TagSpecifications], False),
         "VersionDescription": (str, False),
     }
+
+
+class LocalGateway(AWSObject):
+    """
+    `LocalGateway <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-localgateway.html>`__
+    """
+
+    resource_type = "AWS::EC2::LocalGateway"
+
+    props: PropsDictType = {}
 
 
 class LocalGatewayRoute(AWSObject):
@@ -2986,6 +3120,31 @@ class SecurityGroupVpcAssociation(AWSObject):
     }
 
 
+class TagsItems(AWSProperty):
+    """
+    `TagsItems <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-snapshot-tagsitems.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, True),
+        "Value": (str, True),
+    }
+
+
+class Snapshot(AWSObject):
+    """
+    `Snapshot <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-snapshot.html>`__
+    """
+
+    resource_type = "AWS::EC2::Snapshot"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Tags": ([TagsItems], False),
+        "VolumeId": (str, True),
+    }
+
+
 class SnapshotBlockPublicAccess(AWSObject):
     """
     `SnapshotBlockPublicAccess <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-snapshotblockpublicaccess.html>`__
@@ -3028,6 +3187,34 @@ class SecurityGroups(AWSProperty):
     }
 
 
+class SpotFleetBlockDeviceEbs(AWSProperty):
+    """
+    `SpotFleetBlockDeviceEbs <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotfleet-ebsblockdevice.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeleteOnTermination": (boolean, False),
+        "Encrypted": (boolean, False),
+        "Iops": (integer, False),
+        "SnapshotId": (str, False),
+        "VolumeSize": (integer, False),
+        "VolumeType": (str, False),
+    }
+
+
+class SpotFleetBlockDeviceMapping(AWSProperty):
+    """
+    `SpotFleetBlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotfleet-blockdevicemapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeviceName": (str, True),
+        "Ebs": (SpotFleetBlockDeviceEbs, False),
+        "NoDevice": (str, False),
+        "VirtualName": (str, False),
+    }
+
+
 class SpotFleetTagSpecification(AWSProperty):
     """
     `SpotFleetTagSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotfleet-spotfleettagspecification.html>`__
@@ -3058,7 +3245,7 @@ class LaunchSpecifications(AWSProperty):
     """
 
     props: PropsDictType = {
-        "BlockDeviceMappings": ([BlockDeviceMapping], False),
+        "BlockDeviceMappings": ([SpotFleetBlockDeviceMapping], False),
         "EbsOptimized": (boolean, False),
         "IamInstanceProfile": (IamInstanceProfileSpecification, False),
         "ImageId": (str, True),
@@ -3260,6 +3447,36 @@ class MonitoringEnabled(AWSProperty):
     }
 
 
+class EbsBlockDevice(AWSProperty):
+    """
+    `EbsBlockDevice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-ebsblockdevice.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeleteOnTermination": (boolean, False),
+        "Encrypted": (boolean, False),
+        "Iops": (integer, False),
+        "KmsKeyId": (str, False),
+        "SnapshotId": (str, False),
+        "Throughput": (integer, False),
+        "VolumeSize": (integer, False),
+        "VolumeType": (str, False),
+    }
+
+
+class SpotInstancesRequestBlockDeviceMapping(AWSProperty):
+    """
+    `SpotInstancesRequestBlockDeviceMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-blockdevicemapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeviceName": (str, False),
+        "Ebs": (EbsBlockDevice, False),
+        "NoDevice": (str, False),
+        "VirtualName": (str, False),
+    }
+
+
 class LaunchSpecification(AWSProperty):
     """
     `LaunchSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-spotinstancesrequest-launchspecification.html>`__
@@ -3267,7 +3484,7 @@ class LaunchSpecification(AWSProperty):
 
     props: PropsDictType = {
         "AddressingType": (str, False),
-        "BlockDeviceMappings": ([BlockDeviceMapping], False),
+        "BlockDeviceMappings": ([SpotInstancesRequestBlockDeviceMapping], False),
         "EbsOptimized": (boolean, False),
         "IamInstanceProfile": (IamInstanceProfileSpecification, False),
         "ImageId": (str, False),
@@ -3553,6 +3770,33 @@ class TransitGatewayAttachment(AWSObject):
     }
 
 
+class NatRule(AWSProperty):
+    """
+    `NatRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-transitgatewayattachmentnatconfiguration-natrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "MatchSourceCidr": (str, True),
+        "NatCidr": (str, True),
+        "RuleNumber": (integer, True),
+    }
+
+
+class TransitGatewayAttachmentNatConfiguration(AWSObject):
+    """
+    `TransitGatewayAttachmentNatConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-transitgatewayattachmentnatconfiguration.html>`__
+    """
+
+    resource_type = "AWS::EC2::TransitGatewayAttachmentNatConfiguration"
+
+    props: PropsDictType = {
+        "NatGatewayRules": ([NatRule], True),
+        "NatGatewaySupport": (str, True),
+        "NatSystemRouteSupport": (str, False),
+        "TransitGatewayAttachmentId": (str, True),
+    }
+
+
 class TransitGatewayConnectOptions(AWSProperty):
     """
     `TransitGatewayConnectOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-transitgatewayconnect-transitgatewayconnectoptions.html>`__
@@ -3724,6 +3968,33 @@ class TransitGatewayMulticastGroupSource(AWSObject):
     }
 
 
+class TransitGatewayNetworkFunctionAttachment(AWSObject):
+    """
+    `TransitGatewayNetworkFunctionAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-transitgatewaynetworkfunctionattachment.html>`__
+    """
+
+    resource_type = "AWS::EC2::TransitGatewayNetworkFunctionAttachment"
+
+    props: PropsDictType = {
+        "AvailabilityZoneIds": ([str], False),
+        "AvailabilityZones": ([str], False),
+        "ServiceName": (str, False),
+        "Tags": (Tags, False),
+        "TransitGatewayId": (str, True),
+    }
+
+
+class TransitGatewayPeeringAttachmentOptions(AWSProperty):
+    """
+    `TransitGatewayPeeringAttachmentOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-transitgatewaypeeringattachment-transitgatewaypeeringattachmentoptions.html>`__
+    """
+
+    props: PropsDictType = {
+        "AllowMultipathResilience": (boolean, False),
+        "MultipathResilienceMode": (str, False),
+    }
+
+
 class TransitGatewayPeeringAttachment(AWSObject):
     """
     `TransitGatewayPeeringAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-transitgatewaypeeringattachment.html>`__
@@ -3732,6 +4003,7 @@ class TransitGatewayPeeringAttachment(AWSObject):
     resource_type = "AWS::EC2::TransitGatewayPeeringAttachment"
 
     props: PropsDictType = {
+        "Options": (TransitGatewayPeeringAttachmentOptions, False),
         "PeerAccountId": (str, True),
         "PeerRegion": (str, True),
         "PeerTransitGatewayId": (str, True),
@@ -4137,6 +4409,7 @@ class VPCEndpointServicePermissions(AWSObject):
     props: PropsDictType = {
         "AllowedPrincipals": ([str], False),
         "ServiceId": (str, True),
+        "TransitGatewayAttachmentAllowedPrincipals": ([str], False),
     }
 
 
@@ -4154,6 +4427,18 @@ class VPCGatewayAttachment(AWSObject):
     }
 
 
+class VpcPeeringConnectionOptions(AWSProperty):
+    """
+    `VpcPeeringConnectionOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcpeeringconnection-vpcpeeringconnectionoptions.html>`__
+    """
+
+    props: PropsDictType = {
+        "AllowDnsResolutionFromRemoteVpc": (boolean, False),
+        "AllowMultipathResilience": (boolean, False),
+        "MultipathResilienceMode": (str, False),
+    }
+
+
 class VPCPeeringConnection(AWSObject):
     """
     `VPCPeeringConnection <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcpeeringconnection.html>`__
@@ -4167,8 +4452,10 @@ class VPCPeeringConnection(AWSObject):
         "PeerRegion": (str, False),
         "PeerRoleArn": (str, False),
         "PeerVpcId": (str, True),
+        "PeerVpcPeeringConnectionOptions": (VpcPeeringConnectionOptions, False),
         "Tags": (validate_tags_or_list, False),
         "VpcId": (str, True),
+        "VpcPeeringConnectionOptions": (VpcPeeringConnectionOptions, False),
     }
 
 
@@ -4292,6 +4579,7 @@ class VpnTunnelOptionsSpecification(AWSProperty):
         "EnableTunnelLifecycleControl": (boolean, False),
         "IKEVersions": ([IKEVersionsRequestListValue], False),
         "LogOptions": (VpnTunnelLogOptionsSpecification, False),
+        "Phase1AdditionalKeyExchanges": (Tags, False),
         "Phase1DHGroupNumbers": ([Phase1DHGroupNumbersRequestListValue], False),
         "Phase1EncryptionAlgorithms": (
             [Phase1EncryptionAlgorithmsRequestListValue],
@@ -4302,6 +4590,7 @@ class VpnTunnelOptionsSpecification(AWSProperty):
             False,
         ),
         "Phase1LifetimeSeconds": (integer, False),
+        "Phase2AdditionalKeyExchanges": (Tags, False),
         "Phase2DHGroupNumbers": ([Phase2DHGroupNumbersRequestListValue], False),
         "Phase2EncryptionAlgorithms": (
             [Phase2EncryptionAlgorithmsRequestListValue],
@@ -4897,6 +5186,16 @@ class PeeringAttachmentStatus(AWSProperty):
     props: PropsDictType = {
         "Code": (str, False),
         "Message": (str, False),
+    }
+
+
+class PoolCidrBlock(AWSProperty):
+    """
+    `PoolCidrBlock <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-ipv6pool-poolcidrblock.html>`__
+    """
+
+    props: PropsDictType = {
+        "Cidr": (str, False),
     }
 
 
