@@ -3454,7 +3454,10 @@ class CredentialsProviderConfiguration(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AmazonPay": (PaymentCredentialProviderConfiguration, False),
         "CoinbaseCDP": (PaymentCredentialProviderConfiguration, False),
+        "PayPal": (PaymentCredentialProviderConfiguration, False),
+        "Stripe": (PaymentCredentialProviderConfiguration, False),
         "StripePrivy": (PaymentCredentialProviderConfiguration, False),
     }
 
@@ -3476,6 +3479,22 @@ class PaymentConnector(AWSObject):
     }
 
 
+class AmazonPayConfigurationInput(AWSProperty):
+    """
+    `AmazonPayConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html>`__
+    """
+
+    props: PropsDictType = {
+        "AmazonPayRegion": (str, True),
+        "AuthorizationToken": (str, False),
+        "AuthorizationTokenConfig": (SecretReference, False),
+        "AuthorizationTokenSource": (str, False),
+        "Environment": (str, True),
+        "MerchantId": (str, True),
+        "StoreId": (str, True),
+    }
+
+
 class CoinbaseCdpConfigurationInput(AWSProperty):
     """
     `CoinbaseCdpConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-coinbasecdpconfigurationinput.html>`__
@@ -3489,6 +3508,33 @@ class CoinbaseCdpConfigurationInput(AWSProperty):
         "WalletSecret": (str, False),
         "WalletSecretConfig": (SecretReference, False),
         "WalletSecretSource": (str, False),
+    }
+
+
+class PayPalConfigurationInput(AWSProperty):
+    """
+    `PayPalConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClientId": (str, True),
+        "ClientSecret": (str, False),
+        "ClientSecretConfig": (SecretReference, False),
+        "ClientSecretSource": (str, False),
+        "Environment": (str, True),
+    }
+
+
+class StripeConfigurationInput(AWSProperty):
+    """
+    `StripeConfigurationInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput.html>`__
+    """
+
+    props: PropsDictType = {
+        "PublishableKey": (str, False),
+        "RestrictedKey": (str, False),
+        "RestrictedKeyConfig": (SecretReference, False),
+        "RestrictedKeySource": (str, False),
     }
 
 
@@ -3515,7 +3561,10 @@ class PaymentProviderConfigurationInput(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AmazonPayConfiguration": (AmazonPayConfigurationInput, False),
         "CoinbaseCdpConfiguration": (CoinbaseCdpConfigurationInput, False),
+        "PayPalConfiguration": (PayPalConfigurationInput, False),
+        "StripeConfiguration": (StripeConfigurationInput, False),
         "StripePrivyConfiguration": (StripePrivyConfigurationInput, False),
     }
 
@@ -3833,6 +3882,32 @@ class WorkloadIdentity(AWSObject):
     }
 
 
+class SecretInfo(AWSProperty):
+    """
+    `SecretInfo <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-secretinfo.html>`__
+    """
+
+    props: PropsDictType = {
+        "SecretArn": (str, True),
+    }
+
+
+class AmazonPayConfigurationOutput(AWSProperty):
+    """
+    `AmazonPayConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html>`__
+    """
+
+    props: PropsDictType = {
+        "AmazonPayRegion": (str, False),
+        "AuthorizationTokenArn": (SecretInfo, True),
+        "AuthorizationTokenJsonKey": (str, False),
+        "AuthorizationTokenSource": (str, False),
+        "Environment": (str, True),
+        "MerchantId": (str, True),
+        "StoreId": (str, True),
+    }
+
+
 class ApiKeySecretArn(AWSProperty):
     """
     `ApiKeySecretArn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-apikeycredentialprovider-apikeysecretarn.html>`__
@@ -3867,16 +3942,6 @@ class AuthorizationData(AWSProperty):
 class ClientSecretArn(AWSProperty):
     """
     `ClientSecretArn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-clientsecretarn.html>`__
-    """
-
-    props: PropsDictType = {
-        "SecretArn": (str, True),
-    }
-
-
-class SecretInfo(AWSProperty):
-    """
-    `SecretInfo <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-secretinfo.html>`__
     """
 
     props: PropsDictType = {
@@ -3940,6 +4005,33 @@ class Oauth2ProviderConfigOutput(AWSProperty):
     }
 
 
+class PayPalConfigurationOutput(AWSProperty):
+    """
+    `PayPalConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClientId": (str, True),
+        "ClientSecretArn": (SecretInfo, True),
+        "ClientSecretJsonKey": (str, False),
+        "ClientSecretSource": (str, False),
+        "Environment": (str, True),
+    }
+
+
+class StripeConfigurationOutput(AWSProperty):
+    """
+    `StripeConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput.html>`__
+    """
+
+    props: PropsDictType = {
+        "PublishableKey": (str, False),
+        "RestrictedKeyArn": (SecretInfo, True),
+        "RestrictedKeyJsonKey": (str, False),
+        "RestrictedKeySource": (str, False),
+    }
+
+
 class StripePrivyConfigurationOutput(AWSProperty):
     """
     `StripePrivyConfigurationOutput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeprivyconfigurationoutput.html>`__
@@ -3963,7 +4055,10 @@ class PaymentProviderConfigurationOutput(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AmazonPayConfiguration": (AmazonPayConfigurationOutput, False),
         "CoinbaseCdpConfiguration": (CoinbaseCdpConfigurationOutput, False),
+        "PayPalConfiguration": (PayPalConfigurationOutput, False),
+        "StripeConfiguration": (StripeConfigurationOutput, False),
         "StripePrivyConfiguration": (StripePrivyConfigurationOutput, False),
     }
 

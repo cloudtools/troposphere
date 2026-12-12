@@ -11,6 +11,38 @@ from .validators import boolean
 from .validators.ecr import policytypes
 
 
+class PublicPremiumRepositoryCatalogData(AWSProperty):
+    """
+    `PublicPremiumRepositoryCatalogData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-publicpremiumrepository-repositorycatalogdata.html>`__
+    """
+
+    props: PropsDictType = {
+        "AboutText": (str, False),
+        "Architectures": ([str], False),
+        "Categories": ([str], False),
+        "OperatingSystems": ([str], False),
+        "RepositoryDescription": (str, False),
+        "UsageText": (str, False),
+    }
+
+
+class PublicPremiumRepository(AWSObject):
+    """
+    `PublicPremiumRepository <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecr-publicpremiumrepository.html>`__
+    """
+
+    resource_type = "AWS::ECR::PublicPremiumRepository"
+
+    props: PropsDictType = {
+        "MarketplaceProducts": ([str], True),
+        "RepositoryCatalogData": (PublicPremiumRepositoryCatalogData, False),
+        "RepositoryName": (str, True),
+        "RepositoryPolicyText": (dict, False),
+        "State": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
 class RepositoryCatalogData(AWSProperty):
     """
     `RepositoryCatalogData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-publicrepository-repositorycatalogdata.html>`__
@@ -54,6 +86,7 @@ class PullThroughCacheRule(AWSObject):
         "UpstreamRegistry": (str, False),
         "UpstreamRegistryUrl": (str, False),
         "UpstreamRepositoryPrefix": (str, False),
+        "UpstreamRoleArn": (str, False),
     }
 
 

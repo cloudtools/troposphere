@@ -950,6 +950,7 @@ class Bucket(AWSObject):
         "BucketNamePrefix": (str, False),
         "BucketNamespace": (str, False),
         "CorsConfiguration": (CorsConfiguration, False),
+        "DefaultStorageClass": (str, False),
         "IntelligentTieringConfigurations": ([IntelligentTieringConfiguration], False),
         "InventoryConfigurations": ([InventoryConfiguration], False),
         "LifecycleConfiguration": (LifecycleConfiguration, False),

@@ -324,6 +324,46 @@ class SiteToSiteVpnAttachment(AWSObject):
     }
 
 
+class SseRegion(AWSProperty):
+    """
+    `SseRegion <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkmanager-sseconnect-sseregion.html>`__
+    """
+
+    props: PropsDictType = {
+        "RegionName": (str, True),
+    }
+
+
+class SseConnect(AWSObject):
+    """
+    `SseConnect <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-sseconnect.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::SseConnect"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "SseLicenseModel": (str, False),
+        "SseRegions": ([SseRegion], True),
+        "SseVendor": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class SseConnectTransitGatewayAttachment(AWSObject):
+    """
+    `SseConnectTransitGatewayAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-sseconnecttransitgatewayattachment.html>`__
+    """
+
+    resource_type = "AWS::NetworkManager::SseConnectTransitGatewayAttachment"
+
+    props: PropsDictType = {
+        "SseConnectId": (str, True),
+        "Tags": (Tags, False),
+        "TransitGatewayArn": (str, True),
+    }
+
+
 class TransitGatewayPeering(AWSObject):
     """
     `TransitGatewayPeering <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-transitgatewaypeering.html>`__
