@@ -4,7 +4,7 @@
 # See LICENSE file for full license.
 
 
-from .. import AWSHelperFn, FindInMap, If, Ref, cloudformation
+from .. import AWSHelperFn, cloudformation
 from ..type_defs.compat import Final
 from . import boolean, exactly_one, mutually_exclusive
 
@@ -156,8 +156,8 @@ def validate_auto_scaling_group(self):
                 min_instances = rolling_update.properties.get(
                     "MinInstancesInService", "0"
                 )
-                is_min_no_check = isinstance(min_instances, (If, FindInMap, Ref))
-                is_max_no_check = isinstance(self.MaxSize, (If, FindInMap, Ref))
+                is_min_no_check = isinstance(min_instances, AWSHelperFn)
+                is_max_no_check = isinstance(self.MaxSize, AWSHelperFn)
 
                 if not (is_min_no_check or is_max_no_check):
                     max_count = int(self.MaxSize)

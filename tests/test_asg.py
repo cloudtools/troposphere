@@ -1,6 +1,6 @@
 import unittest
 
-from troposphere import If, Ref
+from troposphere import If, Ref, Select, Split
 from troposphere.autoscaling import AutoScalingGroup
 from troposphere.policies import AutoScalingRollingUpdate, UpdatePolicy
 
@@ -118,6 +118,31 @@ class TestAutoScalingGroup(unittest.TestCase):
             ),
         )
         self.assertIsNone(group.validate())
+
+    def rolling_update_group(self, maximum, minimum):
+        return AutoScalingGroup(
+            "Servers",
+            AvailabilityZones=["eu-west-1a"],
+            LaunchConfigurationName="Example",
+            MinSize="1",
+            MaxSize=maximum,
+            UpdatePolicy=UpdatePolicy(
+                AutoScalingRollingUpdate=AutoScalingRollingUpdate(
+                    MinInstancesInService=minimum
+                )
+            ),
+        )
+
+    def test_select_as_max_size(self):
+        maximum = Select(2, Split("|", Ref("Scaling")))
+        resource = self.rolling_update_group(maximum, 1).to_dict()
+        self.assertEqual(resource["Properties"]["MaxSize"], maximum.to_dict())
+
+    def test_select_as_min_instances_in_service(self):
+        minimum = Select(0, Split("|", Ref("Scaling")))
+        resource = self.rolling_update_group("4", minimum).to_dict()
+        rolling = resource["UpdatePolicy"]["AutoScalingRollingUpdate"]
+        self.assertEqual(rolling["MinInstancesInService"], minimum.to_dict())
 
     def test_AutoScalingRollingUpdate_validation(self):
         update_policy = UpdatePolicy(
