@@ -355,15 +355,9 @@ class TemplateGenerator(Template):
                     )
                 }
             )
-        if "DeletionPolicy" in definition:
-            # DeletionPolicity is very basic
-            args.update(
-                {
-                    "DeletionPolicy": self._convert_definition(
-                        definition["DeletionPolicy"]
-                    )
-                }
-            )
+        for policy in ("DeletionPolicy", "UpdateReplacePolicy"):
+            if policy in definition:
+                args[policy] = self._convert_definition(definition[policy])
         if "Metadata" in definition:
             # there are various kind of metadata; pass it as-is
             args.update({"Metadata": self._convert_definition(definition["Metadata"])})
