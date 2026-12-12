@@ -59,13 +59,15 @@ class AvailabilityZoneMapping(AWSProperty):
     }
 
 
-class NatGatewayMapping(AWSProperty):
+class NatGatewayCreateMapping(AWSProperty):
     """
-    `NatGatewayMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaymapping.html>`__
+    `NatGatewayCreateMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaycreatemapping.html>`__
     """
 
     props: PropsDictType = {
-        "NatGatewayId": (str, True),
+        "AllocationIds": ([str], True),
+        "PrivateIps": ([str], False),
+        "SubnetId": (str, True),
     }
 
 
@@ -122,19 +124,20 @@ class Firewall(AWSObject):
     props: PropsDictType = {
         "AvailabilityZoneChangeProtection": (boolean, False),
         "AvailabilityZoneMappings": ([AvailabilityZoneMapping], False),
+        "DeleteAssociatedNatGateways": (boolean, False),
         "DeleteProtection": (boolean, False),
         "Description": (str, False),
         "EnabledAnalysisTypes": ([str], False),
         "FirewallName": (str, True),
         "FirewallPolicyArn": (str, True),
         "FirewallPolicyChangeProtection": (boolean, False),
-        "NatGatewayMappings": ([NatGatewayMapping], False),
-        "NoSourcePreservation": (boolean, False),
+        "NatGatewayCreateMappings": ([NatGatewayCreateMapping], False),
         "ProxySettings": (ProxySettings, False),
         "SubnetChangeProtection": (boolean, False),
         "SubnetMappings": ([SubnetMapping], False),
         "Tags": (Tags, False),
         "TransitGatewayId": (str, False),
+        "TransparentFilteringNatScope": (str, False),
         "VpcEndpoint": (VpcEndpoint, False),
         "VpcId": (str, False),
     }
@@ -373,6 +376,16 @@ class ReferenceSets(AWSProperty):
     }
 
 
+class ContextSet(AWSProperty):
+    """
+    `ContextSet <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-contextset.html>`__
+    """
+
+    props: PropsDictType = {
+        "Definition": ([str], True),
+    }
+
+
 class PortSet(AWSProperty):
     """
     `PortSet <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-portset.html>`__
@@ -389,6 +402,7 @@ class RuleVariables(AWSProperty):
     """
 
     props: PropsDictType = {
+        "ContextSets": (dict, False),
         "IPSets": (dict, False),
         "PortSets": (dict, False),
     }
@@ -605,6 +619,7 @@ class ServerCertificateScope(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DeploymentMode": (str, False),
         "DestinationPorts": ([PortRange], False),
         "Destinations": ([Address], False),
         "Protocols": ([integer], False),

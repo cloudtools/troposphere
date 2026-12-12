@@ -318,6 +318,76 @@ class AlarmMuteRule(AWSObject):
     }
 
 
+class NoData(AWSProperty):
+    """
+    `NoData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-nodata.html>`__
+    """
+
+    props: PropsDictType = {
+        "TreatAs": (str, True),
+    }
+
+
+class SloBurnRateCondition(AWSProperty):
+    """
+    `SloBurnRateCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloburnratecondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "CriticalThreshold": (double, False),
+        "ShortWindowMinutes": (integer, False),
+        "WarningThreshold": (double, False),
+        "WindowMinutes": (integer, True),
+    }
+
+
+class SloErrorBudgetCondition(AWSProperty):
+    """
+    `SloErrorBudgetCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloerrorbudgetcondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "CriticalThreshold": (double, False),
+        "WarningThreshold": (double, False),
+    }
+
+
+class SloAlertCondition(AWSProperty):
+    """
+    `SloAlertCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloalertcondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "BurnRate": (SloBurnRateCondition, False),
+        "ErrorBudget": (SloErrorBudgetCondition, False),
+    }
+
+
+class SloEvaluation(AWSProperty):
+    """
+    `SloEvaluation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloevaluation.html>`__
+    """
+
+    props: PropsDictType = {
+        "IntervalSeconds": (integer, True),
+        "PendingDurationSeconds": (integer, False),
+        "RecoveryDurationSeconds": (integer, False),
+    }
+
+
+class SloRule(AWSProperty):
+    """
+    `SloRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-slorule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Condition": (SloAlertCondition, True),
+        "Evaluation": (SloEvaluation, True),
+        "NoData": (NoData, False),
+        "SloId": (str, True),
+    }
+
+
 class Condition(AWSProperty):
     """
     `Condition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-condition.html>`__
@@ -341,16 +411,6 @@ class Evaluation(AWSProperty):
         "IntervalSeconds": (integer, True),
         "PendingDurationSeconds": (integer, False),
         "RecoveryDurationSeconds": (integer, False),
-    }
-
-
-class NoData(AWSProperty):
-    """
-    `NoData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-nodata.html>`__
-    """
-
-    props: PropsDictType = {
-        "TreatAs": (str, True),
     }
 
 
@@ -384,7 +444,8 @@ class AlertRule(AWSProperty):
     """
 
     props: PropsDictType = {
-        "TelemetryRule": (TelemetryRule, True),
+        "SloRule": (SloRule, False),
+        "TelemetryRule": (TelemetryRule, False),
     }
 
 
@@ -642,6 +703,91 @@ class DomainForOrganization(AWSObject):
         "IdentityProviders": ([str], True),
         "Name": (str, True),
         "Tags": (Tags, False),
+    }
+
+
+class DatasetExperimentConfig(AWSProperty):
+    """
+    `DatasetExperimentConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-datasetexperimentconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "CollectTraceStats": (boolean, False),
+        "ExecutionRoleArn": (str, True),
+        "ResultsLogGroup": (str, True),
+        "TraceLogGroups": ([str], False),
+    }
+
+
+class ExperimentConfig(AWSProperty):
+    """
+    `ExperimentConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-experimentconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Dataset": (DatasetExperimentConfig, True),
+    }
+
+
+class AgentCoreRuntimeDefinition(AWSProperty):
+    """
+    `AgentCoreRuntimeDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-agentcoreruntimedefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "RuntimeArn": (str, True),
+    }
+
+
+class HttpsEndpointDefinition(AWSProperty):
+    """
+    `HttpsEndpointDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-httpsendpointdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "BaseUrl": (str, True),
+    }
+
+
+class TargetDefinition(AWSProperty):
+    """
+    `TargetDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-targetdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "AgentCoreRuntime": (AgentCoreRuntimeDefinition, False),
+        "Custom": (dict, False),
+        "HttpsEndpoint": (HttpsEndpointDefinition, False),
+    }
+
+
+class ExperimentTarget(AWSProperty):
+    """
+    `ExperimentTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-experiment-experimenttarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "Definition": (TargetDefinition, True),
+        "Environment": (str, True),
+        "Name": (str, False),
+        "ServiceName": (str, True),
+    }
+
+
+class Experiment(AWSObject):
+    """
+    `Experiment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-experiment.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::Experiment"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "ExperimentConfig": (ExperimentConfig, True),
+        "ExperimentType": (str, True),
+        "Name": (str, False),
+        "Tags": (Tags, False),
+        "Target": (ExperimentTarget, True),
     }
 
 
