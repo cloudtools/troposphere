@@ -333,6 +333,17 @@ class EcrConfiguration(AWSProperty):
     }
 
 
+class ScanResultCondition(AWSProperty):
+    """
+    `ScanResultCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-imagepipeline-scanresultcondition.html>`__
+    """
+
+    props: PropsDictType = {
+        "FixAvailable": (boolean, False),
+        "MaximumSeverityLabel": (str, True),
+    }
+
+
 class ImageScanningConfiguration(AWSProperty):
     """
     `ImageScanningConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-imagebuilder-imagepipeline-imagescanningconfiguration.html>`__
@@ -341,6 +352,8 @@ class ImageScanningConfiguration(AWSProperty):
     props: PropsDictType = {
         "EcrConfiguration": (EcrConfiguration, False),
         "ImageScanningEnabled": (boolean, False),
+        "ImageScanningTypes": ([str], False),
+        "ScanResultCondition": (ScanResultCondition, False),
     }
 
 

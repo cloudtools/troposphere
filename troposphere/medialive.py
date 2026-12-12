@@ -1568,6 +1568,44 @@ class Av1ColorSpaceSettings(AWSProperty):
     }
 
 
+class AutoFilterSettings(AWSProperty):
+    """
+    `AutoFilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-autofiltersettings.html>`__
+    """
+
+    props: PropsDictType = {}
+
+
+class NoneFilterSettings(AWSProperty):
+    """
+    `NoneFilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-nonefiltersettings.html>`__
+    """
+
+    props: PropsDictType = {}
+
+
+class PerceptualFilterSettings(AWSProperty):
+    """
+    `PerceptualFilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-perceptualfiltersettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "Strength": (str, False),
+    }
+
+
+class Av1FilterSettings(AWSProperty):
+    """
+    `Av1FilterSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-av1filtersettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "AutoFilterSettings": (AutoFilterSettings, False),
+        "NoneFilterSettings": (NoneFilterSettings, False),
+        "PerceptualFilterSettings": (PerceptualFilterSettings, False),
+    }
+
+
 class TimecodeBurninSettings(AWSProperty):
     """
     `TimecodeBurninSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-timecodeburninsettings.html>`__
@@ -1591,6 +1629,7 @@ class Av1Settings(AWSProperty):
         "Bitrate": (integer, False),
         "BufSize": (integer, False),
         "ColorSpaceSettings": (Av1ColorSpaceSettings, False),
+        "FilterSettings": (Av1FilterSettings, False),
         "FixedAfd": (str, False),
         "FramerateDenominator": (integer, False),
         "FramerateNumerator": (integer, False),
@@ -1665,7 +1704,10 @@ class H264H265FilterSettings(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AutoFilterSettings": (AutoFilterSettings, False),
         "BandwidthReductionFilterSettings": (BandwidthReductionFilterSettings, False),
+        "NoneFilterSettings": (NoneFilterSettings, False),
+        "PerceptualFilterSettings": (PerceptualFilterSettings, False),
         "TemporalFilterSettings": (TemporalFilterSettings, False),
     }
 
@@ -1678,6 +1720,7 @@ class H264Settings(AWSProperty):
     props: PropsDictType = {
         "AdaptiveQuantization": (str, False),
         "AfdSignaling": (str, False),
+        "AllowExplicitWeightedPrediction": (str, False),
         "Bitrate": (integer, False),
         "BufFillPct": (integer, False),
         "BufSize": (integer, False),

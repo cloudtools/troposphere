@@ -306,6 +306,20 @@ class WorkspaceBundle(AWSObject):
     }
 
 
+class WorkspaceImage(AWSObject):
+    """
+    `WorkspaceImage <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-workspaces-workspaceimage.html>`__
+    """
+
+    resource_type = "AWS::WorkSpaces::WorkspaceImage"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
 class IpRuleItem(AWSProperty):
     """
     `IpRuleItem <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-workspaces-workspaceipgroup-ipruleitem.html>`__
@@ -392,4 +406,25 @@ class IDCConfig(AWSProperty):
     props: PropsDictType = {
         "ApplicationArn": (str, False),
         "InstanceArn": (str, False),
+    }
+
+
+class OperatingSystem(AWSProperty):
+    """
+    `OperatingSystem <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-workspaces-workspaceimage-operatingsystem.html>`__
+    """
+
+    props: PropsDictType = {
+        "Type": (str, False),
+    }
+
+
+class UpdateResult(AWSProperty):
+    """
+    `UpdateResult <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-workspaces-workspaceimage-updateresult.html>`__
+    """
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "UpdateAvailable": (boolean, False),
     }

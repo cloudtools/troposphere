@@ -453,6 +453,32 @@ class DataAutomationLibrary(AWSObject):
     }
 
 
+class OutputConfiguration(AWSProperty):
+    """
+    `OutputConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrock-dataautomationlibraryingestionjob-outputconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3Uri": (str, True),
+    }
+
+
+class DataAutomationLibraryIngestionJob(AWSObject):
+    """
+    `DataAutomationLibraryIngestionJob <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrock-dataautomationlibraryingestionjob.html>`__
+    """
+
+    resource_type = "AWS::Bedrock::DataAutomationLibraryIngestionJob"
+
+    props: PropsDictType = {
+        "EntityType": (str, True),
+        "LibraryArn": (str, True),
+        "OperationType": (str, True),
+        "OutputConfiguration": (OutputConfiguration, True),
+        "Tags": (Tags, False),
+    }
+
+
 class BlueprintItem(AWSProperty):
     """
     `BlueprintItem <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrock-dataautomationproject-blueprintitem.html>`__

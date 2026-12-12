@@ -39,7 +39,7 @@ class LambdaAuthorizerConfig(AWSProperty):
     """
 
     props: PropsDictType = {
-        "AuthorizerResultTtlInSeconds": (double, False),
+        "AuthorizerResultTtlInSeconds": (integer, False),
         "AuthorizerUri": (str, False),
         "IdentityValidationExpression": (str, False),
     }
