@@ -1,46 +1,33 @@
-import email
+import configparser
 import pathlib
-import re
-import subprocess
-import sys
-import tempfile
 import unittest
 
-from packaging.specifiers import SpecifierSet
+SETUP_CFG = pathlib.Path(__file__).resolve().parents[1] / "setup.cfg"
+PREFIX = "Programming Language :: Python :: "
 
 
-class TestPythonCompatibilityMetadata(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.build_dir = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.build_dir.cleanup)
-        result = subprocess.run(
-            [sys.executable, "setup.py", "egg_info", "--egg-base", cls.build_dir.name],
-            cwd=pathlib.Path(__file__).resolve().parents[1],
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        if result.returncode:
-            raise RuntimeError(result.stdout + result.stderr)
-        metadata = next(pathlib.Path(cls.build_dir.name).glob("*.egg-info/PKG-INFO"))
-        cls.metadata = email.message_from_bytes(metadata.read_bytes())
-        cls.python_requirement = SpecifierSet(cls.metadata["Requires-Python"])
-        cls.supported = [
-            match.group(1)
-            for classifier in cls.metadata.get_all("Classifier")
-            if (
-                match := re.fullmatch(
-                    r"Programming Language :: Python :: ([0-9]+[.][0-9]+)", classifier
-                )
-            )
-        ]
+def classified_versions(classifiers):
+    """Yield (major, minor) for each "Programming Language :: Python :: X.Y"
+    classifier, i.e. the specific Python versions the package says it supports.
+    """
+    for line in classifiers.splitlines():
+        line = line.strip()
+        if not line.startswith(PREFIX):
+            continue
+        # Skip the generic "3" and "3 :: Only" classifiers; keep only "X.Y".
+        major, dot, minor = line.removeprefix(PREFIX).partition(".")
+        if dot and major.isdigit() and minor.isdigit():
+            yield int(major), int(minor)
 
-    def test_retired_python_versions_are_excluded(self):
-        floor = min(tuple(map(int, version.split("."))) for version in self.supported)
-        for minor in range(floor[1]):
-            self.assertNotIn(f"{floor[0]}.{minor}", self.python_requirement)
 
-    def test_advertised_python_versions_remain_installable(self):
-        for version in self.supported:
-            self.assertIn(version, self.python_requirement)
+class TestPythonRequires(unittest.TestCase):
+    def test_python_requires_matches_classifiers(self):
+        """python_requires must match the oldest classified Python version, so
+        pip refuses to install on versions the classifiers no longer list."""
+        config = configparser.ConfigParser()
+        config.read(SETUP_CFG)
+
+        # Tuples compare numerically, so (3, 10) sorts after (3, 9).
+        major, minor = min(classified_versions(config["metadata"]["classifiers"]))
+
+        self.assertEqual(config["options"]["python_requires"], f">={major}.{minor}")
