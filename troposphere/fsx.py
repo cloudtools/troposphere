@@ -24,7 +24,7 @@ class Backup(AWSObject):
     resource_type = "AWS::FSx::Backup"
 
     props: PropsDictType = {
-        "FileSystemId": (str, True),
+        "FileSystemId": (str, False),
         "Tags": (Tags, False),
     }
 

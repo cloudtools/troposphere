@@ -1315,3 +1315,36 @@ class WebACLAssociation(AWSObject):
         "ResourceArn": (str, True),
         "WebACLArn": (str, True),
     }
+
+
+class ConnectedAccountPrice(AWSProperty):
+    """
+    `ConnectedAccountPrice <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-connectedaccountprice.html>`__
+    """
+
+    props: PropsDictType = {
+        "Amount": (str, True),
+        "Currency": (str, True),
+    }
+
+
+class ConnectedAccountChainConfig(AWSProperty):
+    """
+    `ConnectedAccountChainConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-connectedaccountchainconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Chain": (str, True),
+        "Prices": ([ConnectedAccountPrice], True),
+    }
+
+
+class ConnectedAccountConfig(AWSProperty):
+    """
+    `ConnectedAccountConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-connectedaccountconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ConnectedAccountArn": (str, True),
+        "PaymentNetworks": ([ConnectedAccountChainConfig], True),
+    }

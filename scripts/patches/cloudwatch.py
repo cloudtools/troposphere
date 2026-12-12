@@ -33,4 +33,17 @@ patches = [
         "path": "/PropertyTypes/AWS::CloudWatch::AnomalyDetector.SingleMetricAnomalyDetector/Properties/Dimensions/ItemType",
         "value": "MetricDimension",
     },
+    # Spec 272.0.0 added Alert with its own Rule property type, which collides
+    # with AlarmMuteRule.Rule. Keep AlarmMuteRule.Rule backward compatible and
+    # give the Alert type a unique name.
+    {
+        "op": "move",
+        "from": "/PropertyTypes/AWS::CloudWatch::Alert.Rule",
+        "path": "/PropertyTypes/AWS::CloudWatch::Alert.AlertRule",
+    },
+    {
+        "op": "replace",
+        "path": "/ResourceTypes/AWS::CloudWatch::Alert/Properties/Rule/Type",
+        "value": "AlertRule",
+    },
 ]

@@ -122,6 +122,62 @@ class Asset(AWSObject):
     }
 
 
+class AutomatedTestingCapabilityConfiguration(AWSProperty):
+    """
+    `AutomatedTestingCapabilityConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-automatedtestingcapabilityconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, False),
+    }
+
+
+class PatternFilter(AWSProperty):
+    """
+    `PatternFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-patternfilter.html>`__
+    """
+
+    props: PropsDictType = {
+        "Patterns": ([str], True),
+    }
+
+
+class TriggerFilterGroup(AWSProperty):
+    """
+    `TriggerFilterGroup <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-triggerfiltergroup.html>`__
+    """
+
+    props: PropsDictType = {
+        "Events": ([str], False),
+        "TargetBranches": (PatternFilter, False),
+    }
+
+
+class CapabilityConfiguration(AWSProperty):
+    """
+    `CapabilityConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-capabilityconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, False),
+        "TriggerFilterGroups": ([TriggerFilterGroup], False),
+    }
+
+
+class Capabilities(AWSProperty):
+    """
+    `Capabilities <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-capabilities.html>`__
+    """
+
+    props: PropsDictType = {
+        "CodeChangeRiskAnalysis": (CapabilityConfiguration, False),
+        "CodeChangeRiskAnalysisAutomatedTesting": (
+            AutomatedTestingCapabilityConfiguration,
+            False,
+        ),
+    }
+
+
 class AWSResource(AWSProperty):
     """
     `AWSResource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-awsresource.html>`__
@@ -305,6 +361,38 @@ class PagerDutyConfiguration(AWSProperty):
     }
 
 
+class PrivateNetworkAccess(AWSProperty):
+    """
+    `PrivateNetworkAccess <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-privatenetworkaccess.html>`__
+    """
+
+    props: PropsDictType = {
+        "PrivateConnectionName": (str, True),
+        "RuntimeRoleArn": (str, True),
+    }
+
+
+class NetworkAccessConfiguration(AWSProperty):
+    """
+    `NetworkAccessConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-networkaccessconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "PrivateAccess": (PrivateNetworkAccess, True),
+    }
+
+
+class ReleaseManagementConfiguration(AWSProperty):
+    """
+    `ReleaseManagementConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-releasemanagementconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "NetworkAccess": (NetworkAccessConfiguration, True),
+    }
+
+
 class ServiceNowConfiguration(AWSProperty):
     """
     `ServiceNowConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-devopsagent-association-servicenowconfiguration.html>`__
@@ -395,6 +483,7 @@ class ServiceConfiguration(AWSProperty):
         "MCPServerSigV4": (MCPServerSigV4Configuration, False),
         "MCPServerSplunk": (MCPServerSplunkConfiguration, False),
         "PagerDuty": (PagerDutyConfiguration, False),
+        "ReleaseManagement": (ReleaseManagementConfiguration, False),
         "ServiceNow": (ServiceNowConfiguration, False),
         "Slack": (SlackConfiguration, False),
         "SourceAws": (SourceAwsConfiguration, False),
@@ -410,6 +499,7 @@ class Association(AWSObject):
 
     props: PropsDictType = {
         "AgentSpaceId": (str, True),
+        "Capabilities": (Capabilities, False),
         "Configuration": (ServiceConfiguration, True),
         "LinkedAssociationIds": ([str], False),
         "ServiceId": (str, True),

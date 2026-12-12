@@ -3739,28 +3739,6 @@ class AuthorizationData(AWSProperty):
     }
 
 
-class ClaimMatchValue(AWSProperty):
-    """
-    `ClaimMatchValue <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentmanager-claimmatchvalue.html>`__
-    """
-
-    props: PropsDictType = {
-        "MatchValueString": (str, False),
-        "MatchValueStringList": ([str], False),
-    }
-
-
-class AuthorizingClaimMatchValue(AWSProperty):
-    """
-    `AuthorizingClaimMatchValue <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentmanager-authorizingclaimmatchvalue.html>`__
-    """
-
-    props: PropsDictType = {
-        "ClaimMatchOperator": (str, True),
-        "ClaimMatchValue": (ClaimMatchValue, True),
-    }
-
-
 class ClientSecretArn(AWSProperty):
     """
     `ClientSecretArn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-clientsecretarn.html>`__
@@ -3794,20 +3772,6 @@ class CoinbaseCdpConfigurationOutput(AWSProperty):
         "WalletSecretArn": (SecretInfo, False),
         "WalletSecretJsonKey": (str, False),
         "WalletSecretSource": (str, False),
-    }
-
-
-class CustomJWTAuthorizer(AWSProperty):
-    """
-    `CustomJWTAuthorizer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentmanager-customjwtauthorizer.html>`__
-    """
-
-    props: PropsDictType = {
-        "AllowedAudience": ([str], False),
-        "AllowedClients": ([str], False),
-        "AllowedScopes": ([str], False),
-        "CustomClaims": ([CustomClaimValidationType], False),
-        "DiscoveryUrl": (str, True),
     }
 
 

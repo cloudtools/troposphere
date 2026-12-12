@@ -7,7 +7,7 @@
 
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
-from .validators import boolean, integer
+from .validators import boolean, double, integer
 
 
 class VpcConfig(AWSProperty):
@@ -360,6 +360,18 @@ class Actor(AWSProperty):
     }
 
 
+class ClientCertificate(AWSProperty):
+    """
+    `ClientCertificate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentest-clientcertificate.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "Origins": ([str], True),
+        "SecretArn": (str, True),
+    }
+
+
 class IntegratedDocument(AWSProperty):
     """
     `IntegratedDocument <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityagent-pentestjob-integrateddocument.html>`__
@@ -444,6 +456,7 @@ class Assets(AWSProperty):
 
     props: PropsDictType = {
         "Actors": ([Actor], False),
+        "ClientCertificates": ([ClientCertificate], False),
         "Documents": ([DocumentInfo], False),
         "Endpoints": ([Endpoint], False),
         "IntegratedRepositories": ([IntegratedRepository], False),
@@ -563,6 +576,7 @@ class Pentest(AWSObject):
         "DisableManagedSkills": ([str], False),
         "ExcludeRiskTypes": ([str], False),
         "LogConfig": (CloudWatchLog, False),
+        "MaxTaskHours": (double, False),
         "NetworkTrafficConfig": (NetworkTrafficConfig, False),
         "ReportDestination": (ReportDestination, False),
         "ReportFilters": (ReportFilters, False),

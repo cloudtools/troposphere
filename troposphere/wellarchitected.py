@@ -40,6 +40,24 @@ class AgentGoal(AWSObject):
     }
 
 
+class AgentOrganizationalProfile(AWSObject):
+    """
+    `AgentOrganizationalProfile <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-agentorganizationalprofile.html>`__
+    """
+
+    resource_type = "AWS::WellArchitected::AgentOrganizationalProfile"
+
+    props: PropsDictType = {
+        "BusinessOverview": (str, False),
+        "DeletionProtection": (boolean, False),
+        "Description": (str, False),
+        "DisplayName": (str, False),
+        "Name": (str, True),
+        "Pillars": ([str], True),
+        "Tags": (Tags, False),
+    }
+
+
 class AggregationConfiguration(AWSProperty):
     """
     `AggregationConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wellarchitected-agentprofile-aggregationconfiguration.html>`__
@@ -69,6 +87,19 @@ class AgentProfile(AWSObject):
         "Name": (str, True),
         "Pillars": ([str], True),
         "Tags": (Tags, False),
+    }
+
+
+class AgentProfilePolicy(AWSObject):
+    """
+    `AgentProfilePolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-agentprofilepolicy.html>`__
+    """
+
+    resource_type = "AWS::WellArchitected::AgentProfilePolicy"
+
+    props: PropsDictType = {
+        "Policy": (str, True),
+        "ProfileArn": (str, True),
     }
 
 

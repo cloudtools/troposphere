@@ -318,6 +318,128 @@ class AlarmMuteRule(AWSObject):
     }
 
 
+class Condition(AWSProperty):
+    """
+    `Condition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-condition.html>`__
+    """
+
+    props: PropsDictType = {
+        "Comparator": (str, False),
+        "CriticalThreshold": (double, False),
+        "ThresholdField": (str, False),
+        "ThresholdMode": (str, False),
+        "WarningThreshold": (double, False),
+    }
+
+
+class Evaluation(AWSProperty):
+    """
+    `Evaluation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-evaluation.html>`__
+    """
+
+    props: PropsDictType = {
+        "IntervalSeconds": (integer, True),
+        "PendingDurationSeconds": (integer, False),
+        "RecoveryDurationSeconds": (integer, False),
+    }
+
+
+class NoData(AWSProperty):
+    """
+    `NoData <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-nodata.html>`__
+    """
+
+    props: PropsDictType = {
+        "TreatAs": (str, True),
+    }
+
+
+class Query(AWSProperty):
+    """
+    `Query <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-query.html>`__
+    """
+
+    props: PropsDictType = {
+        "Expression": (str, True),
+        "Language": (str, True),
+    }
+
+
+class TelemetryRule(AWSProperty):
+    """
+    `TelemetryRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-telemetryrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Condition": (Condition, True),
+        "Evaluation": (Evaluation, True),
+        "NoData": (NoData, False),
+        "Query": (Query, True),
+    }
+
+
+class AlertRule(AWSProperty):
+    """
+    `AlertRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-rule.html>`__
+    """
+
+    props: PropsDictType = {
+        "TelemetryRule": (TelemetryRule, True),
+    }
+
+
+class Target(AWSProperty):
+    """
+    `Target <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-target.html>`__
+    """
+
+    props: PropsDictType = {
+        "Arn": (str, True),
+        "Metadata": (dict, False),
+        "Type": (str, True),
+    }
+
+
+class Trigger(AWSProperty):
+    """
+    `Trigger <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-trigger.html>`__
+    """
+
+    props: PropsDictType = {
+        "StateValues": ([str], False),
+    }
+
+
+class NotificationRule(AWSProperty):
+    """
+    `NotificationRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-notificationrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "Target": (Target, True),
+        "Trigger": (Trigger, True),
+    }
+
+
+class Alert(AWSObject):
+    """
+    `Alert <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-alert.html>`__
+    """
+
+    resource_type = "AWS::CloudWatch::Alert"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "Name": (str, True),
+        "NotificationRules": ([NotificationRule], False),
+        "NotificationsEnabled": (boolean, False),
+        "ProfileId": (str, True),
+        "Rule": (AlertRule, True),
+        "SpaceId": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
 class Range(AWSProperty):
     """
     `Range <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-anomalydetector-range.html>`__

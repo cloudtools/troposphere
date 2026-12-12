@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -63,6 +63,7 @@ class ApplicationSnapshotConfiguration(AWSProperty):
     """
 
     props: PropsDictType = {
+        "SnapshotMode": (str, False),
         "SnapshotsEnabled": (boolean, True),
     }
 
@@ -145,148 +146,6 @@ class FlinkApplicationConfiguration(AWSProperty):
         "CheckpointConfiguration": (CheckpointConfiguration, False),
         "MonitoringConfiguration": (MonitoringConfiguration, False),
         "ParallelismConfiguration": (ParallelismConfiguration, False),
-    }
-
-
-class InputParallelism(AWSProperty):
-    """
-    `InputParallelism <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-inputparallelism.html>`__
-    """
-
-    props: PropsDictType = {
-        "Count": (integer, False),
-    }
-
-
-class InputLambdaProcessor(AWSProperty):
-    """
-    `InputLambdaProcessor <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-inputlambdaprocessor.html>`__
-    """
-
-    props: PropsDictType = {
-        "ResourceARN": (str, True),
-    }
-
-
-class InputProcessingConfiguration(AWSProperty):
-    """
-    `InputProcessingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-inputprocessingconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "InputLambdaProcessor": (InputLambdaProcessor, False),
-    }
-
-
-class RecordColumn(AWSProperty):
-    """
-    `RecordColumn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-recordcolumn.html>`__
-    """
-
-    props: PropsDictType = {
-        "Mapping": (str, False),
-        "Name": (str, True),
-        "SqlType": (str, True),
-    }
-
-
-class CSVMappingParameters(AWSProperty):
-    """
-    `CSVMappingParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-csvmappingparameters.html>`__
-    """
-
-    props: PropsDictType = {
-        "RecordColumnDelimiter": (str, True),
-        "RecordRowDelimiter": (str, True),
-    }
-
-
-class JSONMappingParameters(AWSProperty):
-    """
-    `JSONMappingParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-jsonmappingparameters.html>`__
-    """
-
-    props: PropsDictType = {
-        "RecordRowPath": (str, True),
-    }
-
-
-class MappingParameters(AWSProperty):
-    """
-    `MappingParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-mappingparameters.html>`__
-    """
-
-    props: PropsDictType = {
-        "CSVMappingParameters": (CSVMappingParameters, False),
-        "JSONMappingParameters": (JSONMappingParameters, False),
-    }
-
-
-class RecordFormat(AWSProperty):
-    """
-    `RecordFormat <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-recordformat.html>`__
-    """
-
-    props: PropsDictType = {
-        "MappingParameters": (MappingParameters, False),
-        "RecordFormatType": (str, True),
-    }
-
-
-class InputSchema(AWSProperty):
-    """
-    `InputSchema <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-inputschema.html>`__
-    """
-
-    props: PropsDictType = {
-        "RecordColumns": ([RecordColumn], True),
-        "RecordEncoding": (str, False),
-        "RecordFormat": (RecordFormat, True),
-    }
-
-
-class KinesisFirehoseInput(AWSProperty):
-    """
-    `KinesisFirehoseInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-kinesisfirehoseinput.html>`__
-    """
-
-    props: PropsDictType = {
-        "ResourceARN": (str, True),
-    }
-
-
-class KinesisStreamsInput(AWSProperty):
-    """
-    `KinesisStreamsInput <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-kinesisstreamsinput.html>`__
-    """
-
-    props: PropsDictType = {
-        "ResourceARN": (str, True),
-    }
-
-
-class Input(AWSProperty):
-    """
-    `Input <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-input.html>`__
-    """
-
-    props: PropsDictType = {
-        "InputParallelism": (InputParallelism, False),
-        "InputProcessingConfiguration": (InputProcessingConfiguration, False),
-        "InputSchema": (InputSchema, True),
-        "KinesisFirehoseInput": (KinesisFirehoseInput, False),
-        "KinesisStreamsInput": (KinesisStreamsInput, False),
-        "NamePrefix": (str, True),
-    }
-
-
-class SqlApplicationConfiguration(AWSProperty):
-    """
-    `SqlApplicationConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-application-sqlapplicationconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "Inputs": ([Input], False),
     }
 
 
@@ -407,7 +266,6 @@ class ApplicationConfiguration(AWSProperty):
         ),
         "EnvironmentProperties": (EnvironmentProperties, False),
         "FlinkApplicationConfiguration": (FlinkApplicationConfiguration, False),
-        "SqlApplicationConfiguration": (SqlApplicationConfiguration, False),
         "VpcConfigurations": ([VpcConfiguration], False),
         "ZeppelinApplicationConfiguration": (ZeppelinApplicationConfiguration, False),
     }
@@ -430,6 +288,7 @@ class ApplicationRestoreConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "ApplicationRestoreType": (str, True),
+        "SnapshotArn": (str, False),
         "SnapshotName": (str, False),
     }
 
@@ -568,6 +427,61 @@ class ApplicationOutput(AWSObject):
     }
 
 
+class RecordColumn(AWSProperty):
+    """
+    `RecordColumn <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-recordcolumn.html>`__
+    """
+
+    props: PropsDictType = {
+        "Mapping": (str, False),
+        "Name": (str, True),
+        "SqlType": (str, True),
+    }
+
+
+class CSVMappingParameters(AWSProperty):
+    """
+    `CSVMappingParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-csvmappingparameters.html>`__
+    """
+
+    props: PropsDictType = {
+        "RecordColumnDelimiter": (str, True),
+        "RecordRowDelimiter": (str, True),
+    }
+
+
+class JSONMappingParameters(AWSProperty):
+    """
+    `JSONMappingParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-jsonmappingparameters.html>`__
+    """
+
+    props: PropsDictType = {
+        "RecordRowPath": (str, True),
+    }
+
+
+class MappingParameters(AWSProperty):
+    """
+    `MappingParameters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-mappingparameters.html>`__
+    """
+
+    props: PropsDictType = {
+        "CSVMappingParameters": (CSVMappingParameters, False),
+        "JSONMappingParameters": (JSONMappingParameters, False),
+    }
+
+
+class RecordFormat(AWSProperty):
+    """
+    `RecordFormat <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-recordformat.html>`__
+    """
+
+    props: PropsDictType = {
+        "MappingParameters": (MappingParameters, False),
+        "RecordFormatType": (str, True),
+    }
+
+
 class ReferenceSchema(AWSProperty):
     """
     `ReferenceSchema <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-applicationreferencedatasource-referenceschema.html>`__
@@ -613,4 +527,86 @@ class ApplicationReferenceDataSource(AWSObject):
     props: PropsDictType = {
         "ApplicationName": (str, True),
         "ReferenceDataSource": (ReferenceDataSource, True),
+    }
+
+
+class S3PrefixLocation(AWSProperty):
+    """
+    `S3PrefixLocation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-snapshot-s3prefixlocation.html>`__
+    """
+
+    props: PropsDictType = {
+        "BucketARN": (str, True),
+        "KeyPrefix": (str, True),
+    }
+
+
+class SnapshotEncryptionConfigurationDescription(AWSProperty):
+    """
+    `SnapshotEncryptionConfigurationDescription <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-snapshot-snapshotencryptionconfigurationdescription.html>`__
+    """
+
+    props: PropsDictType = {
+        "KeyId": (str, False),
+        "KeyType": (str, True),
+    }
+
+
+class ImportSourceConfiguration(AWSProperty):
+    """
+    `ImportSourceConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-snapshot-importsourceconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ImportRoleArn": (str, True),
+        "SourceEncryptionConfiguration": (
+            SnapshotEncryptionConfigurationDescription,
+            False,
+        ),
+        "SourceS3PrefixLocation": (S3PrefixLocation, True),
+        "SourceType": (str, True),
+    }
+
+
+class Snapshot(AWSObject):
+    """
+    `Snapshot <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kinesisanalyticsv2-snapshot.html>`__
+    """
+
+    resource_type = "AWS::KinesisAnalyticsV2::Snapshot"
+
+    props: PropsDictType = {
+        "ApplicationName": (str, False),
+        "ImportSourceConfiguration": (ImportSourceConfiguration, False),
+        "SnapshotDescription": (str, False),
+        "SnapshotEncryptionConfigurationDescription": (
+            SnapshotEncryptionConfigurationDescription,
+            False,
+        ),
+        "SnapshotFormat": (str, False),
+        "SnapshotName": (str, True),
+        "Tags": (Tags, False),
+    }
+
+
+class SourceApplicationDescription(AWSProperty):
+    """
+    `SourceApplicationDescription <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-snapshot-sourceapplicationdescription.html>`__
+    """
+
+    props: PropsDictType = {
+        "ApplicationCreationTimestamp": (str, True),
+        "ApplicationName": (str, True),
+        "ApplicationVersionId": (integer, True),
+    }
+
+
+class SnapshotSourceDescription(AWSProperty):
+    """
+    `SnapshotSourceDescription <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-kinesisanalyticsv2-snapshot-snapshotsourcedescription.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3PrefixLocation": (S3PrefixLocation, False),
+        "SourceApplicationDescription": (SourceApplicationDescription, False),
     }
