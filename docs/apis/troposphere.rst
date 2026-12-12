@@ -789,14 +789,6 @@ troposphere.iotcoredeviceadvisor module
    :undoc-members:
    :show-inheritance:
 
-troposphere.iotevents module
-----------------------------
-
-.. automodule:: troposphere.iotevents
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
 troposphere.iotfleethub module
 ------------------------------
 

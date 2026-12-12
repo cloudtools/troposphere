@@ -153,7 +153,6 @@
 - [AWS::IoTAnalytics](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTAnalytics.html)
 - [AWS::IoTCoreDeviceAdvisor](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTCoreDeviceAdvisor.html)
 - [AWS::IoTDeviceAdvisor](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTDeviceAdvisor.html)
-- [AWS::IoTEvents](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTEvents.html)
 - [AWS::IoTFleetWise](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTFleetWise.html)
 - [AWS::IoTSecureTunneling](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTSecureTunneling.html)
 - [AWS::IoTSiteWise](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_IoTSiteWise.html)
