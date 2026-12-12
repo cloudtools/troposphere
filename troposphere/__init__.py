@@ -630,6 +630,13 @@ class Sub(AWSHelperFn):
         self.data = {"Fn::Sub": [input_str, values] if values else input_str}
 
 
+class ToJsonString(AWSHelperFn):
+    """Convert an object or array to JSON with the AWS::LanguageExtensions transform."""
+
+    def __init__(self, data: object) -> None:
+        self.data = {"Fn::ToJsonString": data}
+
+
 class Name(AWSHelperFn):
     def __init__(self, data: object) -> None:
         self.data = self.getdata(data)
