@@ -334,6 +334,45 @@ class Recipe(AWSObject):
     }
 
 
+class TrainingDataConfig(AWSProperty):
+    """
+    `TrainingDataConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-personalize-recommender-trainingdataconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "ExcludedDatasetColumns": (dict, False),
+    }
+
+
+class RecommenderConfig(AWSProperty):
+    """
+    `RecommenderConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-personalize-recommender-recommenderconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "EnableMetadataWithRecommendations": (boolean, False),
+        "ItemExplorationConfig": (dict, False),
+        "MinRecommendationRequestsPerSecond": (integer, False),
+        "TrainingDataConfig": (TrainingDataConfig, False),
+    }
+
+
+class Recommender(AWSObject):
+    """
+    `Recommender <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-personalize-recommender.html>`__
+    """
+
+    resource_type = "AWS::Personalize::Recommender"
+
+    props: PropsDictType = {
+        "DatasetGroupArn": (str, True),
+        "Name": (str, True),
+        "RecipeArn": (str, True),
+        "RecommenderConfig": (RecommenderConfig, False),
+        "Tags": (Tags, False),
+    }
+
+
 class Schema(AWSObject):
     """
     `Schema <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-personalize-schema.html>`__

@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -268,6 +268,16 @@ class ECSService(AWSProperty):
     }
 
 
+class Ec2DeploymentOptions(AWSProperty):
+    """
+    `Ec2DeploymentOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-codedeploy-deploymentgroup-ec2deploymentoptions.html>`__
+    """
+
+    props: PropsDictType = {
+        "AutoScalingGroupProcessesToSuspend": ([str], False),
+    }
+
+
 class Ec2TagFilters(AWSProperty):
     """
     `Ec2TagFilters <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-codedeploy-deploymentgroup-ec2tagfilter.html>`__
@@ -431,6 +441,7 @@ class DeploymentGroup(AWSObject):
         "DeploymentGroupName": (str, False),
         "DeploymentStyle": (DeploymentStyle, False),
         "ECSServices": ([ECSService], False),
+        "Ec2DeploymentOptions": (Ec2DeploymentOptions, False),
         "Ec2TagFilters": ([Ec2TagFilters], False),
         "Ec2TagSet": (Ec2TagSet, False),
         "LoadBalancerInfo": (LoadBalancerInfo, False),

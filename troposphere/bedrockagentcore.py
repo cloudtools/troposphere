@@ -982,6 +982,7 @@ class MCPGatewayConfiguration(AWSProperty):
     """
 
     props: PropsDictType = {
+        "DisableMcpListToolsPagination": (boolean, False),
         "Instructions": (str, False),
         "SearchType": (str, False),
         "SessionConfiguration": (SessionConfiguration, False),
@@ -1131,12 +1132,61 @@ class ConfigurationBundleAction(AWSProperty):
     }
 
 
+class CircuitBreakerConfiguration(AWSProperty):
+    """
+    `CircuitBreakerConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-circuitbreakerconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Mode": (dict, False),
+    }
+
+
+class FallbackTriggers(AWSProperty):
+    """
+    `FallbackTriggers <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-fallbacktriggers.html>`__
+    """
+
+    props: PropsDictType = {
+        "Errors": ([str], False),
+        "StatusCodes": ([str], False),
+    }
+
+
+class FallbackTarget(AWSProperty):
+    """
+    `FallbackTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-fallbacktarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "FirstByteTimeoutMilliseconds": (integer, False),
+        "Model": (str, False),
+        "TargetName": (str, True),
+        "TriggerOn": (FallbackTriggers, False),
+    }
+
+
+class Fallback(AWSProperty):
+    """
+    `Fallback <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-fallback.html>`__
+    """
+
+    props: PropsDictType = {
+        "CircuitBreaker": (CircuitBreakerConfiguration, False),
+        "FirstByteTimeoutMilliseconds": (integer, False),
+        "TargetFallback": ([FallbackTarget], True),
+        "TriggerOn": (FallbackTriggers, False),
+    }
+
+
 class StaticRoute(AWSProperty):
     """
     `StaticRoute <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-staticroute.html>`__
     """
 
     props: PropsDictType = {
+        "Fallback": (Fallback, False),
+        "Model": (str, False),
         "TargetName": (str, True),
     }
 
@@ -1148,7 +1198,9 @@ class TargetTrafficSplitEntry(AWSProperty):
 
     props: PropsDictType = {
         "Description": (str, False),
+        "Fallback": (Fallback, False),
         "Metadata": (dict, False),
+        "Model": (str, False),
         "Name": (str, True),
         "TargetName": (str, True),
         "Weight": (double, True),
@@ -1184,6 +1236,27 @@ class Action(AWSProperty):
     props: PropsDictType = {
         "ConfigurationBundle": (ConfigurationBundleAction, False),
         "RouteToTarget": (RouteToTargetAction, False),
+    }
+
+
+class MatchModelEntry(AWSProperty):
+    """
+    `MatchModelEntry <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-matchmodelentry.html>`__
+    """
+
+    props: PropsDictType = {
+        "Operator": (dict, False),
+        "Value": (str, True),
+    }
+
+
+class MatchModels(AWSProperty):
+    """
+    `MatchModels <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewayrule-matchmodels.html>`__
+    """
+
+    props: PropsDictType = {
+        "AnyOf": ([MatchModelEntry], True),
     }
 
 
@@ -1234,6 +1307,7 @@ class Condition(AWSProperty):
     """
 
     props: PropsDictType = {
+        "MatchModels": (MatchModels, False),
         "MatchPaths": (MatchPaths, False),
         "MatchPrincipals": (MatchPrincipals, False),
     }
@@ -1252,6 +1326,38 @@ class GatewayRule(AWSObject):
         "Description": (str, False),
         "GatewayIdentifier": (str, False),
         "Priority": (double, True),
+    }
+
+
+class S3CertificateConfiguration(AWSProperty):
+    """
+    `S3CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-s3certificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "BucketOwnerAccountId": (str, False),
+        "Uri": (str, True),
+    }
+
+
+class SecretsManagerCertificateConfiguration(AWSProperty):
+    """
+    `SecretsManagerCertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-secretsmanagercertificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "SecretArn": (str, True),
+    }
+
+
+class CertificateConfiguration(AWSProperty):
+    """
+    `CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-certificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3": (S3CertificateConfiguration, False),
+        "SecretsManager": (SecretsManagerCertificateConfiguration, False),
     }
 
 
@@ -1717,6 +1823,7 @@ class GatewayTarget(AWSObject):
     resource_type = "AWS::BedrockAgentCore::GatewayTarget"
 
     props: PropsDictType = {
+        "CertificateConfigurations": ([CertificateConfiguration], False),
         "CredentialProviderConfigurations": ([CredentialProviderConfiguration], False),
         "Description": (str, False),
         "GatewayIdentifier": (str, False),

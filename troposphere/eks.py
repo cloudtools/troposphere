@@ -384,6 +384,26 @@ class KubeSchedulerConfig(AWSProperty):
     }
 
 
+class GatewayApiCrds(AWSProperty):
+    """
+    `GatewayApiCrds <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eks-cluster-gatewayapicrds.html>`__
+    """
+
+    props: PropsDictType = {
+        "Managed": (boolean, True),
+    }
+
+
+class GatewayApi(AWSProperty):
+    """
+    `GatewayApi <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eks-cluster-gatewayapi.html>`__
+    """
+
+    props: PropsDictType = {
+        "Crds": (GatewayApiCrds, True),
+    }
+
+
 class ElasticLoadBalancing(AWSProperty):
     """
     `ElasticLoadBalancing <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eks-cluster-elasticloadbalancing.html>`__
@@ -391,6 +411,7 @@ class ElasticLoadBalancing(AWSProperty):
 
     props: PropsDictType = {
         "Enabled": (boolean, False),
+        "GatewayApi": (GatewayApi, False),
     }
 
 

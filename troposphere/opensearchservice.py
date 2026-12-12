@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -310,6 +310,7 @@ class EncryptionAtRestOptions(AWSProperty):
 
     props: PropsDictType = {
         "Enabled": (boolean, False),
+        "EncryptionMode": (str, False),
         "KmsKeyId": (str, False),
     }
 
@@ -424,6 +425,7 @@ class Domain(AWSObject):
 
     props: PropsDictType = {
         "AIMLOptions": (AIMLOptions, False),
+        "AcceptedWarnings": ([str], False),
         "AccessPolicies": (dict, False),
         "AdvancedOptions": (dict, False),
         "AdvancedSecurityOptions": (AdvancedSecurityOptionsInput, False),
