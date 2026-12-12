@@ -177,7 +177,6 @@
 - [AWS::Location](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_Location.html)
 - [AWS::Logs](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_Logs.html)
 - [AWS::LookoutEquipment](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_LookoutEquipment.html)
-- [AWS::LookoutVision](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_LookoutVision.html)
 - [AWS::M2](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_M2.html)
 - [AWS::MGN](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_MGN.html)
 - [AWS::MPA](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_MPA.html)
