@@ -551,6 +551,27 @@ class GameSessionQueueDestination(AWSProperty):
     }
 
 
+class DeliveryDestination(AWSProperty):
+    """
+    `DeliveryDestination <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-gamelift-gamesessionqueue-deliverydestination.html>`__
+    """
+
+    props: PropsDictType = {
+        "DestinationArn": (str, False),
+        "LogDestination": (str, True),
+    }
+
+
+class GameSessionQueueLogConfiguration(AWSProperty):
+    """
+    `GameSessionQueueLogConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-gamelift-gamesessionqueue-logconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeliveryDestinations": ([DeliveryDestination], True),
+    }
+
+
 class PlayerLatencyPolicy(AWSProperty):
     """
     `PlayerLatencyPolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-gamelift-gamesessionqueue-playerlatencypolicy.html>`__
@@ -584,6 +605,7 @@ class GameSessionQueue(AWSObject):
         "CustomEventData": (str, False),
         "Destinations": ([GameSessionQueueDestination], False),
         "FilterConfiguration": (FilterConfiguration, False),
+        "LogConfiguration": (GameSessionQueueLogConfiguration, False),
         "Name": (str, True),
         "NotificationTarget": (str, False),
         "PlayerLatencyPolicies": ([PlayerLatencyPolicy], False),

@@ -407,13 +407,62 @@ class AnalysisDefaults(AWSProperty):
     }
 
 
+class VisualHighlightOperation(AWSProperty):
+    """
+    `VisualHighlightOperation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-template-visualhighlightoperation.html>`__
+    """
+
+    props: PropsDictType = {
+        "Trigger": (str, True),
+    }
+
+
+class VisualCustomActionDefaults(AWSProperty):
+    """
+    `VisualCustomActionDefaults <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-template-visualcustomactiondefaults.html>`__
+    """
+
+    props: PropsDictType = {
+        "HighlightOperation": (VisualHighlightOperation, False),
+    }
+
+
+class VisualMessageConfiguration(AWSProperty):
+    """
+    `VisualMessageConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-template-visualmessageconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "DescriptionVisibility": (str, False),
+        "Enabled": (boolean, False),
+        "LinkText": (str, False),
+        "LinkUrl": (str, False),
+        "LinkVisibility": (str, False),
+        "Title": (str, False),
+        "TitleVisibility": (str, False),
+    }
+
+
+class VisualMessages(AWSProperty):
+    """
+    `VisualMessages <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-template-visualmessages.html>`__
+    """
+
+    props: PropsDictType = {
+        "NoDataMessage": (VisualMessageConfiguration, False),
+    }
+
+
 class AssetOptions(AWSProperty):
     """
     `AssetOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-template-assetoptions.html>`__
     """
 
     props: PropsDictType = {
+        "CustomActionDefaults": (VisualCustomActionDefaults, False),
         "Timezone": (str, False),
+        "VisualMessages": (VisualMessages, False),
         "WeekStart": (str, False),
     }
 
@@ -7024,6 +7073,7 @@ class SheetDefinition(AWSProperty):
 
     props: PropsDictType = {
         "ContentType": (str, False),
+        "CustomActionDefaults": (VisualCustomActionDefaults, False),
         "Description": (str, False),
         "FilterControls": ([FilterControl], False),
         "Images": ([SheetImage], False),

@@ -170,6 +170,63 @@ class NoteTakingAIAgentConfiguration(AWSProperty):
     }
 
 
+class AgentTarget(AWSProperty):
+    """
+    `AgentTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiagent-agenttarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "AIAgentId": (str, False),
+        "ApplicationId": (str, False),
+    }
+
+
+class MultiAgentInstruction(AWSProperty):
+    """
+    `MultiAgentInstruction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiagent-multiagentinstruction.html>`__
+    """
+
+    props: PropsDictType = {
+        "Examples": ([str], False),
+        "Instruction": (str, False),
+    }
+
+
+class DelegateAgentConfiguration(AWSProperty):
+    """
+    `DelegateAgentConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiagent-delegateagentconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AgentTarget": (AgentTarget, True),
+        "Instruction": (MultiAgentInstruction, False),
+    }
+
+
+class HandoffAgentConfiguration(AWSProperty):
+    """
+    `HandoffAgentConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiagent-handoffagentconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "AgentTarget": (AgentTarget, True),
+        "AudioStreamingEnabled": (boolean, False),
+        "ImmediateHandoff": (boolean, False),
+        "Instruction": (MultiAgentInstruction, False),
+    }
+
+
+class MultiAgentConfiguration(AWSProperty):
+    """
+    `MultiAgentConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiagent-multiagentconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "DelegateAgentConfiguration": (DelegateAgentConfiguration, False),
+        "HandoffAgentConfiguration": (HandoffAgentConfiguration, False),
+    }
+
+
 class ToolInstruction(AWSProperty):
     """
     `ToolInstruction <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wisdom-aiagent-toolinstruction.html>`__
@@ -273,9 +330,12 @@ class OrchestrationAIAgentConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "ConnectInstanceArn": (str, False),
+        "InputSchemas": (Tags, False),
         "Locale": (str, False),
+        "MultiAgentConfigurations": ([MultiAgentConfiguration], False),
         "OrchestrationAIGuardrailId": (str, False),
-        "OrchestrationAIPromptId": (str, True),
+        "OrchestrationAIPromptId": (str, False),
+        "OutputSchemas": (Tags, False),
         "ToolConfigurations": ([ToolConfiguration], False),
     }
 

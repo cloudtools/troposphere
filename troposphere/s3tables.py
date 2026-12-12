@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -200,6 +200,38 @@ class EncryptionConfiguration(AWSProperty):
     }
 
 
+class PartitionedPrefix(AWSProperty):
+    """
+    `PartitionedPrefix <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-partitionedprefix.html>`__
+    """
+
+    props: PropsDictType = {
+        "PartitionDateSource": (str, True),
+    }
+
+
+class TargetObjectKeyFormat(AWSProperty):
+    """
+    `TargetObjectKeyFormat <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-targetobjectkeyformat.html>`__
+    """
+
+    props: PropsDictType = {
+        "PartitionedPrefix": (PartitionedPrefix, True),
+    }
+
+
+class LoggingConfiguration(AWSProperty):
+    """
+    `LoggingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-loggingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "TargetBucket": (str, True),
+        "TargetObjectKeyFormat": (TargetObjectKeyFormat, True),
+        "TargetPrefix": (str, True),
+    }
+
+
 class MetricsConfiguration(AWSProperty):
     """
     `MetricsConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-metricsconfiguration.html>`__
@@ -262,6 +294,7 @@ class TableBucket(AWSObject):
 
     props: PropsDictType = {
         "EncryptionConfiguration": (EncryptionConfiguration, False),
+        "LoggingConfiguration": (LoggingConfiguration, False),
         "MetricsConfiguration": (MetricsConfiguration, False),
         "ReplicationConfiguration": (ReplicationConfiguration, False),
         "StorageClassConfiguration": (StorageClassConfiguration, False),

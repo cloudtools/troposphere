@@ -201,6 +201,30 @@ class PolicyVariables(AWSProperty):
     }
 
 
+class Address(AWSProperty):
+    """
+    `Address <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-tlsinspectionconfiguration-address.html>`__
+    """
+
+    props: PropsDictType = {
+        "AddressDefinition": (str, True),
+    }
+
+
+class Route53ResolvedIPValidation(AWSProperty):
+    """
+    `Route53ResolvedIPValidation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewallpolicy-route53resolvedipvalidation.html>`__
+    """
+
+    props: PropsDictType = {
+        "Action": (str, True),
+        "BypassDestinationValidationIPRanges": ([Address], False),
+        "DNSExpiryExceptionPolicy": (str, True),
+        "DNSFirewallRuleGroupId": (str, True),
+        "SourceIPRanges": ([Address], False),
+    }
+
+
 class FlowTimeouts(AWSProperty):
     """
     `FlowTimeouts <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewallpolicy-flowtimeouts.html>`__
@@ -265,6 +289,7 @@ class FirewallPolicyProperty(AWSProperty):
     props: PropsDictType = {
         "EnableTLSSessionHolding": (boolean, False),
         "PolicyVariables": (PolicyVariables, False),
+        "Route53ResolvedIPValidation": (Route53ResolvedIPValidation, False),
         "StatefulDefaultActions": ([str], False),
         "StatefulEngineOptions": (StatefulEngineOptions, False),
         "StatefulRuleGroupReferences": ([StatefulRuleGroupReference], False),
@@ -416,16 +441,6 @@ class StatefulRule(AWSProperty):
         "Action": (str, True),
         "Header": (Header, True),
         "RuleOptions": ([RuleOption], True),
-    }
-
-
-class Address(AWSProperty):
-    """
-    `Address <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-tlsinspectionconfiguration-address.html>`__
-    """
-
-    props: PropsDictType = {
-        "AddressDefinition": (str, True),
     }
 
 

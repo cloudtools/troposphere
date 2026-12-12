@@ -942,6 +942,7 @@ class ProtectedJobS3OutputConfigurationInput(AWSProperty):
     props: PropsDictType = {
         "Bucket": (str, True),
         "KeyPrefix": (str, False),
+        "ResultFormat": (str, False),
     }
 
 

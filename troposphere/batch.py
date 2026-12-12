@@ -652,6 +652,28 @@ class EksContainerResourceRequirements(AWSProperty):
     }
 
 
+class EksContainerLinuxCapabilities(AWSProperty):
+    """
+    `EksContainerLinuxCapabilities <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-ekscontainerlinuxcapabilities.html>`__
+    """
+
+    props: PropsDictType = {
+        "Add": ([str], False),
+        "Drop": ([str], False),
+    }
+
+
+class EksSeccompProfile(AWSProperty):
+    """
+    `EksSeccompProfile <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-eksseccompprofile.html>`__
+    """
+
+    props: PropsDictType = {
+        "LocalhostProfile": (str, False),
+        "Type": (str, True),
+    }
+
+
 class EksContainerSecurityContext(AWSProperty):
     """
     `EksContainerSecurityContext <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-ekscontainersecuritycontext.html>`__
@@ -659,11 +681,13 @@ class EksContainerSecurityContext(AWSProperty):
 
     props: PropsDictType = {
         "AllowPrivilegeEscalation": (boolean, False),
+        "Capabilities": (EksContainerLinuxCapabilities, False),
         "Privileged": (boolean, False),
         "ReadOnlyRootFilesystem": (boolean, False),
         "RunAsGroup": (integer, False),
         "RunAsNonRoot": (boolean, False),
         "RunAsUser": (integer, False),
+        "SeccompProfile": (EksSeccompProfile, False),
     }
 
 
@@ -695,6 +719,20 @@ class EksContainer(AWSProperty):
         "Resources": (EksContainerResourceRequirements, False),
         "SecurityContext": (EksContainerSecurityContext, False),
         "VolumeMounts": ([EksContainerVolumeMount], False),
+    }
+
+
+class EksPodSecurityContext(AWSProperty):
+    """
+    `EksPodSecurityContext <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-jobdefinition-ekspodsecuritycontext.html>`__
+    """
+
+    props: PropsDictType = {
+        "FsGroup": (integer, False),
+        "RunAsGroup": (integer, False),
+        "RunAsNonRoot": (boolean, False),
+        "RunAsUser": (integer, False),
+        "SeccompProfile": (EksSeccompProfile, False),
     }
 
 
@@ -789,6 +827,7 @@ class PodProperties(AWSProperty):
         "ImagePullSecrets": ([ImagePullSecret], False),
         "InitContainers": ([EksContainer], False),
         "Metadata": (Metadata, False),
+        "SecurityContext": (EksPodSecurityContext, False),
         "ServiceAccountName": (str, False),
         "ShareProcessNamespace": (boolean, False),
         "Volumes": ([EksVolume], False),

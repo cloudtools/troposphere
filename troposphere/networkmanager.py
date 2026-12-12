@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -20,6 +20,18 @@ class ConnectAttachmentOptions(AWSProperty):
     }
 
 
+class NatRule(AWSProperty):
+    """
+    `NatRule <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkmanager-vpcattachment-natrule.html>`__
+    """
+
+    props: PropsDictType = {
+        "MatchSourceCidr": (str, True),
+        "NatCidr": (str, True),
+        "RuleNumber": (integer, True),
+    }
+
+
 class ConnectAttachment(AWSObject):
     """
     `ConnectAttachment <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkmanager-connectattachment.html>`__
@@ -30,6 +42,8 @@ class ConnectAttachment(AWSObject):
     props: PropsDictType = {
         "CoreNetworkId": (str, True),
         "EdgeLocation": (str, True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
         "NetworkFunctionGroupName": (str, False),
         "Options": (ConnectAttachmentOptions, True),
         "RoutingPolicyLabel": (str, False),
@@ -165,6 +179,9 @@ class DirectConnectGatewayAttachment(AWSObject):
         "CoreNetworkId": (str, True),
         "DirectConnectGatewayArn": (str, True),
         "EdgeLocations": ([str], True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
+        "NatSystemRouteSupport": (boolean, False),
         "RoutingPolicyLabel": (str, False),
         "Tags": (Tags, False),
     }
@@ -252,6 +269,9 @@ class SiteToSiteVpnAttachment(AWSObject):
 
     props: PropsDictType = {
         "CoreNetworkId": (str, True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
+        "NatSystemRouteSupport": (boolean, False),
         "NetworkFunctionGroupName": (str, False),
         "RoutingPolicyLabel": (str, False),
         "Tags": (Tags, False),
@@ -324,6 +344,8 @@ class VpcAttachment(AWSObject):
 
     props: PropsDictType = {
         "CoreNetworkId": (str, True),
+        "NatGatewayRules": ([NatRule], False),
+        "NatGatewaySupport": (str, False),
         "Options": (VpcOptions, False),
         "RoutingPolicyLabel": (str, False),
         "SubnetArns": ([str], True),
