@@ -73,6 +73,8 @@ class TemplateGenerator(Template):
             self.set_metadata(cf_template["Metadata"])
         for k, v in cf_template.get("Parameters", {}).items():
             self.add_parameter(self._create_instance(Parameter, v, k))
+        for k, v in cf_template.get("Rules", {}).items():
+            self.add_rule(k, self._convert_definition(v))
         for k, v in cf_template.get("Mappings", {}).items():
             self.add_mapping(k, self._convert_definition(v))
         for k, v in cf_template.get("Conditions", {}).items():

@@ -43,6 +43,38 @@ class TestTemplateGenerator(unittest.TestCase):
         self.assertEqual("Foo", context.exception.resource)
         self.assertEqual("Some::Unknown::Type", context.exception.resource_type)
 
+    def test_preserve_rules(self):
+        template = {
+            "Parameters": {
+                "Stage": {"Type": "String"},
+                "Size": {"Type": "String"},
+            },
+            "Rules": {
+                "ValidStage": {
+                    "Assertions": [
+                        {
+                            "Assert": {
+                                "Fn::Contains": [["dev", "prod"], {"Ref": "Stage"}]
+                            },
+                            "AssertDescription": "Choose dev or prod",
+                        }
+                    ]
+                },
+                "ProductionSize": {
+                    "RuleCondition": {"Fn::Equals": [{"Ref": "Stage"}, "prod"]},
+                    "Assertions": [
+                        {
+                            "Assert": {"Fn::Equals": [{"Ref": "Size"}, "large"]},
+                            "AssertDescription": "Production requires a large instance",
+                        }
+                    ],
+                },
+            },
+            "Resources": {"Bucket": {"Type": "AWS::S3::Bucket"}},
+        }
+        generated = TemplateGenerator(template)
+        self.assertEqual(generated.to_dict(), template)
+
     def test_update_replace_policy(self):
         resources = {
             "Archive": {
