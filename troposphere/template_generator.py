@@ -32,6 +32,7 @@ from troposphere import (
     Split,
     Tags,
     Template,
+    ToJsonString,
     autoscaling,
     cloudformation,
 )
@@ -258,6 +259,10 @@ class TemplateGenerator(Template):
                     for d in args:
                         arg_dict[d["Key"]] = d["Value"]
                     return cls(arg_dict)
+
+                # An array is the value to serialize, not a list of arguments.
+                if issubclass(cls, ToJsonString):
+                    return cls(self._convert_definition(args))
 
                 if isinstance(args, Sequence) and not isinstance(args, str):
                     return cls(*self._convert_definition(args))

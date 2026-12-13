@@ -2,6 +2,7 @@ import unittest
 
 from troposphere import AWSHelperFn, Parameter, Template
 from troposphere.sqs import Queue
+from troposphere.template_generator import TemplateGenerator
 
 
 class TestServerless(unittest.TestCase):
@@ -66,3 +67,47 @@ class TestServerless(unittest.TestCase):
                 },
             },
         )
+
+
+class TestToJsonString(unittest.TestCase):
+    def test_dashboard_body(self):
+        for body in (
+            '{"widgets":[]}',
+            {"Fn::ToJsonString": {"widgets": []}},
+            {
+                "Fn::ToJsonString": {
+                    "widgets": [
+                        {"type": "text", "properties": {"markdown": {"Ref": "Message"}}}
+                    ]
+                }
+            },
+        ):
+            with self.subTest(body=body):
+                source = {
+                    "Transform": "AWS::LanguageExtensions",
+                    "Parameters": {"Message": {"Type": "String"}},
+                    "Resources": {
+                        "Board": {
+                            "Type": "AWS::CloudWatch::Dashboard",
+                            "Properties": {"DashboardBody": body},
+                        }
+                    },
+                }
+                self.assertEqual(TemplateGenerator(source).to_dict(), source)
+
+    def test_array_is_a_single_argument(self):
+        for items in ([], ["one"], ["one", {"Ref": "AWS::Region"}]):
+            with self.subTest(items=items):
+                source = {
+                    "Transform": "AWS::LanguageExtensions",
+                    "Resources": {
+                        "Settings": {
+                            "Type": "AWS::SSM::Parameter",
+                            "Properties": {
+                                "Type": "String",
+                                "Value": {"Fn::ToJsonString": items},
+                            },
+                        }
+                    },
+                }
+                self.assertEqual(TemplateGenerator(source).to_dict(), source)
