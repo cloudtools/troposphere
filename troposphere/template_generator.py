@@ -34,6 +34,7 @@ from troposphere import (
     Template,
     autoscaling,
     cloudformation,
+    wafv2,
 )
 from troposphere.policies import CreationPolicy, UpdatePolicy
 
@@ -295,6 +296,21 @@ class TemplateGenerator(Template):
                 if prop_name not in kwargs:
                     continue  # the user did not specify this value; skip it
                 expected_type = cls.props[prop_name][0]
+
+                # Recursive WAFv2 properties use validators in place of their
+                # types. Only convert mappings, leaving malformed values for
+                # the validators rather than treating strings as object titles.
+                value = kwargs[prop_name]
+                if expected_type is wafv2.validate_statement and isinstance(
+                    value, Mapping
+                ):
+                    expected_type = wafv2.Statement
+                elif (
+                    expected_type is wafv2.validate_statements
+                    and isinstance(value, list)
+                    and all(isinstance(item, Mapping) for item in value)
+                ):
+                    expected_type = [wafv2.Statement]
 
                 if (
                     isinstance(expected_type, Sequence)

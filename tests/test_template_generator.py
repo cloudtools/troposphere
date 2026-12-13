@@ -60,6 +60,51 @@ class TestTemplateGenerator(unittest.TestCase):
         generated = TemplateGenerator({"Resources": resources}).to_dict()
         self.assertDictEqual(resources, generated["Resources"])
 
+    def _web_acl_template(self, statement):
+        visibility = {
+            "CloudWatchMetricsEnabled": True,
+            "MetricName": "Example",
+            "SampledRequestsEnabled": False,
+        }
+        rule = {
+            "Name": "ExampleRule",
+            "Priority": 0,
+            "Action": {"Block": {}},
+            "Statement": statement,
+            "VisibilityConfig": dict(visibility, MetricName="ExampleRule"),
+        }
+        acl = {
+            "Type": "AWS::WAFv2::WebACL",
+            "Properties": {
+                "DefaultAction": {"Allow": {}},
+                "Scope": "REGIONAL",
+                "Rules": [rule],
+                "VisibilityConfig": visibility,
+            },
+        }
+        return {"Resources": {"ExampleACL": acl}}
+
+    def test_wafv2_statement(self):
+        label = {"LabelMatchStatement": {"Key": "first", "Scope": "LABEL"}}
+        template = self._web_acl_template(label)
+        self.assertDictEqual(TemplateGenerator(template).to_dict(), template)
+
+    def test_wafv2_nested_statements(self):
+        first = {"LabelMatchStatement": {"Key": "first", "Scope": "LABEL"}}
+        second = {"LabelMatchStatement": {"Key": "second", "Scope": "LABEL"}}
+        statements = [first, {"NotStatement": {"Statement": second}}]
+        template = self._web_acl_template({"AndStatement": {"Statements": statements}})
+        self.assertDictEqual(TemplateGenerator(template).to_dict(), template)
+
+    def test_wafv2_invalid_statements(self):
+        label = {"LabelMatchStatement": {"Key": "first", "Scope": "LABEL"}}
+        for invalid in ([label], [label, "invalid"]):
+            with self.subTest(statements=invalid), self.assertRaises(TypeError):
+                template = self._web_acl_template(
+                    {"OrStatement": {"Statements": invalid}}
+                )
+                TemplateGenerator(template)
+
     def test_custom_resource_override(self):
         """
         Ensures that a custom member can be defined.
