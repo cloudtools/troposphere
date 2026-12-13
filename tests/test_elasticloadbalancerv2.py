@@ -1,5 +1,6 @@
 import unittest
 
+from troposphere import Ref
 from troposphere.elasticloadbalancingv2 import (
     Action,
     FixedResponseConfig,
@@ -93,6 +94,21 @@ class TestTargetGroup(unittest.TestCase):
             + "definitions of 'Port', 'Protocol', 'VpcId'",
             str(valueError.exception),
         )
+
+    def test_alb_targettype_requires_properties(self):
+        properties = {"Port": 443, "Protocol": "TCP", "VpcId": "vpc-0123456789abcdef0"}
+        for missing in properties:
+            with self.subTest(missing=missing):
+                partial = properties.copy()
+                del partial[missing]
+                with self.assertRaisesRegex(ValueError, missing):
+                    TargetGroup("targetGroup", TargetType="alb", **partial).to_dict()
+
+    def test_alb_targettype_accepts_complete_properties(self):
+        group = TargetGroup(
+            "targetGroup", TargetType="alb", Port=443, Protocol="TCP", VpcId=Ref("Vpc")
+        )
+        self.assertEqual(group.to_dict()["Properties"]["VpcId"], {"Ref": "Vpc"})
 
     def test_instance_targettype_requires_properties(self):
         with self.assertRaises(ValueError) as valueError:
