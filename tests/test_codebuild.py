@@ -1,6 +1,6 @@
 import unittest
 
-from troposphere import codebuild
+from troposphere import If, Ref, codebuild
 
 
 class TestCodeBuild(unittest.TestCase):
@@ -50,6 +50,16 @@ class TestCodeBuildFilters(unittest.TestCase):
                 [wh(Type="EVENT", Pattern="PULL_REQUEST_CREATED")],
             ]
         ).validate()
+
+    def test_filter_intrinsic(self):
+        wh = codebuild.WebhookFilter
+        triggers = codebuild.ProjectTriggers(
+            FilterGroups=[
+                If("Main", [wh(Type="EVENT", Pattern="PUSH")], Ref("AWS::NoValue")),
+                [If("Main", wh(Type="EVENT", Pattern="PUSH"), Ref("AWS::NoValue"))],
+            ]
+        )
+        self.assertEqual(triggers.to_dict()["FilterGroups"][0]["Fn::If"][0], "Main")
 
     def test_filter_no_filtergroup(self):
         codebuild.ProjectTriggers(Webhook=True).validate()

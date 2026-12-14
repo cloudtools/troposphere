@@ -223,31 +223,29 @@ def validate_source(self):
         )
 
 
-def validate_project_triggers(self):
+def validate_filter_groups(filter_groups):
     """
-    FilterGroups, if set, needs to be a list of a list of WebhookFilters
-    Class: ProjectTriggers
+    FilterGroups needs to be a list of a list of WebhookFilters
+    Property: ProjectTriggers.FilterGroups
     """
 
     from ..codebuild import WebhookFilter
 
-    filter_groups = self.properties.get("FilterGroups")
-    if filter_groups is not None:
-        if not isinstance(filter_groups, list):
-            self._raise_type("FilterGroups", filter_groups, list)
+    if not isinstance(filter_groups, list):
+        raise TypeError(f"FilterGroups is {type(filter_groups)}, expected {list}")
 
-        for counti, elem in enumerate(filter_groups):
-            if not isinstance(elem, list):
-                self._raise_type(
-                    "FilterGroups[{}]".format(counti), filter_groups[counti], list
+    for i, group in enumerate(filter_groups):
+        if isinstance(group, AWSHelperFn):
+            continue
+        if not isinstance(group, list):
+            raise TypeError(f"FilterGroups[{i}] is {type(group)}, expected {list}")
+        for j, hook in enumerate(group):
+            if not isinstance(hook, (WebhookFilter, AWSHelperFn)):
+                raise TypeError(
+                    f"FilterGroups[{i}][{j}] is {type(hook)}, expected {WebhookFilter}"
                 )
-            for countj, hook in enumerate(filter_groups[counti]):
-                if not isinstance(hook, WebhookFilter):
-                    self._raise_type(
-                        "FilterGroups[{}][{}]".format(counti, countj),
-                        hook,
-                        WebhookFilter,
-                    )
+
+    return filter_groups
 
 
 def validate_status(status):

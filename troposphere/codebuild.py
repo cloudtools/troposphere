@@ -14,9 +14,9 @@ from .validators.codebuild import (
     validate_environment,
     validate_environment_variable,
     validate_environmentvariable_or_list,
+    validate_filter_groups,
     validate_image_pull_credentials,
     validate_project_cache,
-    validate_project_triggers,
     validate_projectfilesystemlocation_type,
     validate_source,
     validate_source_auth,
@@ -367,14 +367,11 @@ class ProjectTriggers(AWSProperty):
 
     props: PropsDictType = {
         "BuildType": (str, False),
-        "FilterGroups": (list, False),
+        "FilterGroups": (validate_filter_groups, False),
         "PullRequestBuildPolicy": (PullRequestBuildPolicy, False),
         "ScopeConfiguration": (ScopeConfiguration, False),
         "Webhook": (boolean, False),
     }
-
-    def validate(self):
-        validate_project_triggers(self)
 
 
 class BuildStatusConfig(AWSProperty):
