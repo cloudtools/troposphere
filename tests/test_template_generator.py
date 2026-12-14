@@ -233,6 +233,22 @@ class TestTemplateGenerator(unittest.TestCase):
         generated_split = generated.resources["foo"].properties["Split"]
         assert isinstance(generated_split, Split)
 
+    def test_list_function_in_literal_list(self):
+        """
+        Ensures a list function written inside a list keeps that list.
+        """
+        template = Template()
+        template.add_resource(
+            MyListResource("foo", AZs=[], Cidr=[], Split=[Split(",", "a,b,c")])
+        )
+        generated = TemplateGenerator(
+            json.loads(template.to_json()), CustomMembers=[MyListResource]
+        )
+        self.assertDictEqual(template.to_dict(), generated.to_dict())
+        generated_split = generated.resources["foo"].properties["Split"]
+        assert isinstance(generated_split, list)
+        assert isinstance(generated_split[0], Split)
+
 
 class MyCustomResource(AWSObject):
     resource_type = "Custom::Resource"

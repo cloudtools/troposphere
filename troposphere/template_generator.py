@@ -25,12 +25,9 @@ from troposphere import GenericHelperFn  # covers ref, fn::, etc
 from troposphere import Parameter  # AWSDeclarations
 from troposphere import (
     AWSHelperFn,
-    Cidr,
     Export,
-    GetAZs,
     Output,
     Ref,
-    Split,
     Tags,
     Template,
     ToJsonString,
@@ -38,8 +35,6 @@ from troposphere import (
     cloudformation,
 )
 from troposphere.policies import CreationPolicy, UpdatePolicy
-
-AWS_LIST_RETURN_FUNCTIONS = (Cidr, GetAZs, Split)
 
 
 class TemplateGenerator(Template):
@@ -230,20 +225,14 @@ class TemplateGenerator(Template):
         """
         if isinstance(cls, Sequence):
             if len(cls) == 1:
+                # An intrinsic can supply the entire list, rather than one item.
+                if isinstance(args, Mapping) and self._is_function(args):
+                    return self._convert_definition(args)
                 # a list of 1 type means we must provide a list of such objects
                 if isinstance(args, str) or not isinstance(args, Sequence):
                     args = [args]
 
-                result = [self._create_instance(cls[0], v) for v in args]
-
-                # AWS functions that return lists should not be wrapped
-                # in another list
-                if len(result) == 1 and isinstance(
-                    result[0], AWS_LIST_RETURN_FUNCTIONS
-                ):
-                    return result[0]
-
-                return result
+                return [self._create_instance(cls[0], v) for v in args]
 
         if isinstance(cls, Sequence) or cls not in self.inspect_members.union(
             self._custom_members

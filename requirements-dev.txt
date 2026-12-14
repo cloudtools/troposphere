@@ -29,7 +29,7 @@ pre-commit>=2.16
 pytest>=4.1
 pytest-cov>=2.6
 
-black==26.3.1
+black==26.10.1
 build==0.5.1
 click==8.0.4
 isort==8.0.1
