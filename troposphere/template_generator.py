@@ -75,13 +75,9 @@ class TemplateGenerator(Template):
         for k, v in cf_template.get("Mappings", {}).items():
             self.add_mapping(k, self._convert_definition(v))
         for k, v in cf_template.get("Conditions", {}).items():
-            self.add_condition(k, self._convert_definition(v, k))
+            self.add_condition(k, self._convert_definition(v))
         for k, v in cf_template.get("Resources", {}).items():
-            self.add_resource(
-                self._convert_definition(
-                    v, k, self._get_resource_type_cls(k, v), is_resource=True
-                )
-            )
+            self.add_resource(self._convert_resource(k, v))
         for k, v in cf_template.get("Outputs", {}).items():
             self.add_output(self._create_instance(Output, v, k))
 
@@ -151,43 +147,35 @@ class TemplateGenerator(Template):
             # If no resource with `resource_type` == resource['Type'] found
             return None
 
-    def _convert_definition(self, definition, ref=None, cls=None, is_resource=False):
+    def _convert_resource(self, name, definition):
+        """
+        Converts a Resources entry to its troposphere resource object.
+
+        :param str name: Logical name of the resource
+        :param dict definition: Resource declaration
+        """
+        expected_type = self._get_resource_type_cls(name, definition)
+        if expected_type is None:
+            # if the user uses the custom way to name custom resources,
+            # we'll dynamically create a new subclass for this use and
+            # pass that instead of the typical CustomObject resource
+            try:
+                expected_type = self._generate_custom_type(definition["Type"])
+            except TypeError:
+                # definition['Type'] is not a custom type (Custom::)
+                raise ResourceTypeNotFound(name, definition["Type"])
+        args = self._normalize_properties(definition)
+        return self._create_instance(expected_type, args, name)
+
+    def _convert_definition(self, definition):
         """
         Converts any object to its troposphere equivalent, if applicable.
         This function will recurse into lists and mappings to create
         additional objects as necessary.
 
         :param {*} definition: Object to convert
-        :param str ref: Name of key in parent dict that the provided definition
-                        is from, can be None
-        :param type cls: Troposphere class which represents provided definition
-        :param bool is_resource: Whether definition is a Resources entry
         """
         if isinstance(definition, Mapping):
-            if is_resource:  # only Resources entries are resource declarations
-                expected_type = None
-                if cls is not None:
-                    expected_type = cls
-                else:
-                    # if the user uses the custom way to name custom resources,
-                    # we'll dynamically create a new subclass for this use and
-                    # pass that instead of the typical CustomObject resource
-                    try:
-                        expected_type = self._generate_custom_type(definition["Type"])
-                    except TypeError:
-                        # If definition['Type'] turns out not to be a custom
-                        # type (aka doesn't start with "Custom::")
-                        if ref is not None:
-                            raise ResourceTypeNotFound(ref, definition["Type"])
-                        else:
-                            # Make sure expected_type is nothing (as
-                            # it always should be)
-                            assert not expected_type
-
-                if expected_type:
-                    args = self._normalize_properties(definition)
-                    return self._create_instance(expected_type, args, ref)
-
             if len(definition) == 1:  # This might be a function?
                 function_type = self._get_function_type(list(definition.keys())[0])
                 if function_type:
@@ -317,13 +305,9 @@ class TemplateGenerator(Template):
                     elif kwargs[prop_name] in ("False", "false", "0"):
                         kwargs[prop_name] = False
                     else:
-                        kwargs[prop_name] = self._convert_definition(
-                            kwargs[prop_name], prop_name
-                        )
+                        kwargs[prop_name] = self._convert_definition(kwargs[prop_name])
                 else:
-                    kwargs[prop_name] = self._convert_definition(
-                        kwargs[prop_name], prop_name
-                    )
+                    kwargs[prop_name] = self._convert_definition(kwargs[prop_name])
 
             args = self._convert_definition(kwargs)
             if isinstance(args, Ref):
