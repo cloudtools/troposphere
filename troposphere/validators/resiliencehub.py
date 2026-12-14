@@ -3,7 +3,10 @@
 #
 # See LICENSE file for full license.
 
+from . import import_type
 
+
+@import_type({str: "FailurePolicy"})
 def validate_resiliencypolicy_policy(policy):
     """
     Validate Type for Policy

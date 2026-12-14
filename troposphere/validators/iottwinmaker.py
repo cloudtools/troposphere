@@ -3,7 +3,10 @@
 #
 # See LICENSE file for full license.
 
+from . import import_type
 
+
+@import_type(["DataValue"])
 def validate_listvalue(values):
     """
     Property: DataValue.ListValue
@@ -25,6 +28,7 @@ def validate_listvalue(values):
     return values
 
 
+@import_type("DataType")
 def validate_nestedtype(value):
     """
     Property: DataType.NestedType

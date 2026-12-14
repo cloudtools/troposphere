@@ -5,8 +5,10 @@
 
 
 from .. import AWSHelperFn
+from . import import_type
 
 
+@import_type(["EnvironmentVariable"])
 def validate_environmentvariable_or_list(x):
     """
     Property: Environment.EnvironmentVariables
@@ -223,6 +225,7 @@ def validate_source(self):
         )
 
 
+@import_type([["WebhookFilter"]])
 def validate_filter_groups(filter_groups):
     """
     FilterGroups needs to be a list of a list of WebhookFilters

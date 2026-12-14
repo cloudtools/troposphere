@@ -5,7 +5,7 @@
 
 from .. import AWSHelperFn, AWSProperty
 from ..type_defs.compat import Final
-from . import defer, double, integer, positive_integer
+from . import defer, double, import_type, integer, positive_integer
 
 CHANGE_IN_CAPACITY: Final[str] = "CHANGE_IN_CAPACITY"
 PERCENT_CHANGE_IN_CAPACITY: Final[str] = "PERCENT_CHANGE_IN_CAPACITY"
@@ -39,6 +39,7 @@ def validate_defer(x):
     return defer(x)
 
 
+@import_type(["Configuration"])
 def validate_configurations(configurations):
     """
     Property: Configuration.Configurations

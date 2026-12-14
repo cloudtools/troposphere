@@ -27,6 +27,26 @@ if TYPE_CHECKING:
 
 
 __T = TypeVar("__T")
+__F = TypeVar("__F", bound=Callable[..., Any])
+
+
+def import_type(spec: object) -> Callable[[__F], __F]:
+    """
+    Record the type a validator stands in for, so TemplateGenerator can
+    rebuild troposphere objects when importing a template.
+
+    Recursive and Json-typed properties declare a validator in place of
+    their type, which leaves the importer with nothing to build. spec names
+    classes from the module of the class that owns the property:
+    "Statement", ["Statement"] for a list, [["WebhookFilter"]] for a list
+    of lists, or {str: "FailurePolicy"} for a mapping of names to values.
+    """
+
+    def decorator(fn: __F) -> __F:
+        fn.import_type = spec  # type: ignore[attr-defined]
+        return fn
+
+    return decorator
 
 
 @overload

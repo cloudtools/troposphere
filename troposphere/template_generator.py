@@ -17,6 +17,7 @@ import importlib
 import inspect
 import os
 import pkgutil
+import sys
 from collections.abc import Mapping, Sequence
 
 from troposphere import AWSObject  # covers resources
@@ -35,7 +36,6 @@ from troposphere import (
     ToJsonString,
     autoscaling,
     cloudformation,
-    wafv2,
 )
 from troposphere.policies import CreationPolicy, UpdatePolicy
 
@@ -304,20 +304,13 @@ class TemplateGenerator(Template):
                     continue  # the user did not specify this value; skip it
                 expected_type = cls.props[prop_name][0]
 
-                # Recursive WAFv2 properties use validators in place of their
-                # types. Only convert mappings, leaving malformed values for
-                # the validators rather than treating strings as object titles.
-                value = kwargs[prop_name]
-                if expected_type is wafv2.validate_statement and isinstance(
-                    value, Mapping
-                ):
-                    expected_type = wafv2.Statement
-                elif (
-                    expected_type is wafv2.validate_statements
-                    and isinstance(value, list)
-                    and all(isinstance(item, Mapping) for item in value)
-                ):
-                    expected_type = [wafv2.Statement]
+                # Recursive and Json-typed properties declare a validator in
+                # place of their type; @import_type records what to build.
+                spec = getattr(expected_type, "import_type", None)
+                if spec is not None:
+                    module = sys.modules[cls.__module__]
+                    kwargs[prop_name] = self._rebuild(module, spec, kwargs[prop_name])
+                    continue
 
                 if (
                     isinstance(expected_type, Sequence)
@@ -350,6 +343,31 @@ class TemplateGenerator(Template):
             return cls(title=ref, **args)
 
         return cls(self._convert_definition(args))
+
+    def _rebuild(self, module, spec, value):
+        """
+        Builds value as the type described by a validator's @import_type
+        spec, resolving class names in module. Values that don't match the
+        spec's shape, such as intrinsic functions or malformed input, are
+        converted as usual and left for the validator to accept or reject.
+        """
+        if isinstance(spec, list):
+            if isinstance(value, list):
+                return [self._rebuild(module, spec[0], v) for v in value]
+        elif isinstance(value, Mapping) and not self._is_function(value):
+            if isinstance(spec, dict):
+                (item_spec,) = spec.values()
+                return {
+                    k: self._rebuild(module, item_spec, v) for k, v in value.items()
+                }
+            return self._create_instance(getattr(module, spec), value)
+        return self._convert_definition(value)
+
+    def _is_function(self, value):
+        """Returns True if value is a mapping such as {"Ref": ...}"""
+        return (
+            len(value) == 1 and self._get_function_type(next(iter(value))) is not None
+        )
 
     def _normalize_properties(self, definition):
         """

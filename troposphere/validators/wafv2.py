@@ -3,7 +3,10 @@
 #
 # See LICENSE file for full license.
 
+from . import import_type
 
+
+@import_type("Statement")
 def validate_statement(statement):
     """
     Validate Transformation Type for WebACL TextTransformation
@@ -23,6 +26,7 @@ def validate_statement(statement):
     return statement
 
 
+@import_type(["Statement"])
 def validate_statements(statements):
     """
     Property: AndStatement.Statements
@@ -136,6 +140,7 @@ def validate_positional_constraint(positional_constraint):
     return positional_constraint
 
 
+@import_type({str: "CustomResponseBody"})
 def validate_custom_response_bodies(custom_response_bodies):
     """
     Validate custom response bodies
