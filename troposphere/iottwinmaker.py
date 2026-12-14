@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -8,7 +8,7 @@
 
 from . import AWSObject, AWSProperty, PropsDictType
 from .validators import boolean, double, integer
-from .validators.iottwinmaker import validate_listvalue, validate_nestedtypel
+from .validators.iottwinmaker import validate_listvalue, validate_nestedtype
 
 
 class CompositeComponentType(AWSProperty):
@@ -101,7 +101,7 @@ class DataType(AWSProperty):
 
     props: PropsDictType = {
         "AllowedValues": ([DataValue], False),
-        "NestedType": (validate_nestedtypel, False),
+        "NestedType": (validate_nestedtype, False),
         "Relationship": (Relationship, False),
         "Type": (str, False),
         "UnitOfMeasure": (str, False),

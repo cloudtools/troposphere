@@ -22,8 +22,10 @@ def validate_listvalue(values):
                 DataValue,
             )
 
+    return values
 
-def validate_nestedtypel(value):
+
+def validate_nestedtype(value):
     """
     Property: DataType.NestedType
     """
@@ -34,3 +36,5 @@ def validate_nestedtypel(value):
         raise TypeError(
             "NestedType must be either DataType or AWSHelperFn", AWSHelperFn, DataType
         )
+
+    return value

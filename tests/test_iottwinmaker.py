@@ -20,3 +20,13 @@ class TestPlacementTemplate(unittest.TestCase):
             DataValue(ListValue=["foo"])
 
         DataValue(ListValue=[DataValue(), Name("foo")])
+
+    def test_datatype_nestedtype_kept(self):
+        data_type = DataType(Type="LIST", NestedType=DataType(Type="STRING"))
+        self.assertEqual(
+            data_type.to_dict(), {"Type": "LIST", "NestedType": {"Type": "STRING"}}
+        )
+
+    def test_datavalue_listvalue_kept(self):
+        value = DataValue(ListValue=[DataValue(StringValue="x")])
+        self.assertEqual(value.to_dict(), {"ListValue": [{"StringValue": "x"}]})
