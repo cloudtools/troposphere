@@ -175,7 +175,7 @@ def validate_target_group(self):
 
     # None defaults to instance as per the AWS docs
     check_properties(
-        [None, TARGET_TYPE_INSTANCE, TARGET_TYPE_IP],
+        [None, TARGET_TYPE_ALB, TARGET_TYPE_INSTANCE, TARGET_TYPE_IP],
         ["Port", "Protocol", "VpcId"],
         True,
     )
