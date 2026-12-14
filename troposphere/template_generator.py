@@ -227,6 +227,9 @@ class TemplateGenerator(Template):
         """
         if isinstance(cls, Sequence):
             if len(cls) == 1:
+                # An intrinsic can supply the entire list, rather than one item.
+                if isinstance(args, Mapping) and self._is_function(args):
+                    return self._convert_definition(args)
                 # a list of 1 type means we must provide a list of such objects
                 if isinstance(args, str) or not isinstance(args, Sequence):
                     args = [args]
