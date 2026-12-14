@@ -83,7 +83,9 @@ class TemplateGenerator(Template):
             self.add_condition(k, self._convert_definition(v, k))
         for k, v in cf_template.get("Resources", {}).items():
             self.add_resource(
-                self._convert_definition(v, k, self._get_resource_type_cls(k, v))
+                self._convert_definition(
+                    v, k, self._get_resource_type_cls(k, v), is_resource=True
+                )
             )
         for k, v in cf_template.get("Outputs", {}).items():
             self.add_output(self._create_instance(Output, v, k))
@@ -154,7 +156,7 @@ class TemplateGenerator(Template):
             # If no resource with `resource_type` == resource['Type'] found
             return None
 
-    def _convert_definition(self, definition, ref=None, cls=None):
+    def _convert_definition(self, definition, ref=None, cls=None, is_resource=False):
         """
         Converts any object to its troposphere equivalent, if applicable.
         This function will recurse into lists and mappings to create
@@ -164,9 +166,10 @@ class TemplateGenerator(Template):
         :param str ref: Name of key in parent dict that the provided definition
                         is from, can be None
         :param type cls: Troposphere class which represents provided definition
+        :param bool is_resource: Whether definition is a Resources entry
         """
         if isinstance(definition, Mapping):
-            if "Type" in definition:  # this is an AWS Resource
+            if is_resource:  # only Resources entries are resource declarations
                 expected_type = None
                 if cls is not None:
                     expected_type = cls
