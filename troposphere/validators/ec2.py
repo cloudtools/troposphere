@@ -141,26 +141,6 @@ def check_ports(props):
             raise ValueError("ToPort/FromPort must be specified for proto %s" % proto)
 
 
-def validate_elasticinferenceaccelerator_type(elasticinferenceaccelerator_type):
-    """
-    Validate ElasticInferenceAccelerator for Instance
-    Property: ElasticInferenceAccelerator.Type
-    Property: LaunchTemplateElasticInferenceAccelerator.Type
-    """
-
-    VALID_ELASTICINFERENCEACCELERATOR_TYPES = (
-        "eia1.medium",
-        "eia1.large",
-        "eia1.xlarge",
-    )
-    if elasticinferenceaccelerator_type not in VALID_ELASTICINFERENCEACCELERATOR_TYPES:
-        raise ValueError(
-            "Elastic Inference Accelerator Type must be one of: %s"
-            % ", ".join(VALID_ELASTICINFERENCEACCELERATOR_TYPES)
-        )
-    return elasticinferenceaccelerator_type
-
-
 def validate_clientvpnendpoint_selfserviceportal(value):
     """
     Validate SelfServicePortal for ClientVpnEndpoint.
