@@ -9,7 +9,7 @@ import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass, field, fields
-from typing import Dict, List, Union
+from typing import Dict, List, Tuple, Union
 
 import jsonpatch  # type: ignore
 import jsonpointer  # type: ignore
@@ -439,6 +439,36 @@ class ResourceSpec:
                         service.property_validators[name][property] = node.name
 
 
+class RecursivePropertyError(Exception):
+    """A property type refers back to itself through other property types.
+
+    gen.py cannot order such classes, so the cycle has to be broken with a
+    patch that turns one of the properties into a plain "object".
+    """
+
+    def __init__(self, service_name: str, edges: List[tuple]):
+        self.service_name = service_name
+        # Each edge is (type name, spec name, property, "Type"/"ItemType", child)
+        self.edges = edges
+        super().__init__(str(self))
+
+    def __str__(self):
+        lines = [f"Recursive property types in service {self.service_name}:"]
+        for type_name, _, field_name, _, child in self.edges:
+            lines.append(f"    {type_name}.{field_name} -> {child}")
+        _, spec_name, field_name, key, _ = self.edges[-1]
+        patch_file = f"scripts/patches/{service_to_filename(self.service_name)}.py"
+        lines += [
+            f"Break the cycle with a patch in {patch_file}, for example:",
+            "    {",
+            '        "op": "replace",',
+            f'        "path": "/PropertyTypes/{spec_name}/Properties/{field_name}/{key}",',
+            '        "value": "object",',
+            "    },",
+        ]
+        return "\n".join(lines)
+
+
 class Node:
     """Node object for building a per-file/service dependecy tree.
 
@@ -557,9 +587,16 @@ class CodeGenerator:
         property_type: Union[PropertyType, ResourceType],
         documentation: str,
         resource_name=None,
+        path: Tuple[str, ...] = (),
     ) -> Node:
-        """Build a tree of non-primitive typed dependency order."""
+        """Build a tree of non-primitive typed dependency order.
+
+        path holds the property types above this one so a type that refers
+        back to one of them is reported instead of recursing forever.
+        """
         n = Node(name, property_type, documentation, resource_name)
+        if isinstance(property_type, PropertyType):
+            path = path + (name,)
         property_type_list = self._get_type_list(property_type)
         if not property_type_list:
             return n
@@ -586,12 +623,20 @@ class CodeGenerator:
             if property_name == "object":
                 continue
 
+            if property_name in path:
+                cycle = path[path.index(property_name) :] + (property_name,)
+                raise RecursivePropertyError(
+                    self.service_name,
+                    [self._property_edge(a, b) for a, b in zip(cycle, cycle[1:])],
+                )
+
             try:
                 child = self._build_tree(
                     property_name,
                     self.properties[property_name],
                     "",
                     None,
+                    path,
                 )
             except KeyError:
                 print(
@@ -607,6 +652,19 @@ class CodeGenerator:
             if child is not None:
                 n.add_child(child)
         return n
+
+    def _property_edge(self, type_name: str, child: str) -> tuple:
+        """Describe the property of type_name that refers to child."""
+        property_type = self.properties[type_name]
+        for field_name, value in sorted(property_type.properties.items()):
+            if value.type in ("List", "Map") and value.item_type == child:
+                key = "ItemType"
+            elif value.type == child:
+                key = "Type"
+            else:
+                continue
+            return (type_name, property_type.resource_name, field_name, key, child)
+        raise KeyError(f"{type_name} has no property of type {child}")
 
     def _check_type(self, check_type: str, property: Property) -> bool:
         """Decode a properties type looking for a specific type."""
@@ -912,7 +970,11 @@ if __name__ == "__main__":
                 f"Generating service: {service_name} filename: {filename}",
                 file=sys.stderr,
             )
-        code = CodeGenerator(service_name, r.services[service_name]).generate()
+        try:
+            code = CodeGenerator(service_name, r.services[service_name]).generate()
+        except RecursivePropertyError as e:
+            print(f"\nError: {e}", file=sys.stderr)
+            sys.exit(1)
         if args.directory:
             with open(filename, "w+") as f:
                 print(code, file=f)
