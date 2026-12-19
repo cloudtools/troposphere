@@ -1,3 +1,4 @@
+import copy
 import pickle
 import unittest
 
@@ -26,6 +27,17 @@ from troposphere.ec2 import Instance, NetworkInterface, Route, SecurityGroupRule
 from troposphere.elasticloadbalancing import HealthCheck
 from troposphere.s3 import Bucket, PublicRead
 from troposphere.validators import positive_integer
+
+# Every attribute that ``BaseAWSObject.__setattr__`` stores in ``resource``.
+RESOURCE_ATTRIBUTES = (
+    "Condition",
+    "CreationPolicy",
+    "DeletionPolicy",
+    "DependsOn",
+    "Metadata",
+    "UpdatePolicy",
+    "UpdateReplacePolicy",
+)
 
 
 class TypeComparator:
@@ -198,20 +210,67 @@ class TestBasic(unittest.TestCase):
         self.assertEqual(b2.BucketName, b.BucketName)
 
     def test_none_attribute_is_omitted(self):
-        # ``None`` must mean "no value" instead of emitting ``null``, which
-        # CloudFormation rejects for Condition and DependsOn.
-        o = Output("Out1", Value=Ref("SomeResource"), Condition=None)
-        self.assertNotIn("Condition", o.to_dict())
+        # ``None`` must mean "no value" for every resource-level attribute
+        # instead of emitting ``null``, which CloudFormation rejects.
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: None})
+            self.assertNotIn(name, bucket.resource)
+            self.assertNotIn(name, bucket.to_dict())
 
-        b = Bucket("B1", DependsOn=None)
-        self.assertNotIn("DependsOn", b.resource)
+        output = Output("Out1", Value=Ref("SomeResource"), Condition=None)
+        self.assertNotIn("Condition", output.to_dict())
 
     def test_none_attribute_clears_previous_value(self):
-        b = Bucket("B1", DependsOn="B2")
-        self.assertEqual("B2", b.resource["DependsOn"])
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: "SomeValue"})
+            self.assertEqual("SomeValue", bucket.resource[name])
 
-        b.DependsOn = None
-        self.assertNotIn("DependsOn", b.resource)
+            setattr(bucket, name, None)
+            self.assertNotIn(name, bucket.resource)
+            self.assertNotIn(name, bucket.to_dict())
+
+    def test_none_attribute_reads_back_as_none(self):
+        # Assigning ``None`` must not turn the attribute into a missing one:
+        # ``if obj.Condition:`` has to keep working.
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: None})
+            self.assertIn(name, bucket.attributes)
+            self.assertIsNone(getattr(bucket, name))
+            self.assertTrue(hasattr(bucket, name))
+
+            cleared = Bucket("B2", **{name: "SomeValue"})
+            setattr(cleared, name, None)
+            self.assertIsNone(getattr(cleared, name))
+            self.assertTrue(hasattr(cleared, name))
+
+        output = Output("Out1", Value=Ref("SomeResource"), Condition=None)
+        self.assertIsNone(output.Condition)
+        self.assertTrue(hasattr(output, "Condition"))
+
+    def test_unset_attribute_still_raises_attribute_error(self):
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1")
+            self.assertFalse(hasattr(bucket, name))
+            with self.assertRaises(AttributeError):
+                getattr(bucket, name)
+
+    def test_attribute_can_be_set_again_after_none(self):
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: None})
+            setattr(bucket, name, "OtherValue")
+            self.assertEqual("OtherValue", bucket.resource[name])
+            self.assertEqual("OtherValue", getattr(bucket, name))
+
+    def test_none_attribute_survives_pickle_and_deepcopy(self):
+        bucket = Bucket("B1", DependsOn="B2", Metadata={"Key": "Value"})
+        bucket.Condition = None
+
+        for clone in (pickle.loads(pickle.dumps(bucket)), copy.deepcopy(bucket)):
+            self.assertIsNone(clone.Condition)
+            self.assertTrue(hasattr(clone, "Condition"))
+            self.assertNotIn("Condition", clone.to_dict())
+            self.assertEqual("B2", clone.DependsOn)
+            self.assertEqual({"Key": "Value"}, clone.Metadata)
 
 
 class TestValidators(unittest.TestCase):
