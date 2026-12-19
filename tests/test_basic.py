@@ -197,6 +197,22 @@ class TestBasic(unittest.TestCase):
         b2 = pickle.loads(p)
         self.assertEqual(b2.BucketName, b.BucketName)
 
+    def test_none_attribute_is_omitted(self):
+        # ``None`` must mean "no value" instead of emitting ``null``, which
+        # CloudFormation rejects for Condition and DependsOn.
+        o = Output("Out1", Value=Ref("SomeResource"), Condition=None)
+        self.assertNotIn("Condition", o.to_dict())
+
+        b = Bucket("B1", DependsOn=None)
+        self.assertNotIn("DependsOn", b.resource)
+
+    def test_none_attribute_clears_previous_value(self):
+        b = Bucket("B1", DependsOn="B2")
+        self.assertEqual("B2", b.resource["DependsOn"])
+
+        b.DependsOn = None
+        self.assertNotIn("DependsOn", b.resource)
+
 
 class TestValidators(unittest.TestCase):
     def test_callcorrect(self):

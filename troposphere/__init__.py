@@ -240,7 +240,11 @@ class BaseAWSObject:
         ):
             return dict.__setattr__(self, name, value)  # type: ignore
         elif name in self.attributes:
-            if name == "DependsOn":
+            # ``None`` means "no value": CloudFormation rejects a ``null``
+            # Condition (or DependsOn), so the attribute is left out entirely.
+            if value is None:
+                self.resource.pop(name, None)
+            elif name == "DependsOn":
                 self.resource[name] = depends_on_helper(value)
             else:
                 self.resource[name] = value
