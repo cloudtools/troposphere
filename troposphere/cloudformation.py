@@ -535,6 +535,19 @@ class TypeActivation(AWSObject):
     }
 
 
+class TypePolicy(AWSObject):
+    """
+    `TypePolicy <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudformation-typepolicy.html>`__
+    """
+
+    resource_type = "AWS::CloudFormation::TypePolicy"
+
+    props: PropsDictType = {
+        "PolicyDocument": (dict, True),
+        "TypeArn": (str, True),
+    }
+
+
 class WaitCondition(AWSObject):
     """
     `WaitCondition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-waitcondition.html>`__

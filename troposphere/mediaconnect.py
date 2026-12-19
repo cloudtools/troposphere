@@ -1407,6 +1407,27 @@ class RouterNetworkInterface(AWSObject):
     }
 
 
+class KeyFrameFabricSwitchingConfiguration(AWSProperty):
+    """
+    `KeyFrameFabricSwitchingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "KeyFrameWaitMilliseconds": (integer, False),
+    }
+
+
+class FabricSwitchingConfiguration(AWSProperty):
+    """
+    `FabricSwitchingConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Immediate": (dict, False),
+        "KeyFrame": (KeyFrameFabricSwitchingConfiguration, False),
+    }
+
+
 class FabricConfiguration(AWSProperty):
     """
     `FabricConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html>`__
@@ -1414,6 +1435,8 @@ class FabricConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "RecoveryLatencyMode": (str, True),
+        "SwitchingConfiguration": (FabricSwitchingConfiguration, False),
+        "SwitchingMode": (str, False),
     }
 
 

@@ -93,6 +93,32 @@ class CisScanConfiguration(AWSObject):
     }
 
 
+class CodeSecurityIntegrationVpcConfiguration(AWSProperty):
+    """
+    `CodeSecurityIntegrationVpcConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-codesecurityintegration-codesecurityintegrationvpcconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "codeConnectionsHostArn": (str, False),
+        "securityGroups": ([str], False),
+        "subnetIds": ([str], False),
+        "tlsCertificate": (str, False),
+        "vpcEndpointId": (str, True),
+        "vpcId": (str, True),
+    }
+
+
+class CreateGitHubEnterpriseIntegrationDetail(AWSProperty):
+    """
+    `CreateGitHubEnterpriseIntegrationDetail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-codesecurityintegration-creategithubenterpriseintegrationdetail.html>`__
+    """
+
+    props: PropsDictType = {
+        "instanceUrl": (str, True),
+        "vpcConfiguration": (CodeSecurityIntegrationVpcConfiguration, False),
+    }
+
+
 class CreateGitLabSelfManagedIntegrationDetail(AWSProperty):
     """
     `CreateGitLabSelfManagedIntegrationDetail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail.html>`__
@@ -101,6 +127,7 @@ class CreateGitLabSelfManagedIntegrationDetail(AWSProperty):
     props: PropsDictType = {
         "accessToken": (str, True),
         "instanceUrl": (str, True),
+        "vpcConfiguration": (CodeSecurityIntegrationVpcConfiguration, False),
     }
 
 
@@ -110,7 +137,41 @@ class CreateDetails(AWSProperty):
     """
 
     props: PropsDictType = {
-        "gitlabSelfManaged": (CreateGitLabSelfManagedIntegrationDetail, True),
+        "githubEnterprise": (CreateGitHubEnterpriseIntegrationDetail, False),
+        "gitlabSelfManaged": (CreateGitLabSelfManagedIntegrationDetail, False),
+    }
+
+
+class GitHubEnterpriseServerAppRegistrationDetail(AWSProperty):
+    """
+    `GitHubEnterpriseServerAppRegistrationDetail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-codesecurityintegration-githubenterpriseserverappregistrationdetail.html>`__
+    """
+
+    props: PropsDictType = {
+        "manifestCode": (str, True),
+    }
+
+
+class UpdateGitHubEnterpriseServerAppInstallationDetail(AWSProperty):
+    """
+    `UpdateGitHubEnterpriseServerAppInstallationDetail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-codesecurityintegration-updategithubenterpriseserverappinstallationdetail.html>`__
+    """
+
+    props: PropsDictType = {
+        "code": (str, True),
+        "installationId": (str, True),
+        "stateToken": (str, False),
+    }
+
+
+class UpdateGitHubEnterpriseServerIntegrationDetail(AWSProperty):
+    """
+    `UpdateGitHubEnterpriseServerIntegrationDetail <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-codesecurityintegration-updategithubenterpriseserverintegrationdetail.html>`__
+    """
+
+    props: PropsDictType = {
+        "appInstallation": (UpdateGitHubEnterpriseServerAppInstallationDetail, False),
+        "appRegistration": (GitHubEnterpriseServerAppRegistrationDetail, False),
     }
 
 
@@ -122,6 +183,7 @@ class UpdateGitHubIntegrationDetail(AWSProperty):
     props: PropsDictType = {
         "code": (str, True),
         "installationId": (str, True),
+        "stateToken": (str, False),
     }
 
 
@@ -132,6 +194,7 @@ class UpdateGitLabSelfManagedIntegrationDetail(AWSProperty):
 
     props: PropsDictType = {
         "authCode": (str, True),
+        "stateToken": (str, False),
     }
 
 
@@ -142,6 +205,10 @@ class UpdateDetails(AWSProperty):
 
     props: PropsDictType = {
         "github": (UpdateGitHubIntegrationDetail, False),
+        "githubEnterpriseServer": (
+            UpdateGitHubEnterpriseServerIntegrationDetail,
+            False,
+        ),
         "gitlabSelfManaged": (UpdateGitLabSelfManagedIntegrationDetail, False),
     }
 
@@ -348,6 +415,40 @@ class NumberFilter(AWSProperty):
     }
 
 
+class PurlQualifierFilter(AWSProperty):
+    """
+    `PurlQualifierFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-purlqualifierfilter.html>`__
+    """
+
+    props: PropsDictType = {
+        "Comparison": (str, True),
+        "Key": (str, True),
+        "Value": (str, False),
+    }
+
+
+class RuntimeReachabilityFilter(AWSProperty):
+    """
+    `RuntimeReachabilityFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-runtimereachabilityfilter.html>`__
+    """
+
+    props: PropsDictType = {
+        "Comparison": (str, True),
+        "Value": (str, True),
+    }
+
+
+class RuntimeReachabilityReasonFilter(AWSProperty):
+    """
+    `RuntimeReachabilityReasonFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-runtimereachabilityreasonfilter.html>`__
+    """
+
+    props: PropsDictType = {
+        "Comparison": (str, True),
+        "Value": (str, True),
+    }
+
+
 class StringFilter(AWSProperty):
     """
     `StringFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-stringfilter.html>`__
@@ -369,7 +470,10 @@ class PackageFilter(AWSProperty):
         "Epoch": (NumberFilter, False),
         "FilePath": (StringFilter, False),
         "Name": (StringFilter, False),
+        "PurlQualifier": (PurlQualifierFilter, False),
         "Release": (StringFilter, False),
+        "RuntimeReachability": (RuntimeReachabilityFilter, False),
+        "RuntimeReachabilityReason": (RuntimeReachabilityReasonFilter, False),
         "SourceLambdaLayerArn": (StringFilter, False),
         "SourceLayerHash": (StringFilter, False),
         "Version": (StringFilter, False),

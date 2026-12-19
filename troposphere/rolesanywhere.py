@@ -18,6 +18,7 @@ class CRL(AWSObject):
     resource_type = "AWS::RolesAnywhere::CRL"
 
     props: PropsDictType = {
+        "AliasName": (str, False),
         "CrlData": (str, True),
         "Enabled": (boolean, False),
         "Name": (str, True),
@@ -56,6 +57,7 @@ class Profile(AWSObject):
 
     props: PropsDictType = {
         "AcceptRoleSessionName": (boolean, False),
+        "AliasName": (str, False),
         "AttributeMappings": ([AttributeMapping], False),
         "DurationSeconds": (double, False),
         "Enabled": (boolean, False),
@@ -121,6 +123,7 @@ class TrustAnchor(AWSObject):
     resource_type = "AWS::RolesAnywhere::TrustAnchor"
 
     props: PropsDictType = {
+        "AliasName": (str, False),
         "CrlDpRevocationEnabled": (boolean, False),
         "Enabled": (boolean, False),
         "Name": (str, True),

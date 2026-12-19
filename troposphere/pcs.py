@@ -92,6 +92,49 @@ class InstanceConfig(AWSProperty):
     }
 
 
+class DeepHealthCheckOnStart(AWSProperty):
+    """
+    `DeepHealthCheckOnStart <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-deephealthcheckonstart.html>`__
+    """
+
+    props: PropsDictType = {
+        "Profile": (str, True),
+        "RepairAction": (str, False),
+    }
+
+
+class DeepHealthChecks(AWSProperty):
+    """
+    `DeepHealthChecks <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-deephealthchecks.html>`__
+    """
+
+    props: PropsDictType = {
+        "OnStart": (DeepHealthCheckOnStart, True),
+    }
+
+
+class HealthMonitoring(AWSProperty):
+    """
+    `HealthMonitoring <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-healthmonitoring.html>`__
+    """
+
+    props: PropsDictType = {
+        "Mode": (str, True),
+        "RepairAction": (str, False),
+    }
+
+
+class InstanceHealthChecks(AWSProperty):
+    """
+    `InstanceHealthChecks <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-instancehealthchecks.html>`__
+    """
+
+    props: PropsDictType = {
+        "DeepHealthChecks": (DeepHealthChecks, False),
+        "HealthMonitoring": (HealthMonitoring, False),
+    }
+
+
 class ScriptSource(AWSProperty):
     """
     `ScriptSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-scriptsource.html>`__
@@ -174,6 +217,7 @@ class ComputeNodeGroup(AWSObject):
         "CustomLaunchTemplate": (CustomLaunchTemplate, False),
         "IamInstanceProfileArn": (str, True),
         "InstanceConfigs": ([InstanceConfig], True),
+        "InstanceHealthChecks": (InstanceHealthChecks, False),
         "LaunchTemplateMode": (str, False),
         "Name": (str, False),
         "NodeLifecycleActions": (NodeLifecycleActions, False),
@@ -269,6 +313,30 @@ class ErrorInfo(AWSProperty):
     props: PropsDictType = {
         "Code": (str, False),
         "Message": (str, False),
+    }
+
+
+class JobSubmitScriptSource(AWSProperty):
+    """
+    `JobSubmitScriptSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitscriptsource.html>`__
+    """
+
+    props: PropsDictType = {
+        "Checksum": (str, False),
+        "S3VersionId": (str, False),
+        "ScriptLocation": (str, True),
+    }
+
+
+class JobSubmitPlugin(AWSProperty):
+    """
+    `JobSubmitPlugin <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitplugin.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, True),
+        "ScriptSource": (JobSubmitScriptSource, True),
+        "Type": (str, True),
     }
 
 

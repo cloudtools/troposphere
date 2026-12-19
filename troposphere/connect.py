@@ -302,7 +302,12 @@ class EvaluationFormItemEnablementSource(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AiMetricsField": (str, False),
+        "ContactAttributeKey": (str, False),
+        "ContactField": (str, False),
+        "EvaluationMetadataField": (str, False),
         "RefId": (str, False),
+        "SegmentAttributeKey": (str, False),
         "Type": (str, True),
     }
 
@@ -313,7 +318,10 @@ class EvaluationFormItemEnablementSourceValue(AWSProperty):
     """
 
     props: PropsDictType = {
+        "BooleanValue": (boolean, False),
+        "NumericValue": (double, False),
         "RefId": (str, False),
+        "StringValue": (str, False),
         "Type": (str, False),
     }
 
@@ -336,6 +344,7 @@ class EvaluationFormItemEnablementConditionOperand(AWSProperty):
     """
 
     props: PropsDictType = {
+        "Condition": (object, False),  # type: ignore
         "Expression": (EvaluationFormItemEnablementExpression, False),
     }
 

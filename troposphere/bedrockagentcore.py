@@ -784,6 +784,38 @@ class AllowedWorkloadConfiguration(AWSProperty):
     }
 
 
+class S3CertificateConfiguration(AWSProperty):
+    """
+    `S3CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3certificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "BucketOwnerAccountId": (str, False),
+        "Uri": (str, True),
+    }
+
+
+class SecretsManagerCertificateConfiguration(AWSProperty):
+    """
+    `SecretsManagerCertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-secretsmanagercertificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "SecretArn": (str, True),
+    }
+
+
+class CertificateConfiguration(AWSProperty):
+    """
+    `CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-certificateconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "S3": (S3CertificateConfiguration, False),
+        "SecretsManager": (SecretsManagerCertificateConfiguration, False),
+    }
+
+
 class ClaimMatchValueType(AWSProperty):
     """
     `ClaimMatchValueType <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-claimmatchvaluetype.html>`__
@@ -875,6 +907,7 @@ class CustomJWTAuthorizerConfiguration(AWSProperty):
         "AllowedClients": ([str], False),
         "AllowedScopes": ([str], False),
         "AllowedWorkloadConfiguration": (AllowedWorkloadConfiguration, False),
+        "CertificateConfigurations": ([CertificateConfiguration], False),
         "CustomClaims": ([CustomClaimValidationType], False),
         "DiscoveryUrl": (str, True),
         "PrivateEndpoint": (PrivateEndpoint, False),
@@ -1066,6 +1099,7 @@ class Gateway(AWSObject):
         "RoleArn": (str, True),
         "Tags": (dict, False),
         "WafConfiguration": (WafConfiguration, False),
+        "WorkloadIdentityTemplateArn": (str, False),
     }
 
 
@@ -1363,38 +1397,6 @@ class GatewayRule(AWSObject):
     }
 
 
-class S3CertificateConfiguration(AWSProperty):
-    """
-    `S3CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-s3certificateconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "BucketOwnerAccountId": (str, False),
-        "Uri": (str, True),
-    }
-
-
-class SecretsManagerCertificateConfiguration(AWSProperty):
-    """
-    `SecretsManagerCertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-secretsmanagercertificateconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "SecretArn": (str, True),
-    }
-
-
-class CertificateConfiguration(AWSProperty):
-    """
-    `CertificateConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-certificateconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "S3": (S3CertificateConfiguration, False),
-        "SecretsManager": (SecretsManagerCertificateConfiguration, False),
-    }
-
-
 class ApiKeyCredentialProviderProperty(AWSProperty):
     """
     `ApiKeyCredentialProviderProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-apikeycredentialprovider.html>`__
@@ -1433,6 +1435,17 @@ class OAuthCredentialProvider(AWSProperty):
     }
 
 
+class SvidCredentialProvider(AWSProperty):
+    """
+    `SvidCredentialProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-svidcredentialprovider.html>`__
+    """
+
+    props: PropsDictType = {
+        "Audiences": ([str], False),
+        "SigningAlgorithm": (str, False),
+    }
+
+
 class CredentialProvider(AWSProperty):
     """
     `CredentialProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-credentialprovider.html>`__
@@ -1442,6 +1455,7 @@ class CredentialProvider(AWSProperty):
         "ApiKeyCredentialProvider": (ApiKeyCredentialProviderProperty, False),
         "IamCredentialProvider": (IamCredentialProvider, False),
         "OauthCredentialProvider": (OAuthCredentialProvider, False),
+        "SvidCredentialProvider": (SvidCredentialProvider, False),
     }
 
 
@@ -3649,6 +3663,39 @@ class Policy(AWSObject):
     }
 
 
+class PolicyEngineApiKeyCredentialProvider(AWSProperty):
+    """
+    `PolicyEngineApiKeyCredentialProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-policyengine-apikeycredentialprovider.html>`__
+    """
+
+    props: PropsDictType = {
+        "Arn": (str, True),
+    }
+
+
+class PolicyInformationProviderCredentialProvider(AWSProperty):
+    """
+    `PolicyInformationProviderCredentialProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-policyengine-policyinformationprovidercredentialprovider.html>`__
+    """
+
+    props: PropsDictType = {
+        "ApiKey": (PolicyEngineApiKeyCredentialProvider, False),
+        "Iam": (dict, False),
+    }
+
+
+class PolicyInformationProviderConfiguration(AWSProperty):
+    """
+    `PolicyInformationProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-policyengine-policyinformationproviderconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "CredentialProvider": (PolicyInformationProviderCredentialProvider, True),
+        "Settings": (dict, False),
+        "Url": (str, False),
+    }
+
+
 class PolicyEngine(AWSObject):
     """
     `PolicyEngine <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-policyengine.html>`__
@@ -3660,6 +3707,7 @@ class PolicyEngine(AWSObject):
         "Description": (str, False),
         "EncryptionKeyArn": (str, False),
         "Name": (str, True),
+        "PolicyInformationProviderConfiguration": (dict, False),
         "Tags": (Tags, False),
     }
 
@@ -3734,6 +3782,26 @@ class AgentRuntimeArtifact(AWSProperty):
     }
 
 
+class LinuxOperatingSystemConfiguration(AWSProperty):
+    """
+    `LinuxOperatingSystemConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-linuxoperatingsystemconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "PrivilegeMode": (str, False),
+    }
+
+
+class OperatingSystemConfiguration(AWSProperty):
+    """
+    `OperatingSystemConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-operatingsystemconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Linux": (LinuxOperatingSystemConfiguration, False),
+    }
+
+
 class CapacityProviderConfiguration(AWSProperty):
     """
     `CapacityProviderConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-capacityproviderconfiguration.html>`__
@@ -3741,6 +3809,17 @@ class CapacityProviderConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "CapacityProviderArn": (str, True),
+        "OperatingSystemConfiguration": (OperatingSystemConfiguration, False),
+    }
+
+
+class CpuConfiguration(AWSProperty):
+    """
+    `CpuConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-cpuconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Architecture": (str, True),
     }
 
 
@@ -3827,6 +3906,7 @@ class Runtime(AWSObject):
         "AgentRuntimeName": (str, True),
         "AuthorizerConfiguration": (AuthorizerConfiguration, False),
         "CapacityProviderConfiguration": (CapacityProviderConfiguration, False),
+        "CpuConfigurations": ([CpuConfiguration], False),
         "Description": (str, False),
         "EnvironmentVariables": (dict, False),
         "FilesystemConfigurations": ([FilesystemConfiguration], False),
@@ -3839,6 +3919,7 @@ class Runtime(AWSObject):
         "ResourceConfigurations": ([ResourceConfiguration], False),
         "RoleArn": (str, True),
         "Tags": (dict, False),
+        "WorkloadIdentityTemplateArn": (str, False),
     }
 
 

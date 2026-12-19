@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -402,4 +402,44 @@ class Campaign(AWSObject):
         "Source": (Source, False),
         "Tags": (Tags, False),
         "Type": (str, False),
+    }
+
+
+class InstanceIntegration(AWSObject):
+    """
+    `InstanceIntegration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-connectcampaignsv2-instanceintegration.html>`__
+    """
+
+    resource_type = "AWS::ConnectCampaignsV2::InstanceIntegration"
+
+    props: PropsDictType = {
+        "ConnectInstanceId": (str, True),
+        "IntegrationArn": (str, True),
+        "IntegrationType": (str, True),
+        "ObjectTypeNames": (dict, False),
+    }
+
+
+class EncryptionConfig(AWSProperty):
+    """
+    `EncryptionConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connectcampaignsv2-instanceonboarding-encryptionconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "Enabled": (boolean, True),
+        "EncryptionType": (str, False),
+        "KeyArn": (str, False),
+    }
+
+
+class InstanceOnboarding(AWSObject):
+    """
+    `InstanceOnboarding <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-connectcampaignsv2-instanceonboarding.html>`__
+    """
+
+    resource_type = "AWS::ConnectCampaignsV2::InstanceOnboarding"
+
+    props: PropsDictType = {
+        "ConnectInstanceId": (str, True),
+        "EncryptionConfig": (EncryptionConfig, True),
     }

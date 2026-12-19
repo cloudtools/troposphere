@@ -45,6 +45,7 @@ class LaunchConfigurationTemplate(AWSObject):
         "LaunchIntoSourceInstance": (boolean, False),
         "Licensing": (Licensing, False),
         "PostLaunchEnabled": (boolean, False),
+        "RecoveryMode": (str, False),
         "Tags": (Tags, False),
         "TargetInstanceTypeRightSizingMethod": (str, False),
     }

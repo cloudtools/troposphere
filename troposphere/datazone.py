@@ -1021,6 +1021,7 @@ class ProjectPolicyGrantPrincipal(AWSProperty):
         "ProjectDesignation": (str, False),
         "ProjectGrantFilter": (ProjectGrantFilter, False),
         "ProjectIdentifier": (str, False),
+        "UserCreatedDesignationId": (str, False),
     }
 
 
@@ -1096,6 +1097,7 @@ class ProjectMembershipAssignment(AWSProperty):
     props: PropsDictType = {
         "Designation": (str, True),
         "Member": (Member, True),
+        "UserCreatedDesignationId": (str, False),
     }
 
 
@@ -1145,6 +1147,7 @@ class ProjectMembership(AWSObject):
         "DomainIdentifier": (str, True),
         "Member": (Member, True),
         "ProjectIdentifier": (str, True),
+        "UserCreatedDesignationId": (str, False),
     }
 
 

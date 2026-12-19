@@ -59,6 +59,17 @@ class DataLakePrincipal(AWSProperty):
     }
 
 
+class PrincipalPermissionsProperty(AWSProperty):
+    """
+    `PrincipalPermissionsProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-datalakesettings-principalpermissions.html>`__
+    """
+
+    props: PropsDictType = {
+        "Permissions": ([str], True),
+        "Principal": (DataLakePrincipal, True),
+    }
+
+
 class DataLakeSettings(AWSObject):
     """
     `DataLakeSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html>`__
@@ -71,12 +82,12 @@ class DataLakeSettings(AWSObject):
         "AllowExternalDataFiltering": (boolean, False),
         "AllowFullTableExternalDataAccess": (boolean, False),
         "AuthorizedSessionTagValueList": ([str], False),
-        "CreateDatabaseDefaultPermissions": ([], False),
-        "CreateTableDefaultPermissions": ([], False),
-        "ExternalDataFilteringAllowList": ([], False),
+        "CreateDatabaseDefaultPermissions": ([PrincipalPermissionsProperty], False),
+        "CreateTableDefaultPermissions": ([PrincipalPermissionsProperty], False),
+        "ExternalDataFilteringAllowList": ([DataLakePrincipal], False),
         "MutationType": (str, False),
         "Parameters": (dict, False),
-        "ReadOnlyAdmins": ([], False),
+        "ReadOnlyAdmins": ([DataLakePrincipal], False),
         "TrustedResourceOwners": ([str], False),
     }
 
@@ -345,15 +356,4 @@ class TagAssociation(AWSObject):
     props: PropsDictType = {
         "LFTags": ([LFTagPair], True),
         "Resource": (TagAssociationResource, True),
-    }
-
-
-class PrincipalPermissionsProperty(AWSProperty):
-    """
-    `PrincipalPermissionsProperty <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-datalakesettings-principalpermissions.html>`__
-    """
-
-    props: PropsDictType = {
-        "Permissions": ([str], True),
-        "Principal": (DataLakePrincipal, True),
     }
