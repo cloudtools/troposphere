@@ -39,6 +39,18 @@ class FirewallDomainList(AWSObject):
     }
 
 
+class AutoAllowlistConfig(AWSProperty):
+    """
+    `AutoAllowlistConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AutoAllowlistFirewallDomainListId": (str, False),
+        "ImportFromFirewallDomainListId": (str, False),
+        "InitialDataTimeframeHours": (integer, True),
+    }
+
+
 class FirewallAdvancedContentCategoryConfig(AWSProperty):
     """
     `FirewallAdvancedContentCategoryConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-firewalladvancedcontentcategoryconfig.html>`__
@@ -75,6 +87,7 @@ class FirewallRuleType(AWSProperty):
     """
 
     props: PropsDictType = {
+        "AutoAllowlist": (AutoAllowlistConfig, False),
         "FirewallAdvancedContentCategory": (
             FirewallAdvancedContentCategoryConfig,
             False,

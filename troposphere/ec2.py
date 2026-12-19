@@ -18,7 +18,6 @@ from .validators.ec2 import (
     policytypes,
     validate_clientvpnendpoint_selfserviceportal,
     validate_clientvpnendpoint_vpnport,
-    validate_elasticinferenceaccelerator_type,
     validate_int_to_str,
     validate_launchtemplate_cpuoptions_nestedvirtualization,
     validate_network_acl_entry,
@@ -1664,27 +1663,6 @@ class CreditSpecification(AWSProperty):
     }
 
 
-class ElasticGpuSpecification(AWSProperty):
-    """
-    `ElasticGpuSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-elasticgpuspecification.html>`__
-    """
-
-    props: PropsDictType = {
-        "Type": (str, True),
-    }
-
-
-class ElasticInferenceAccelerator(AWSProperty):
-    """
-    `ElasticInferenceAccelerator <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-elasticinferenceaccelerator.html>`__
-    """
-
-    props: PropsDictType = {
-        "Count": (integer, False),
-        "Type": (validate_elasticinferenceaccelerator_type, True),
-    }
-
-
 class EnclaveOptions(AWSProperty):
     """
     `EnclaveOptions <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-enclaveoptions.html>`__
@@ -1851,13 +1829,12 @@ class Instance(AWSObject):
         "AdditionalInfo": (str, False),
         "Affinity": (str, False),
         "AvailabilityZone": (str, False),
+        "AvailabilityZoneId": (str, False),
         "BlockDeviceMappings": ([BlockDeviceMapping], False),
         "CpuOptions": (CpuOptions, False),
         "CreditSpecification": (CreditSpecification, False),
         "DisableApiTermination": (boolean, False),
         "EbsOptimized": (boolean, False),
-        "ElasticGpuSpecifications": ([ElasticGpuSpecification], False),
-        "ElasticInferenceAccelerators": ([ElasticInferenceAccelerator], False),
         "EnclaveOptions": (EnclaveOptions, False),
         "HibernationOptions": (HibernationOptions, False),
         "HostId": (str, False),
@@ -4288,8 +4265,10 @@ class VPCEncryptionControl(AWSObject):
     resource_type = "AWS::EC2::VPCEncryptionControl"
 
     props: PropsDictType = {
+        "ApiGatewayV2ExclusionInput": (str, False),
         "EgressOnlyInternetGatewayExclusionInput": (str, False),
         "ElasticFileSystemExclusionInput": (str, False),
+        "GlobalAcceleratorExclusionInput": (str, False),
         "InternetGatewayExclusionInput": (str, False),
         "LambdaExclusionInput": (str, False),
         "Mode": (str, False),
@@ -4951,6 +4930,29 @@ class VerifiedAccessTrustProvider(AWSObject):
     }
 
 
+class StandbyAvailabilityZone(AWSProperty):
+    """
+    `StandbyAvailabilityZone <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-standbyavailabilityzone.html>`__
+    """
+
+    props: PropsDictType = {
+        "AvailabilityZone": (str, False),
+        "AvailabilityZoneId": (str, False),
+    }
+
+
+class MultiAvailabilityZoneConfiguration(AWSProperty):
+    """
+    `MultiAvailabilityZoneConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-multiavailabilityzoneconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ConfigurationType": (str, False),
+        "ForceDetachStandby": (boolean, False),
+        "StandbyAvailabilityZones": ([StandbyAvailabilityZone], False),
+    }
+
+
 class Volume(AWSObject):
     """
     `Volume <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-volume.html>`__
@@ -4966,12 +4968,17 @@ class Volume(AWSObject):
         "Iops": (integer, False),
         "KmsKeyId": (str, False),
         "MultiAttachEnabled": (boolean, False),
+        "MultiAvailabilityZoneConfiguration": (
+            MultiAvailabilityZoneConfiguration,
+            False,
+        ),
         "OutpostArn": (str, False),
         "Size": (integer, False),
         "SnapshotId": (str, False),
         "SourceVolumeId": (str, False),
         "Tags": (validate_tags_or_list, False),
         "Throughput": (integer, False),
+        "TrimOnAttach": (str, False),
         "VolumeInitializationRate": (integer, False),
         "VolumeType": (str, False),
     }
@@ -5153,28 +5160,6 @@ class MountPoint(AWSProperty):
     props: PropsDictType = {
         "Device": (str, True),
         "VolumeId": (str, True),
-    }
-
-
-class StandbyAvailabilityZone(AWSProperty):
-    """
-    `StandbyAvailabilityZone <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-ec2fleet-standbyavailabilityzone.html>`__
-    """
-
-    props: PropsDictType = {
-        "AvailabilityZone": (str, False),
-        "AvailabilityZoneId": (str, False),
-    }
-
-
-class MultiAvailabilityZoneConfiguration(AWSProperty):
-    """
-    `MultiAvailabilityZoneConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-ec2fleet-multiavailabilityzoneconfiguration.html>`__
-    """
-
-    props: PropsDictType = {
-        "ConfigurationType": (str, False),
-        "StandbyAvailabilityZones": ([StandbyAvailabilityZone], False),
     }
 
 

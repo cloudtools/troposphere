@@ -431,6 +431,8 @@ class EmbeddedDestinationSettings(AWSProperty):
     """
 
     props: PropsDictType = {
+        "CaptionServiceChannel": (integer, False),
+        "EmbeddedMode": (str, False),
         "Position": (EmbeddedCaptionPositionSettings, False),
         "StyleControl": (str, False),
     }
@@ -614,6 +616,17 @@ class GlobalConfiguration(AWSProperty):
     }
 
 
+class MotionGraphicsOverlay(AWSProperty):
+    """
+    `MotionGraphicsOverlay <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-motiongraphicsoverlay.html>`__
+    """
+
+    props: PropsDictType = {
+        "Name": (str, False),
+        "VideoDescriptionNames": ([str], False),
+    }
+
+
 class MotionGraphicsSettings(AWSProperty):
     """
     `MotionGraphicsSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-motiongraphicssettings.html>`__
@@ -631,6 +644,7 @@ class MotionGraphicsConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "MotionGraphicsInsertion": (str, False),
+        "MotionGraphicsOverlays": ([MotionGraphicsOverlay], False),
         "MotionGraphicsSettings": (MotionGraphicsSettings, False),
     }
 
@@ -1139,8 +1153,27 @@ class AbWatermarkingCustomProfile(AWSProperty):
 
     props: PropsDictType = {
         "EmbeddingFrequency": (double, False),
+        "FrequencyMode": (str, False),
+        "InitialOffset": (integer, False),
         "SceneCut": (double, False),
         "TargetPsnr": (double, False),
+    }
+
+
+class AbWatermarkingVmaskProfile(AWSProperty):
+    """
+    `AbWatermarkingVmaskProfile <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html>`__
+    """
+
+    props: PropsDictType = {
+        "EmbeddingFrequency": (double, False),
+        "FrequencyMode": (str, False),
+        "InitialOffset": (integer, False),
+        "Preset": (str, False),
+        "PsnrHf": (double, False),
+        "PsnrLf": (double, False),
+        "SceneCut": (double, False),
+        "Strength": (double, False),
     }
 
 
@@ -1157,6 +1190,7 @@ class CmafIngestMediaPackageV2AbWatermarkerIrdetoSettings(AWSProperty):
         "OperatorId": (integer, False),
         "PolyPeriod": (integer, False),
         "Profile": (str, False),
+        "VmaskProfile": (AbWatermarkingVmaskProfile, False),
         "WatermarkIdLength": (str, False),
     }
 
@@ -1777,6 +1811,14 @@ class H264Settings(AWSProperty):
     }
 
 
+class DolbyVision84Settings(AWSProperty):
+    """
+    `DolbyVision84Settings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-dolbyvision84settings.html>`__
+    """
+
+    props: PropsDictType = {}
+
+
 class H265ColorSpaceSettings(AWSProperty):
     """
     `H265ColorSpaceSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-h265colorspacesettings.html>`__
@@ -1785,6 +1827,7 @@ class H265ColorSpaceSettings(AWSProperty):
     props: PropsDictType = {
         "ColorSpacePassthroughSettings": (EmptyConfigurationSettings, False),
         "DolbyVision81Settings": (EmptyConfigurationSettings, False),
+        "DolbyVision84Settings": (DolbyVision84Settings, False),
         "Hdr10Settings": (Hdr10Settings, False),
         "Hlg2020Settings": (EmptyConfigurationSettings, False),
         "Rec601Settings": (EmptyConfigurationSettings, False),
@@ -2232,6 +2275,17 @@ class TeletextSourceSettings(AWSProperty):
     }
 
 
+class WebvttSourceSettings(AWSProperty):
+    """
+    `WebvttSourceSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-webvttsourcesettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "GroupId": (str, False),
+        "Name": (str, False),
+    }
+
+
 class CaptionSelectorSettings(AWSProperty):
     """
     `CaptionSelectorSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-captionselectorsettings.html>`__
@@ -2246,6 +2300,7 @@ class CaptionSelectorSettings(AWSProperty):
         "Scte27SourceSettings": (Scte27DvbSubSourceSettings, False),
         "SmartSubtitleSourceSettings": (SmartSubtitleSourceSettings, False),
         "TeletextSourceSettings": (TeletextSourceSettings, False),
+        "WebvttSourceSettings": (WebvttSourceSettings, False),
     }
 
 
@@ -2388,6 +2443,18 @@ class InputAttachment(AWSProperty):
 class InputSpecification(AWSProperty):
     """
     `InputSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-inputspecification.html>`__
+    """
+
+    props: PropsDictType = {
+        "Codec": (str, False),
+        "MaximumBitrate": (str, False),
+        "Resolution": (str, False),
+    }
+
+
+class JpegXsInputSpecification(AWSProperty):
+    """
+    `JpegXsInputSpecification <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-jpegxsinputspecification.html>`__
     """
 
     props: PropsDictType = {
@@ -2554,6 +2621,7 @@ class Channel(AWSObject):
         "InferenceSettings": (InferenceSettings, False),
         "InputAttachments": ([InputAttachment], False),
         "InputSpecification": (InputSpecification, False),
+        "JpegXsInputSpecification": (JpegXsInputSpecification, False),
         "LinkedChannelSettings": (LinkedChannelSettings, False),
         "LogLevel": (str, False),
         "Maintenance": (MaintenanceCreateSettings, False),
@@ -2784,6 +2852,8 @@ class MulticastSource(AWSProperty):
     """
 
     props: PropsDictType = {
+        "SecondarySourceIp": (str, False),
+        "SecondaryUrl": (str, False),
         "SourceIp": (str, False),
         "Url": (str, True),
     }

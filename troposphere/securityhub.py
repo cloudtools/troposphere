@@ -643,6 +643,7 @@ class HubV2(AWSObject):
 
     props: PropsDictType = {
         "NetworkScanning": (NetworkScanning, False),
+        "SecurityHubPlan": (str, False),
         "Tags": (dict, False),
     }
 

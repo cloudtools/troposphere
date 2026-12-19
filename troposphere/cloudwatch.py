@@ -997,6 +997,7 @@ class OTelEnrichment(AWSObject):
     resource_type = "AWS::CloudWatch::OTelEnrichment"
 
     props: PropsDictType = {
+        "EnableTagEnrichment": (boolean, False),
         "ExcludeFilters": ([OTelEnrichmentMetricSelector], False),
         "IncludeFilters": ([OTelEnrichmentMetricSelector], False),
     }

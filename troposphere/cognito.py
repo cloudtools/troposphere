@@ -276,6 +276,29 @@ class AccountRecoverySetting(AWSProperty):
     }
 
 
+class AcrLevelConfig(AWSProperty):
+    """
+    `AcrLevelConfig <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrlevelconfig.html>`__
+    """
+
+    props: PropsDictType = {
+        "AcrValue": (str, True),
+    }
+
+
+class AcrConfiguration(AWSProperty):
+    """
+    `AcrConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Level1": (AcrLevelConfig, False),
+        "Level2": (AcrLevelConfig, False),
+        "Level3": (AcrLevelConfig, False),
+        "Level4": (AcrLevelConfig, False),
+    }
+
+
 class InviteMessageTemplate(AWSProperty):
     """
     `InviteMessageTemplate <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-invitemessagetemplate.html>`__
@@ -597,6 +620,7 @@ class UserPool(AWSObject):
 
     props: PropsDictType = {
         "AccountRecoverySetting": (AccountRecoverySetting, False),
+        "AcrConfiguration": (AcrConfiguration, False),
         "AdminCreateUserConfig": (AdminCreateUserConfig, False),
         "AliasAttributes": ([str], False),
         "AutoVerifiedAttributes": ([str], False),
@@ -693,6 +717,7 @@ class UserPoolClient(AWSObject):
         "IdTokenValidity": (integer, False),
         "LogoutURLs": ([str], False),
         "PreventUserExistenceErrors": (str, False),
+        "PublishSecretsInAWSSecretsManager": (boolean, False),
         "ReadAttributes": ([str], False),
         "RefreshTokenRotation": (RefreshTokenRotation, False),
         "RefreshTokenValidity": (integer, False),
@@ -791,6 +816,19 @@ class UserPoolGroup(AWSObject):
     }
 
 
+class AcrMapping(AWSProperty):
+    """
+    `AcrMapping <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolidentityprovider-acrmapping.html>`__
+    """
+
+    props: PropsDictType = {
+        "Level1": (str, False),
+        "Level2": (str, False),
+        "Level3": (str, False),
+        "Level4": (str, False),
+    }
+
+
 class UserPoolIdentityProvider(AWSObject):
     """
     `UserPoolIdentityProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolidentityprovider.html>`__
@@ -799,6 +837,7 @@ class UserPoolIdentityProvider(AWSObject):
     resource_type = "AWS::Cognito::UserPoolIdentityProvider"
 
     props: PropsDictType = {
+        "AcrMapping": (AcrMapping, False),
         "AttributeMapping": (dict, False),
         "IdpIdentifiers": ([str], False),
         "ProviderDetails": (dict, True),

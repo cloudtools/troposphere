@@ -199,6 +199,36 @@ class CustomerManagedFleetConfiguration(AWSProperty):
     }
 
 
+class RegionConfiguration(AWSProperty):
+    """
+    `RegionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-regionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Region": (str, True),
+    }
+
+
+class RegionSelectionConfiguration(AWSProperty):
+    """
+    `RegionSelectionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-regionselectionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Regions": ([RegionConfiguration], True),
+    }
+
+
+class MultiRegionConfiguration(AWSProperty):
+    """
+    `MultiRegionConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-multiregionconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "RegionSelection": (RegionSelectionConfiguration, True),
+    }
+
+
 class PersistentVolumeConfiguration(AWSProperty):
     """
     `PersistentVolumeConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-persistentvolumeconfiguration.html>`__
@@ -318,6 +348,7 @@ class ServiceManagedEc2FleetConfiguration(AWSProperty):
         "AutoScalingConfiguration": (ServiceManagedEc2AutoScalingConfiguration, False),
         "InstanceCapabilities": (ServiceManagedEc2InstanceCapabilities, True),
         "InstanceMarketOptions": (ServiceManagedEc2InstanceMarketOptions, True),
+        "MultiRegionConfiguration": (MultiRegionConfiguration, False),
         "PersistentVolumeConfiguration": (PersistentVolumeConfiguration, False),
         "StorageProfileId": (str, False),
         "VpcConfiguration": (VpcConfiguration, False),
@@ -445,12 +476,35 @@ class Monitor(AWSObject):
     }
 
 
+class RegionalJobAttachmentSetting(AWSProperty):
+    """
+    `RegionalJobAttachmentSetting <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html>`__
+    """
+
+    props: PropsDictType = {
+        "Region": (str, True),
+        "RootPrefix": (str, True),
+        "S3BucketName": (str, True),
+    }
+
+
+class MultiRegionJobAttachmentSettings(AWSProperty):
+    """
+    `MultiRegionJobAttachmentSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-multiregionjobattachmentsettings.html>`__
+    """
+
+    props: PropsDictType = {
+        "Regions": ([RegionalJobAttachmentSetting], True),
+    }
+
+
 class JobAttachmentSettings(AWSProperty):
     """
     `JobAttachmentSettings <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-jobattachmentsettings.html>`__
     """
 
     props: PropsDictType = {
+        "MultiRegionSettings": (MultiRegionJobAttachmentSettings, False),
         "RootPrefix": (str, True),
         "S3BucketName": (str, True),
     }

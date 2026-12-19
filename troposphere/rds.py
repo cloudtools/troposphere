@@ -695,6 +695,7 @@ class Integration(AWSObject):
     props: PropsDictType = {
         "AdditionalEncryptionContext": (dict, False),
         "DataFilter": (str, False),
+        "DataRules": (str, False),
         "Description": (str, False),
         "IntegrationName": (str, False),
         "KMSKeyId": (str, False),
@@ -780,6 +781,19 @@ class DeploymentTask(AWSProperty):
     props: PropsDictType = {
         "TaskName": (str, False),
         "TaskStatus": (str, False),
+    }
+
+
+class IntegrationStatistics(AWSProperty):
+    """
+    `IntegrationStatistics <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-integration-integrationstatistics.html>`__
+    """
+
+    props: PropsDictType = {
+        "ReplicationLagMilliseconds": (integer, False),
+        "TablesDropped": (integer, False),
+        "TablesErrored": (integer, False),
+        "TablesReplicating": (integer, False),
     }
 
 

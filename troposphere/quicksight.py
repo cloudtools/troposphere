@@ -9950,6 +9950,17 @@ class DataSource(AWSObject):
     }
 
 
+class FlowTag(AWSProperty):
+    """
+    `FlowTag <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-flow-flowtag.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, True),
+        "Value": (str, True),
+    }
+
+
 class Permission(AWSProperty):
     """
     `Permission <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-flow-permission.html>`__
@@ -9974,6 +9985,7 @@ class Flow(AWSObject):
         "FlowDefinition": (dict, True),
         "Name": (str, True),
         "Permissions": ([Permission], False),
+        "Tags": ([FlowTag], False),
     }
 
 

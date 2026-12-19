@@ -7,7 +7,7 @@
 
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
-from .validators import boolean
+from .validators import boolean, integer
 
 
 class MetricGroup(AWSProperty):
@@ -31,6 +31,49 @@ class MultiRegionProperties(AWSProperty):
     }
 
 
+class Timespec(AWSProperty):
+    """
+    `Timespec <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-timespec.html>`__
+    """
+
+    props: PropsDictType = {
+        "Nanoseconds": (integer, False),
+        "Seconds": (integer, True),
+    }
+
+
+class PointInTimeTarget(AWSProperty):
+    """
+    `PointInTimeTarget <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-pointintimetarget.html>`__
+    """
+
+    props: PropsDictType = {
+        "Timespec": (Timespec, False),
+        "Timestamp": (str, False),
+    }
+
+
+class PointInTimeSource(AWSProperty):
+    """
+    `PointInTimeSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-pointintimesource.html>`__
+    """
+
+    props: PropsDictType = {
+        "SourceClusterIdentifier": (str, True),
+        "Target": (PointInTimeTarget, True),
+    }
+
+
+class Source(AWSProperty):
+    """
+    `Source <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-source.html>`__
+    """
+
+    props: PropsDictType = {
+        "PointInTime": (PointInTimeSource, True),
+    }
+
+
 class Cluster(AWSObject):
     """
     `Cluster <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dsql-cluster.html>`__
@@ -44,7 +87,46 @@ class Cluster(AWSObject):
         "MetricGroups": ([MetricGroup], False),
         "MultiRegionProperties": (MultiRegionProperties, False),
         "PolicyDocument": (str, False),
+        "RecoveryPeriodInDays": (integer, False),
+        "Source": (Source, False),
         "Tags": (Tags, False),
+    }
+
+
+class KinesisTargetDefinition(AWSProperty):
+    """
+    `KinesisTargetDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-stream-kinesistargetdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "RoleArn": (str, True),
+        "StreamArn": (str, True),
+    }
+
+
+class TargetDefinition(AWSProperty):
+    """
+    `TargetDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-stream-targetdefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "Kinesis": (KinesisTargetDefinition, True),
+    }
+
+
+class Stream(AWSObject):
+    """
+    `Stream <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dsql-stream.html>`__
+    """
+
+    resource_type = "AWS::DSQL::Stream"
+
+    props: PropsDictType = {
+        "ClusterIdentifier": (str, True),
+        "Format": (str, True),
+        "Ordering": (str, True),
+        "Tags": (Tags, False),
+        "TargetDefinition": (TargetDefinition, True),
     }
 
 

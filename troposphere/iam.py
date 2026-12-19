@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -107,6 +107,30 @@ class ManagedPolicy(AWSObject):
     }
 
 
+class ContextProviderKeyDefinition(AWSProperty):
+    """
+    `ContextProviderKeyDefinition <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-samlprovider-contextproviderkeydefinition.html>`__
+    """
+
+    props: PropsDictType = {
+        "SourceKey": (str, True),
+        "TargetKey": (str, False),
+    }
+
+
+class ContextProvider(AWSProperty):
+    """
+    `ContextProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-samlprovider-contextprovider.html>`__
+    """
+
+    props: PropsDictType = {
+        "KeyDefinitionList": ([ContextProviderKeyDefinition], False),
+        "SubjectSourceKey": (str, True),
+        "SubjectTypeSourceKey": (str, False),
+        "SubjectTypeValue": (str, False),
+    }
+
+
 class OIDCProvider(AWSObject):
     """
     `OIDCProvider <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-oidcprovider.html>`__
@@ -116,6 +140,8 @@ class OIDCProvider(AWSObject):
 
     props: PropsDictType = {
         "ClientIdList": ([str], False),
+        "ContextProvider": (ContextProvider, False),
+        "IdentityCenterInstanceArn": (str, False),
         "Tags": (Tags, False),
         "ThumbprintList": ([str], False),
         "Url": (str, False),
@@ -193,6 +219,8 @@ class SAMLProvider(AWSObject):
     props: PropsDictType = {
         "AddPrivateKey": (str, False),
         "AssertionEncryptionMode": (str, False),
+        "ContextProvider": (ContextProvider, False),
+        "IdentityCenterInstanceArn": (str, False),
         "Name": (str, False),
         "PrivateKeyList": ([SAMLPrivateKey], False),
         "RemovePrivateKey": (str, False),
@@ -238,6 +266,7 @@ class LoginProfile(AWSProperty):
     """
 
     props: PropsDictType = {
+        "MaxSigninSessionDuration": (integer, False),
         "Password": (str, True),
         "PasswordResetRequired": (boolean, False),
     }

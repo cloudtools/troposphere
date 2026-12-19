@@ -728,6 +728,20 @@ class Function(AWSObject):
     }
 
 
+class Layer(AWSObject):
+    """
+    `Layer <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-layer.html>`__
+    """
+
+    resource_type = "AWS::Lambda::Layer"
+
+    props: PropsDictType = {
+        "Description": (str, False),
+        "LayerName": (str, False),
+        "Tags": (Tags, False),
+    }
+
+
 class Content(AWSProperty):
     """
     `Content <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-layerversion-content.html>`__

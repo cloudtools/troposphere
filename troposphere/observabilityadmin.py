@@ -10,6 +10,197 @@ from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean, double, integer
 
 
+class AzureConnectorConfiguration(AWSProperty):
+    """
+    `AzureConnectorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azureconnectorconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "ClientIdentifier": (str, True),
+        "TenantIdentifier": (str, True),
+    }
+
+
+class ConnectorConfiguration(AWSProperty):
+    """
+    `ConnectorConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-connectorconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "Azure": (AzureConnectorConfiguration, True),
+    }
+
+
+class AzureEventHubConfiguration(AWSProperty):
+    """
+    `AzureEventHubConfiguration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azureeventhubconfiguration.html>`__
+    """
+
+    props: PropsDictType = {
+        "PartitionCount": (integer, True),
+        "Tier": (str, True),
+    }
+
+
+class AwsManaged(AWSProperty):
+    """
+    `AwsManaged <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-awsmanaged.html>`__
+    """
+
+    props: PropsDictType = {
+        "RetentionDays": (integer, True),
+    }
+
+
+class AzureFlowLogStorageAccountScope(AWSProperty):
+    """
+    `AzureFlowLogStorageAccountScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azureflowlogstorageaccountscope.html>`__
+    """
+
+    props: PropsDictType = {
+        "Region": (str, True),
+        "StorageAccountIds": ([str], True),
+    }
+
+
+class CustomerManaged(AWSProperty):
+    """
+    `CustomerManaged <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-customermanaged.html>`__
+    """
+
+    props: PropsDictType = {
+        "StorageAccounts": ([AzureFlowLogStorageAccountScope], True),
+    }
+
+
+class AzureFlowLogsInfrastructure(AWSProperty):
+    """
+    `AzureFlowLogsInfrastructure <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azureflowlogsinfrastructure.html>`__
+    """
+
+    props: PropsDictType = {
+        "AwsManaged": (AwsManaged, False),
+        "CustomerManaged": (CustomerManaged, False),
+    }
+
+
+class AzureInfrastructure(AWSProperty):
+    """
+    `AzureInfrastructure <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azureinfrastructure.html>`__
+    """
+
+    props: PropsDictType = {
+        "EventHubs": ([AzureEventHubConfiguration], False),
+        "FlowLogs": (AzureFlowLogsInfrastructure, False),
+        "SubscriptionId": (str, False),
+    }
+
+
+class TelemetryManifestInfrastructure(AWSProperty):
+    """
+    `TelemetryManifestInfrastructure <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-telemetrymanifestinfrastructure.html>`__
+    """
+
+    props: PropsDictType = {
+        "Azure": (AzureInfrastructure, True),
+    }
+
+
+class AzureResourceIdScope(AWSProperty):
+    """
+    `AzureResourceIdScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azureresourceidscope.html>`__
+    """
+
+    props: PropsDictType = {
+        "Region": (str, True),
+        "ResourceIds": ([str], True),
+    }
+
+
+class AzureSubscriptionScope(AWSProperty):
+    """
+    `AzureSubscriptionScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azuresubscriptionscope.html>`__
+    """
+
+    props: PropsDictType = {
+        "All": (dict, False),
+        "Ids": ([str], False),
+    }
+
+
+class TagFilter(AWSProperty):
+    """
+    `TagFilter <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-tagfilter.html>`__
+    """
+
+    props: PropsDictType = {
+        "Key": (str, True),
+        "Values": ([str], True),
+    }
+
+
+class AzureScope(AWSProperty):
+    """
+    `AzureScope <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azurescope.html>`__
+    """
+
+    props: PropsDictType = {
+        "Regions": ([str], False),
+        "ResourceTypes": ([str], False),
+        "Resources": ([AzureResourceIdScope], False),
+        "Subscriptions": (AzureSubscriptionScope, False),
+        "TagFilters": ([TagFilter], False),
+    }
+
+
+class AzureScopeItem(AWSProperty):
+    """
+    `AzureScopeItem <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-azurescopeitem.html>`__
+    """
+
+    props: PropsDictType = {
+        "Scope": (AzureScope, True),
+        "TelemetryTypes": ([str], True),
+    }
+
+
+class TelemetryManifestSource(AWSProperty):
+    """
+    `TelemetryManifestSource <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-telemetrymanifestsource.html>`__
+    """
+
+    props: PropsDictType = {
+        "Azure": ([AzureScopeItem], True),
+    }
+
+
+class TelemetryManifest(AWSProperty):
+    """
+    `TelemetryManifest <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-connector-telemetrymanifest.html>`__
+    """
+
+    props: PropsDictType = {
+        "Infrastructure": (TelemetryManifestInfrastructure, False),
+        "Source": (TelemetryManifestSource, True),
+    }
+
+
+class Connector(AWSObject):
+    """
+    `Connector <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-observabilityadmin-connector.html>`__
+    """
+
+    resource_type = "AWS::ObservabilityAdmin::Connector"
+
+    props: PropsDictType = {
+        "ConnectorConfiguration": (ConnectorConfiguration, True),
+        "Name": (str, True),
+        "RoleArn": (str, True),
+        "Tags": (Tags, False),
+        "TelemetryManifest": (TelemetryManifest, False),
+    }
+
+
 class DatasetIntegration(AWSObject):
     """
     `DatasetIntegration <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-observabilityadmin-datasetintegration.html>`__
@@ -75,6 +266,7 @@ class DestinationLogsConfiguration(AWSProperty):
 
     props: PropsDictType = {
         "BackupConfiguration": (LogsBackupConfiguration, False),
+        "LogGroupDeletionProtection": (str, False),
         "LogGroupNameConfiguration": (LogGroupNameConfiguration, False),
         "LogsEncryptionConfiguration": (LogsEncryptionConfiguration, False),
         "TagPropagationConfiguration": (TagPropagationConfiguration, False),

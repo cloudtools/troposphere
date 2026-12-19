@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Mark Peek <mark@peek.org>
+# Copyright (c) 2012-2026, Mark Peek <mark@peek.org>
 # All rights reserved.
 #
 # See LICENSE file for full license.
@@ -302,6 +302,16 @@ class RevocationConfiguration(AWSProperty):
     }
 
 
+class ServiceAffiliation(AWSProperty):
+    """
+    `ServiceAffiliation <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-acmpca-certificateauthority-serviceaffiliation.html>`__
+    """
+
+    props: PropsDictType = {
+        "ServiceAffiliationCode": (str, True),
+    }
+
+
 class CertificateAuthority(AWSObject):
     """
     `CertificateAuthority <http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-acmpca-certificateauthority.html>`__
@@ -314,6 +324,7 @@ class CertificateAuthority(AWSObject):
         "KeyAlgorithm": (validate_key_algorithm, True),
         "KeyStorageSecurityStandard": (str, False),
         "RevocationConfiguration": (RevocationConfiguration, False),
+        "ServiceAffiliation": (ServiceAffiliation, False),
         "SigningAlgorithm": (validate_signing_algorithm, True),
         "Subject": (Subject, True),
         "Tags": (Tags, False),
