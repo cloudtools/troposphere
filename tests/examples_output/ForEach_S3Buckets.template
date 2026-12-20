@@ -1,0 +1,81 @@
+{
+ "AWSTemplateFormatVersion": "2010-09-09",
+ "Outputs": {
+  "Fn::ForEach::BucketOutputs": [
+   "Identifier",
+   [
+    "A",
+    "B",
+    "C"
+   ],
+   {
+    "Fn::ForEach::GetAttLoop": [
+     "Property",
+     [
+      "Arn",
+      "DomainName",
+      "WebsiteURL"
+     ],
+     {
+      "S3Bucket${Identifier}${Property}": {
+       "Value": {
+        "Fn::GetAtt": [
+         {
+          "Fn::Sub": "S3Bucket${Identifier}"
+         },
+         {
+          "Ref": "Property"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "Resources": {
+  "Fn::ForEach::Buckets": [
+   "Identifier",
+   [
+    "A",
+    "B",
+    "C"
+   ],
+   {
+    "S3Bucket${Identifier}": {
+     "DeletionPolicy": "Retain",
+     "Properties": {
+      "AccessControl": "PublicRead",
+      "MetricsConfigurations": [
+       {
+        "Id": {
+         "Fn::Sub": "EntireBucket${Identifier}"
+        }
+       }
+      ],
+      "WebsiteConfiguration": {
+       "ErrorDocument": "error.html",
+       "IndexDocument": "index.html",
+       "RoutingRules": [
+        {
+         "RedirectRule": {
+          "HostName": "ec2-11-22-333-44.compute-1.amazonaws.com",
+          "ReplaceKeyPrefixWith": "report-404/"
+         },
+         "RoutingRuleCondition": {
+          "HttpErrorCodeReturnedEquals": "404",
+          "KeyPrefixEquals": "out1/"
+         }
+        }
+       ]
+      }
+     },
+     "Type": "AWS::S3::Bucket",
+     "UpdateReplacePolicy": "Retain"
+    }
+   }
+  ]
+ },
+ "Transform": "AWS::LanguageExtensions"
+}

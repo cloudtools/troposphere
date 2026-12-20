@@ -1,0 +1,73 @@
+{
+ "AWSTemplateFormatVersion": "2010-09-09",
+ "Mappings": {
+  "Instances": {
+   "ImageId": {
+    "A": "ami-id1"
+   },
+   "InstanceType": {
+    "B": "m5.4xlarge",
+    "C": "c5.2xlarge"
+   }
+  }
+ },
+ "Outputs": {
+  "SecondInstanceId": {
+   "Description": "Instance Id for InstanceB",
+   "Value": {
+    "Ref": "InstanceB"
+   }
+  },
+  "SecondPrivateIp": {
+   "Description": "Private IP for InstanceB",
+   "Value": {
+    "Fn::GetAtt": [
+     "InstanceB",
+     "PrivateIp"
+    ]
+   }
+  }
+ },
+ "Resources": {
+  "Fn::ForEach::Instances": [
+   "Identifier",
+   [
+    "A",
+    "B",
+    "C"
+   ],
+   {
+    "Instance${Identifier}": {
+     "Properties": {
+      "ImageId": {
+       "Fn::FindInMap": [
+        "Instances",
+        "ImageId",
+        {
+         "Ref": "Identifier"
+        },
+        {
+         "DefaultValue": "ami-id-default"
+        }
+       ]
+      },
+      "InstanceType": {
+       "Fn::FindInMap": [
+        "Instances",
+        "InstanceType",
+        {
+         "Ref": "Identifier"
+        },
+        {
+         "DefaultValue": "m5.xlarge"
+        }
+       ]
+      }
+     },
+     "Type": "AWS::EC2::Instance"
+    }
+   }
+  ]
+ },
+ "Transform": "AWS::LanguageExtensions"
+}
