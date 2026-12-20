@@ -38,6 +38,7 @@
 - [AWS::BCM](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_BCM.html)
 - [AWS::BCMDataExports](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_BCMDataExports.html)
 - [AWS::Backup](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_Backup.html)
+- [AWS::BackupExternal](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_BackupExternal.html)
 - [AWS::BackupGateway](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_BackupGateway.html)
 - [AWS::BackupSearch](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_BackupSearch.html)
 - [AWS::Batch](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_Batch.html)
