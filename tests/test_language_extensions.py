@@ -1,7 +1,8 @@
 import unittest
 
-from troposphere import AWSHelperFn, Parameter, Template
+from troposphere import GetAtt, Length, Parameter, Template, ToJsonString
 from troposphere.sqs import Queue
+from troposphere.ssm import Parameter as SSMParameter
 from troposphere.template_generator import TemplateGenerator
 
 
@@ -21,10 +22,6 @@ class TestServerless(unittest.TestCase):
         )
 
     def test_length_function(self):
-        class Length(AWSHelperFn):
-            def __init__(self, data: object) -> None:
-                self.data = {"Fn::Length": data}
-
         t = Template()
         t.set_version("2010-09-09")
         t.set_transform("AWS::LanguageExtensions")
@@ -111,3 +108,37 @@ class TestToJsonString(unittest.TestCase):
                     },
                 }
                 self.assertEqual(TemplateGenerator(source).to_dict(), source)
+
+    def test_to_json_string(self):
+        t = Template()
+        t.set_transform("AWS::LanguageExtensions")
+        t.add_resource(
+            SSMParameter(
+                "Endpoints",
+                Type="String",
+                Value=ToJsonString(GetAtt("Broker", "OpenWireEndpoints")),
+            )
+        )
+        self.assertEqual(
+            t.to_dict()["Resources"]["Endpoints"]["Properties"]["Value"],
+            {"Fn::ToJsonString": {"Fn::GetAtt": ["Broker", "OpenWireEndpoints"]}},
+        )
+
+
+class TestLength(unittest.TestCase):
+    def test_import_operand_is_a_single_argument(self):
+        for operand in ({"Ref": "Names"}, [], ["one"], ["one", {"Ref": "AWS::Region"}]):
+            with self.subTest(operand=operand):
+                source = {
+                    "Transform": "AWS::LanguageExtensions",
+                    "Parameters": {"Names": {"Type": "CommaDelimitedList"}},
+                    "Resources": {
+                        "Queue": {
+                            "Type": "AWS::SQS::Queue",
+                            "Properties": {"DelaySeconds": {"Fn::Length": operand}},
+                        }
+                    },
+                }
+                generated = TemplateGenerator(source)
+                self.assertIsInstance(generated.resources["Queue"].DelaySeconds, Length)
+                self.assertEqual(generated.to_dict(), source)

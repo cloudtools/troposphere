@@ -637,6 +637,13 @@ class ToJsonString(AWSHelperFn):
         self.data = {"Fn::ToJsonString": data}
 
 
+class Length(AWSHelperFn):
+    """Count the elements of an array with the AWS::LanguageExtensions transform."""
+
+    def __init__(self, data: object) -> None:
+        self.data = {"Fn::Length": data}
+
+
 class Name(AWSHelperFn):
     def __init__(self, data: object) -> None:
         self.data = self.getdata(data)
