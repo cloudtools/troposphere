@@ -88,6 +88,31 @@ class TestTemplateGenerator(unittest.TestCase):
         generated = TemplateGenerator(template)
         self.assertEqual(generated.to_dict(), template)
 
+    def test_find_in_map_default_value(self):
+        for default in ("fallback", {"Ref": "AWS::Region"}):
+            with self.subTest(default=default):
+                template = {
+                    "Mappings": {"Sizes": {"prod": {"Queue": "large"}}},
+                    "Resources": {
+                        "Queue": {
+                            "Type": "AWS::SQS::Queue",
+                            "Properties": {
+                                "QueueName": {
+                                    "Fn::FindInMap": [
+                                        "Sizes",
+                                        "dev",
+                                        "Queue",
+                                        {"DefaultValue": default},
+                                    ]
+                                }
+                            },
+                        }
+                    },
+                }
+                generated = TemplateGenerator(template)
+                self.assertIsInstance(generated.resources["Queue"].QueueName, FindInMap)
+                self.assertEqual(generated.to_dict(), template)
+
     def test_update_replace_policy(self):
         resources = {
             "Archive": {

@@ -26,6 +26,7 @@ from troposphere import Parameter  # AWSDeclarations
 from troposphere import (
     AWSHelperFn,
     Export,
+    FindInMap,
     Output,
     Ref,
     Tags,
@@ -244,6 +245,17 @@ class TemplateGenerator(Template):
                 # An array is the value to serialize, not a list of arguments.
                 if issubclass(cls, ToJsonString):
                     return cls(self._convert_definition(args))
+
+                # FindInMap's optional fourth element is {"DefaultValue": x},
+                # but the constructor takes x and wraps it itself.
+                if (
+                    issubclass(cls, FindInMap)
+                    and isinstance(args, Sequence)
+                    and len(args) == 4
+                    and isinstance(args[3], Mapping)
+                    and list(args[3]) == ["DefaultValue"]
+                ):
+                    args = [*args[:3], args[3]["DefaultValue"]]
 
                 if isinstance(args, Sequence) and not isinstance(args, str):
                     return cls(*self._convert_definition(args))
