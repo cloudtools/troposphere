@@ -1,3 +1,5 @@
+import copy
+import os
 import pickle
 import unittest
 
@@ -26,6 +28,17 @@ from troposphere.ec2 import Instance, NetworkInterface, Route, SecurityGroupRule
 from troposphere.elasticloadbalancing import HealthCheck
 from troposphere.s3 import Bucket, PublicRead
 from troposphere.validators import positive_integer
+
+# Every attribute that ``BaseAWSObject.__setattr__`` stores in ``resource``.
+RESOURCE_ATTRIBUTES = (
+    "Condition",
+    "CreationPolicy",
+    "DeletionPolicy",
+    "DependsOn",
+    "Metadata",
+    "UpdatePolicy",
+    "UpdateReplacePolicy",
+)
 
 
 class TypeComparator:
@@ -196,6 +209,116 @@ class TestBasic(unittest.TestCase):
         p = pickle.dumps(b)
         b2 = pickle.loads(p)
         self.assertEqual(b2.BucketName, b.BucketName)
+
+    def test_none_attribute_is_omitted(self):
+        # ``None`` must mean "no value" for every resource-level attribute
+        # instead of emitting ``null``, which CloudFormation rejects.
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: None})
+            self.assertNotIn(name, bucket.resource)
+            self.assertNotIn(name, bucket.to_dict())
+
+        output = Output("Out1", Value=Ref("SomeResource"), Condition=None)
+        self.assertNotIn("Condition", output.to_dict())
+
+    def test_none_attribute_clears_previous_value(self):
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: "SomeValue"})
+            self.assertEqual("SomeValue", bucket.resource[name])
+
+            setattr(bucket, name, None)
+            self.assertNotIn(name, bucket.resource)
+            self.assertNotIn(name, bucket.to_dict())
+
+    def test_none_attribute_reads_back_as_none(self):
+        # Assigning ``None`` must not turn the attribute into a missing one:
+        # ``if obj.Condition:`` has to keep working.
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: None})
+            self.assertIn(name, bucket.attributes)
+            self.assertIsNone(getattr(bucket, name))
+            self.assertTrue(hasattr(bucket, name))
+
+            cleared = Bucket("B2", **{name: "SomeValue"})
+            setattr(cleared, name, None)
+            self.assertIsNone(getattr(cleared, name))
+            self.assertTrue(hasattr(cleared, name))
+
+        output = Output("Out1", Value=Ref("SomeResource"), Condition=None)
+        self.assertIsNone(output.Condition)
+        self.assertTrue(hasattr(output, "Condition"))
+
+    def test_unset_attribute_still_raises_attribute_error(self):
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1")
+            self.assertFalse(hasattr(bucket, name))
+            with self.assertRaises(AttributeError):
+                getattr(bucket, name)
+
+    def test_attribute_can_be_set_again_after_none(self):
+        for name in RESOURCE_ATTRIBUTES:
+            bucket = Bucket("B1", **{name: None})
+            setattr(bucket, name, "OtherValue")
+            self.assertEqual("OtherValue", bucket.resource[name])
+            self.assertEqual("OtherValue", getattr(bucket, name))
+
+    def test_none_attribute_survives_pickle_and_deepcopy(self):
+        bucket = Bucket("B1", DependsOn="B2", Metadata={"Key": "Value"})
+        bucket.Condition = None
+
+        for clone in (pickle.loads(pickle.dumps(bucket)), copy.deepcopy(bucket)):
+            self.assertIsNone(clone.Condition)
+            self.assertTrue(hasattr(clone, "Condition"))
+            self.assertNotIn("Condition", clone.to_dict())
+            self.assertEqual("B2", clone.DependsOn)
+            self.assertEqual({"Key": "Value"}, clone.Metadata)
+
+    def test_falsy_attribute_values_are_kept(self):
+        # Only ``None`` means "no value". Every other falsy value is a real
+        # value and must survive in ``resource`` and in the rendered output;
+        # a truthiness check would silently drop it.
+        falsy_values = (False, 0, 0.0, "", [], {})
+        for value in falsy_values:
+            for name in RESOURCE_ATTRIBUTES:
+                bucket = Bucket("B1", **{name: value})
+                self.assertEqual(value, bucket.resource[name])
+                self.assertIs(type(value), type(bucket.resource[name]))
+                self.assertEqual(value, bucket.to_dict()[name])
+
+            output = Output("Out1", Value=Ref("SomeResource"), Condition=value)
+            self.assertEqual(value, output.to_dict()["Condition"])
+
+    def test_legacy_pickle_without_cleared_marker(self):
+        # ``_cleared_attributes`` only exists since this patch. An object
+        # pickled by an older troposphere has no such entry in ``__dict__``,
+        # and the first assignment must still work by creating the set.
+        # Fixture generated with the base commit of this PR (3d5a3b96):
+        #   Bucket("LegacyBucket", BucketName="legacy-bucket",
+        #          DependsOn="OtherBucket")
+        #   pickle.dump(bucket, handle, protocol=4)
+        fixture = os.path.join(
+            os.path.dirname(__file__),
+            "fixtures",
+            "none_attribute_legacy_3d5a3b96.pkl",
+        )
+        with open(fixture, "rb") as handle:
+            bucket = pickle.load(handle)
+
+        self.assertNotIn("_cleared_attributes", bucket.__dict__)
+        self.assertEqual("OtherBucket", bucket.DependsOn)
+
+        bucket.Condition = None
+        self.assertIsNone(bucket.Condition)
+        self.assertTrue(hasattr(bucket, "Condition"))
+        self.assertNotIn("Condition", bucket.to_dict())
+
+        bucket.DependsOn = None
+        self.assertIsNone(bucket.DependsOn)
+        self.assertNotIn("DependsOn", bucket.to_dict())
+
+        bucket.Condition = "SomeCondition"
+        self.assertEqual("SomeCondition", bucket.Condition)
+        self.assertEqual("SomeCondition", bucket.to_dict()["Condition"])
 
 
 class TestValidators(unittest.TestCase):

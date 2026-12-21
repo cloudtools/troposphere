@@ -146,6 +146,7 @@ __BaseAWSObjectTypeVar = TypeVar("__BaseAWSObjectTypeVar", bound="BaseAWSObject"
 
 class BaseAWSObject:
     attributes: List[str]
+    _cleared_attributes: Set[str]
     dictname: Optional[str]
     do_validation: bool
     properties: Dict[str, Any]
@@ -166,6 +167,9 @@ class BaseAWSObject:
         self.title = title
         self.template = template
         self.do_validation = validation
+        # Track attributes explicitly assigned ``None`` so they can still be
+        # read back as ``None`` even though they are absent from ``resource``.
+        self._cleared_attributes = set()
         # Cache the keys for validity checks
         self.propnames = set(self.props.keys())
         self.attributes = [
@@ -222,7 +226,13 @@ class BaseAWSObject:
             raise AttributeError(name)
         try:
             if name in self.attributes:
-                return self.resource[name]
+                if name in self.resource:
+                    return self.resource[name]
+                # An attribute explicitly set to ``None`` stays known: read
+                # it back as ``None`` instead of raising AttributeError.
+                if name in self.__dict__.get("_cleared_attributes", ()):
+                    return None
+                raise KeyError(name)
             else:
                 return self.properties.__getitem__(name)
         except KeyError:
@@ -240,10 +250,20 @@ class BaseAWSObject:
         ):
             return dict.__setattr__(self, name, value)  # type: ignore
         elif name in self.attributes:
-            if name == "DependsOn":
-                self.resource[name] = depends_on_helper(value)
+            # ``None`` means "no value": CloudFormation rejects a ``null``
+            # attribute, so the key is left out entirely. Remember the
+            # explicit ``None`` so reading the attribute back still returns
+            # ``None``; a later non-``None`` assignment clears that marker.
+            cleared: Set[str] = self.__dict__.setdefault("_cleared_attributes", set())
+            if value is None:
+                self.resource.pop(name, None)
+                cleared.add(name)
             else:
-                self.resource[name] = value
+                cleared.discard(name)
+                if name == "DependsOn":
+                    self.resource[name] = depends_on_helper(value)
+                else:
+                    self.resource[name] = value
             return None
         elif name in self.propnames:
             # Check the type of the object and compare against what we were
