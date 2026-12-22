@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from troposphere import (
@@ -230,6 +231,19 @@ class TestRules(unittest.TestCase):
 
         rendered = t.to_dict()
         self.assertEqual(rendered["Rules"]["ValidateEqual"], rule)
+
+
+class TestToJsonCompact(unittest.TestCase):
+    def test_indent_none_gives_a_single_line(self):
+        t = Template()
+        t.add_resource(Bucket("S3Bucket"))
+        compact = t.to_json(indent=None, separators=(",", ":"))
+        self.assertNotIn("\n", compact)
+        self.assertEqual(json.loads(compact), t.to_dict())
+        self.assertEqual(
+            json.loads(Bucket("S3Bucket").to_json(indent=None)),
+            Bucket("S3Bucket").to_dict(),
+        )
 
 
 if __name__ == "__main__":
