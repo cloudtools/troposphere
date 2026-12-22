@@ -304,7 +304,7 @@ class ResourceSpec:
                     if value.item_type in service.properties:
                         del service.properties[value.item_type]
                     value.type = None
-                    value.primitive_item_type == "Json"
+                    value.primitive_item_type = "Json"
                 elif value.type == "List" and value.item_type in SUPPORTED_TAG_NAMES:
                     value.type = "Tags"
                     # Check we haven't deleted this already
