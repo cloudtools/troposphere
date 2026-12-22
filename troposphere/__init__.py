@@ -378,6 +378,10 @@ class BaseAWSObject:
                 )
             prop_type = prop_attrs[0]
             value = kwargs[prop_name]
+            # As in __setattr__, leave the value of a helper function to Amazon
+            if isinstance(value, AWSHelperFn):
+                props[prop_name] = value
+                continue
             is_aws_object = is_aws_object_subclass(prop_type)
             if is_aws_object:
                 if not isinstance(value, collections.abc.Mapping):
@@ -393,7 +397,9 @@ class BaseAWSObject:
                 new_value: List[Any] = []
                 for v in cast(List[Any], value):
                     new_v = v
-                    if is_aws_object_subclass(prop_type[0]):
+                    if is_aws_object_subclass(prop_type[0]) and not isinstance(
+                        v, AWSHelperFn
+                    ):
                         if not isinstance(v, collections.abc.Mapping):
                             raise ValueError(
                                 "Property definition for %s must be "

@@ -1,6 +1,6 @@
 import unittest
 
-from troposphere import Ref, Tags, Template, ecs, iam
+from troposphere import If, Ref, Tags, Template, ecs, iam
 
 
 class TestDict(unittest.TestCase):
@@ -54,6 +54,54 @@ class TestDict(unittest.TestCase):
         self.d["Environment"][0]["Value"] = Ref("RegistryStorage")
         cd = ecs.ContainerDefinition.from_dict("mycontainer", self.d)
         self.assertEqual(cd.Environment[0].Value.data, {"Ref": "RegistryStorage"})
+
+    def test_list_property_helper_fn(self):
+        self.d["Links"] = Ref("Links")
+        self.d["Environment"] = Ref("Environment")
+        cd = ecs.ContainerDefinition.from_dict("mycontainer", self.d)
+        self.assertEqual(cd.to_dict()["Links"], {"Ref": "Links"})
+        self.assertEqual(cd.to_dict()["Environment"], {"Ref": "Environment"})
+
+    def test_list_item_helper_fn(self):
+        variable = ecs.Environment(Name="REGISTRY_STORAGE", Value="s3")
+        self.d["Environment"][0] = If("UseS3", variable, Ref("AWS::NoValue"))
+        cd = ecs.ContainerDefinition.from_dict("mycontainer", self.d)
+        self.assertEqual(
+            cd.to_dict()["Environment"],
+            [
+                {
+                    "Fn::If": [
+                        "UseS3",
+                        {"Name": "REGISTRY_STORAGE", "Value": "s3"},
+                        {"Ref": "AWS::NoValue"},
+                    ]
+                },
+                {"Name": "REGISTRY_STORAGE_S3_REGION", "Value": "eu-west-1"},
+            ],
+        )
+
+    def test_object_property_helper_fn(self):
+        self.d["HealthCheck"] = If(
+            "UseHealthCheck",
+            ecs.HealthCheck(Command=["CMD", "true"]),
+            Ref("AWS::NoValue"),
+        )
+        cd = ecs.ContainerDefinition.from_dict("mycontainer", self.d)
+        self.assertEqual(
+            cd.to_dict()["HealthCheck"],
+            {
+                "Fn::If": [
+                    "UseHealthCheck",
+                    {"Command": ["CMD", "true"]},
+                    {"Ref": "AWS::NoValue"},
+                ]
+            },
+        )
+
+    def test_list_property_without_list(self):
+        self.d["Links"] = "containerA"
+        with self.assertRaises(TypeError):
+            ecs.ContainerDefinition.from_dict("mycontainer", self.d)
 
     def test_invalid_subproperty_definition(self):
         self.d["Environment"][0] = "BadValue"
