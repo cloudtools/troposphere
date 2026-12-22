@@ -24,6 +24,7 @@ from troposphere import AWSObject  # covers resources
 from troposphere import GenericHelperFn  # covers ref, fn::, etc
 from troposphere import Parameter  # AWSDeclarations
 from troposphere import (
+    FOREACH_PREFIX,
     AWSHelperFn,
     Export,
     FindInMap,
@@ -76,12 +77,40 @@ class TemplateGenerator(Template):
             self.add_rule(k, self._convert_definition(v))
         for k, v in cf_template.get("Mappings", {}).items():
             self.add_mapping(k, self._convert_definition(v))
-        for k, v in cf_template.get("Conditions", {}).items():
-            self.add_condition(k, self._convert_definition(v))
-        for k, v in cf_template.get("Resources", {}).items():
-            self.add_resource(self._convert_resource(k, v))
-        for k, v in cf_template.get("Outputs", {}).items():
-            self.add_output(self._create_instance(Output, v, k))
+        # How to convert and add an entry in each section Fn::ForEach can repeat
+        adders = {
+            "Conditions": self._add_condition,
+            "Resources": self._add_resource,
+            "Outputs": self._add_output,
+        }
+        for section, add in adders.items():
+            for k, v in cf_template.get(section, {}).items():
+                self._add_entry(self, add, k, v)
+
+    def _add_condition(self, parent, name, definition):
+        parent.add_condition(name, self._convert_definition(definition))
+
+    def _add_resource(self, parent, name, definition):
+        parent.add_resource(self._convert_resource(name, definition))
+
+    def _add_output(self, parent, name, definition):
+        parent.add_output(self._create_instance(Output, definition, name))
+
+    def _add_entry(self, parent, add, key, value):
+        """
+        Adds a Conditions, Resources or Outputs entry to parent, which is this
+        template or an Fn::ForEach loop. A loop's fragment is added to the loop
+        the same way, recursing for nested loops.
+        """
+        if not key.startswith(FOREACH_PREFIX):
+            add(parent, key, value)
+            return
+        identifier, collection, fragment = value
+        loop = parent.foreach(
+            key[len(FOREACH_PREFIX) :], identifier, self._convert_definition(collection)
+        )
+        for k, v in fragment.items():
+            self._add_entry(loop, add, k, v)
 
     @property
     def inspect_members(self):

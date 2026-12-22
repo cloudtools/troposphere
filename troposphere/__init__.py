@@ -67,6 +67,10 @@ PARAMETER_TITLE_MAX: Final[int] = 255
 
 
 valid_names = re.compile(r"^[a-zA-Z0-9]+$")
+# Inside an Fn::ForEach loop, titles also use ${Identifier} or &{Identifier}
+valid_loop_names = re.compile(r"^(?:[a-zA-Z0-9]|[$&]\{[a-zA-Z0-9]+\})+$")
+loop_placeholder = re.compile(r"[$&]\{([a-zA-Z0-9]+)\}")
+FOREACH_PREFIX: Final[str] = "Fn::ForEach::"
 
 
 def is_aws_object_subclass(cls: Any) -> bool:
@@ -125,6 +129,23 @@ def encode_to_dict(
     return obj
 
 
+def title_reference(title: Optional[str]) -> Any:
+    """
+    Returns what refers to an object with the given title. A title with
+    ${Identifier} placeholders names a resource repeated by an Fn::ForEach
+    loop, and the transform only substitutes those inside intrinsic functions,
+    so it is wrapped in Fn::Sub.
+    """
+    if title is None or not loop_placeholder.search(title):
+        return title
+    if "&{" in title:
+        raise ValueError(
+            f'"{title}" can\'t be referenced: &{{}} placeholders are only '
+            "substituted in keys, not inside Fn::Sub"
+        )
+    return Sub(title)
+
+
 def depends_on_helper(
     obj: Optional[Union[List[object], object]],
 ) -> Union[Optional[str], List[Optional[str]], List[Any], Any]:
@@ -135,6 +156,11 @@ def depends_on_helper(
     more pythonic use of DependsOn.
     """
     if isinstance(obj, AWSObject):
+        if obj.title and loop_placeholder.search(obj.title):
+            raise ValueError(
+                f'DependsOn "{obj.title}" isn\'t supported: resources repeated by '
+                "an Fn::ForEach loop can't be named in DependsOn yet"
+            )
         return obj.title
     elif isinstance(obj, list):
         return list(map(depends_on_helper, cast(List[object], obj)))
@@ -145,6 +171,9 @@ __BaseAWSObjectTypeVar = TypeVar("__BaseAWSObjectTypeVar", bound="BaseAWSObject"
 
 
 class BaseAWSObject:
+    # Objects that an Fn::ForEach loop can repeat may use loop placeholders
+    # such as ${Name} in their titles.
+    allow_loop_placeholders: bool = False
     attributes: List[str]
     dictname: Optional[str]
     do_validation: bool
@@ -325,7 +354,8 @@ class BaseAWSObject:
         )
 
     def validate_title(self) -> None:
-        if not self.title or not valid_names.match(self.title):
+        names = valid_loop_names if self.allow_loop_placeholders else valid_names
+        if not self.title or not names.match(self.title):
             raise ValueError('Name "%s" not alphanumeric' % self.title)
 
     def validate(self) -> None:
@@ -440,6 +470,7 @@ class BaseAWSObject:
 
 
 class AWSObject(BaseAWSObject):
+    allow_loop_placeholders = True
     dictname = "Properties"
 
     def ref(self) -> Ref:
@@ -511,7 +542,7 @@ class AWSHelperFn:
 
     def getdata(self, data: object) -> Any:
         if isinstance(data, BaseAWSObject):
-            return data.title
+            return title_reference(data.title)
         else:
             return data
 
@@ -646,6 +677,120 @@ class Length(AWSHelperFn):
 
     def __init__(self, data: object) -> None:
         self.data = {"Fn::Length": data}
+
+
+class ForEach(AWSHelperFn):
+    """
+    An Fn::ForEach loop from the AWS::LanguageExtensions transform.
+
+    Create one with Template.foreach(), or ForEach.foreach() for a nested
+    loop, then add the entries to repeat with add_resource(), add_output()
+    or add_condition(). Their titles use the loop identifier, as in
+    "Queue${Name}". Loop names must be unique across the template, so a loop
+    holds one section, set by the first entry added to it.
+    """
+
+    SECTIONS: Final[Tuple[str, ...]] = ("Conditions", "Outputs", "Resources")
+
+    def __init__(
+        self,
+        template: Template,
+        parent: Optional[ForEach],
+        name: str,
+        identifier: str,
+        collection: object,
+    ) -> None:
+        if not valid_names.match(name):
+            raise ValueError('Loop name "%s" not alphanumeric' % name)
+        if not valid_names.match(identifier):
+            raise ValueError('Loop identifier "%s" not alphanumeric' % identifier)
+        template._add_loop_name(name)  # pyright: ignore[reportPrivateUsage]
+        self.template = template
+        self.parent = parent
+        self.name = name
+        self.identifier = identifier
+        self.collection = collection
+        self.fragment: Dict[str, Any] = {}
+        self._section: Optional[str] = None
+        self.data = [identifier, collection, self.fragment]
+
+    def __enter__(self) -> ForEach:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        return None
+
+    @property
+    def key(self) -> str:
+        return FOREACH_PREFIX + self.name
+
+    @property
+    def section(self) -> Optional[str]:
+        """The template section this loop belongs to, once known."""
+        if self.parent is not None:
+            return self.parent.section
+        return self._section
+
+    def _set_section(self, section: str) -> None:
+        if self.parent is not None:
+            self.parent._set_section(section)
+        elif self._section is None:
+            self._section = section
+        elif self._section != section:
+            raise ValueError(
+                f'Loop "{self.name}" holds {self._section}, so it can\'t also hold '
+                f"{section}; loop names must be unique across the template, so "
+                "use a separate loop"
+            )
+
+    def _identifiers(self) -> Set[str]:
+        identifiers = {self.identifier}
+        if self.parent is not None:
+            identifiers |= self.parent._identifiers()
+        return identifiers
+
+    def _add(self, section: str, key: Optional[str], value: Any) -> None:
+        key = cast(str, key)
+        used = set(loop_placeholder.findall(key))
+        if self.identifier not in used:
+            raise ValueError(
+                f'"{key}" must use the loop identifier ${{{self.identifier}}}'
+            )
+        unknown = used - self._identifiers()
+        if unknown:
+            raise ValueError(
+                f'"{key}" uses {", ".join(sorted(unknown))}, which no enclosing '
+                "loop defines"
+            )
+        if key in self.fragment:
+            self.template.handle_duplicate_key(key)
+        self._set_section(section)
+        self.fragment[key] = value
+
+    def add_resource(self, resource: __ResourceTypeVar) -> __ResourceTypeVar:
+        for r in resource if isinstance(resource, list) else [resource]:
+            self._add("Resources", r.title, r)
+        return resource
+
+    def add_output(self, output: __OutputTypeVar) -> __OutputTypeVar:
+        for o in output if isinstance(output, list) else [output]:
+            self._add("Outputs", o.title, o)
+        return output
+
+    def add_condition(self, name: str, condition: AWSHelperFn) -> str:
+        self._add("Conditions", name, condition)
+        return name
+
+    def foreach(self, name: str, identifier: str, collection: object) -> ForEach:
+        """Add a loop nested inside this one."""
+        loop = ForEach(self.template, self, name, identifier, collection)
+        self.fragment[loop.key] = loop
+        return loop
+
+    def to_dict(self) -> Any:
+        if not self.fragment:
+            raise ValueError(f'Loop "{self.name}" is empty')
+        return super().to_dict()
 
 
 class Name(AWSHelperFn):
@@ -835,6 +980,8 @@ class Template:
         self.description = Description
         self.metadata = {} if Metadata is None else Metadata
         self.conditions = {}
+        self.loops: List[ForEach] = []
+        self._loop_names: Set[str] = set()
         self.mappings = {}
         self.outputs = {}
         self.parameters = {}
@@ -851,8 +998,44 @@ class Template:
         self.metadata = metadata
 
     def add_condition(self, name: str, condition: AWSHelperFn) -> str:
+        self._check_title(name, "add_condition")
         self.conditions[name] = condition
         return name
+
+    def _check_title(self, title: Optional[str], method: str) -> None:
+        if title and loop_placeholder.search(title):
+            raise ValueError(
+                f'"{title}" uses a loop placeholder outside an Fn::ForEach loop; '
+                f"add it with ForEach.{method}()"
+            )
+
+    def _check_titles(
+        self, values: Union[BaseAWSObject, List[Any]], method: str
+    ) -> None:
+        items: List[BaseAWSObject] = values if isinstance(values, list) else [values]
+        for v in items:
+            self._check_title(v.title, method)
+            if method == "add_resource" and v.title in self._loop_names:
+                raise ValueError(
+                    f'Resource "{v.title}" conflicts with an Fn::ForEach loop name'
+                )
+
+    def _add_loop_name(self, name: str) -> None:
+        if name in self._loop_names:
+            raise ValueError(f'duplicate Fn::ForEach loop name "{name}"')
+        if name in self.resources:
+            raise ValueError(f'Loop name "{name}" conflicts with a resource')
+        self._loop_names.add(name)
+
+    def foreach(self, name: str, identifier: str, collection: object) -> ForEach:
+        """
+        Add an Fn::ForEach loop, which needs the AWS::LanguageExtensions
+        transform. Loop over collection, a list of strings or a Ref to a
+        CommaDelimitedList, and refer to each item as ${identifier}.
+        """
+        loop = ForEach(self, None, name, identifier, collection)
+        self.loops.append(loop)
+        return loop
 
     def handle_duplicate_key(self, key: Optional[str]) -> NoReturn:
         raise ValueError('duplicate key "%s" detected' % key)
@@ -870,6 +1053,7 @@ class Template:
         return values
 
     def add_output(self, output: __OutputTypeVar) -> __OutputTypeVar:
+        self._check_titles(output, "add_output")
         if len(self.outputs) >= MAX_OUTPUTS:
             raise ValueError("Maximum outputs %d reached" % MAX_OUTPUTS)
         return self._update(self.outputs, output)
@@ -894,6 +1078,7 @@ class Template:
         return parameter
 
     def add_resource(self, resource: __ResourceTypeVar) -> __ResourceTypeVar:
+        self._check_titles(resource, "add_resource")
         if len(self.resources) >= MAX_RESOURCES:
             raise ValueError("Maximum number of resources %d reached" % MAX_RESOURCES)
         return self._update(self.resources, resource)
@@ -943,12 +1128,19 @@ class Template:
             t["Description"] = self.description
         if self.metadata:
             t["Metadata"] = self.metadata
-        if self.conditions:
-            t["Conditions"] = self.conditions
+        loops: Dict[str, Dict[str, ForEach]] = {s: {} for s in ForEach.SECTIONS}
+        for loop in self.loops:
+            if loop.section is None:
+                raise ValueError(f'Loop "{loop.name}" is empty')
+            loops[loop.section][loop.key] = loop
+        conditions = {**self.conditions, **loops["Conditions"]}
+        if conditions:
+            t["Conditions"] = conditions
         if self.mappings:
             t["Mappings"] = self.mappings
-        if self.outputs:
-            t["Outputs"] = self.outputs
+        outputs = {**self.outputs, **loops["Outputs"]}
+        if outputs:
+            t["Outputs"] = outputs
         if self.parameters:
             t["Parameters"] = self.parameters
         if self.version:
@@ -959,7 +1151,7 @@ class Template:
             t["Rules"] = self.rules
         if self.globals:
             t["Globals"] = self.globals
-        t["Resources"] = self.resources
+        t["Resources"] = {**self.resources, **loops["Resources"]}
 
         return encode_to_dict(t)
 
@@ -1049,6 +1241,7 @@ class Export(AWSHelperFn):
 
 
 class Output(AWSDeclaration):
+    allow_loop_placeholders = True
     props = {
         "Description": (str, False),
         "Export": (Export, False),
