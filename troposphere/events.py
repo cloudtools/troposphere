@@ -8,6 +8,7 @@
 
 from . import AWSObject, AWSProperty, PropsDictType, Tags
 from .validators import boolean, integer
+from .validators.events import schedule_expression
 
 
 class ApiDestination(AWSObject):
@@ -619,7 +620,7 @@ class Rule(AWSObject):
         "EventPattern": (dict, False),
         "Name": (str, False),
         "RoleArn": (str, False),
-        "ScheduleExpression": (str, False),
+        "ScheduleExpression": (schedule_expression, False),
         "State": (str, False),
         "Tags": (Tags, False),
         "Targets": ([Target], False),
