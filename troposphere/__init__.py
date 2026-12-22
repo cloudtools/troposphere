@@ -1009,7 +1009,7 @@ class Template:
 
     def to_json(
         self,
-        indent: int = 1,
+        indent: Union[int, str, None] = 1,
         sort_keys: bool = True,
         separators: Tuple[str, str] = (",", ": "),
     ) -> str:

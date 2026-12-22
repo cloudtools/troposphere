@@ -51,6 +51,22 @@ class TestInitArguments(unittest.TestCase):
             template.set_transform("other_transform")
 
 
+class TestJson(unittest.TestCase):
+    def test_compact_json(self) -> None:
+        template = Template(Description="foo")
+        self.assertEqual(
+            template.to_json(indent=None, separators=(",", ":")),
+            '{"Description":"foo","Resources":{}}',
+        )
+
+    def test_string_indent(self) -> None:
+        template = Template(Description="foo")
+        self.assertEqual(
+            template.to_json(indent="  "),
+            '{\n  "Description": "foo",\n  "Resources": {}\n}',
+        )
+
+
 class TestValidate(unittest.TestCase):
     def test_max_parameters(self):
         template = Template()
