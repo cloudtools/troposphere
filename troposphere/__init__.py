@@ -352,7 +352,11 @@ class BaseAWSObject:
             return {}
 
     def to_json(
-        self, *, indent: int = 4, sort_keys: bool = True, validation: bool = True
+        self,
+        *,
+        indent: Optional[int] = 4,
+        sort_keys: bool = True,
+        validation: bool = True,
     ) -> str:
         """Object as JSON."""
         return json.dumps(
@@ -514,7 +518,7 @@ class AWSHelperFn:
     def to_dict(self) -> Any:
         return encode_to_dict(self.data)  # type: ignore
 
-    def to_json(self, *, indent: int = 4, sort_keys: bool = True) -> str:
+    def to_json(self, *, indent: Optional[int] = 4, sort_keys: bool = True) -> str:
         """Object as JSON."""
         return json.dumps(self.to_dict(), indent=indent, sort_keys=sort_keys)
 
@@ -1009,7 +1013,7 @@ class Template:
 
     def to_json(
         self,
-        indent: int = 1,
+        indent: Optional[int] = 1,
         sort_keys: bool = True,
         separators: Tuple[str, str] = (",", ": "),
     ) -> str:

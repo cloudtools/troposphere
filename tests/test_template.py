@@ -144,6 +144,14 @@ class TestEquality(unittest.TestCase):
 
         self.assertEqual(len(set([t1, t2])), 1)
 
+    def test_to_json_compact(self):
+        t = Template()
+        t.add_resource(Bucket("Bucket"))
+        self.assertEqual(
+            t.to_json(indent=None, separators=(",", ":")),
+            '{"Resources":{"Bucket":{"Type":"AWS::S3::Bucket"}}}',
+        )
+
 
 class TestAwsInterface(unittest.TestCase):
     def test_parameter_label(self):
