@@ -5,16 +5,16 @@
 
 import re
 
-_RATE_RE = re.compile(r"^rate\((\d+) (minutes?|hours?|days?)\)$")
-_CRON_RE = re.compile(r"^cron\((\S+(?: \S+){5})\)$")
 
-
-def schedule_expression(x):
+def validate_schedule_expression(x):
     """
     Property: Rule.ScheduleExpression
     """
     if not isinstance(x, str):
-        return x
+        raise TypeError(f"ScheduleExpression must be a string, got {x!r}")
+
+    _RATE_RE = re.compile(r"^rate\((\d+) (minutes?|hours?|days?)\)$")
+    _CRON_RE = re.compile(r"^cron\((\S+(?: \S+){5})\)$")
 
     rate = _RATE_RE.match(x)
     if rate:

@@ -35,3 +35,7 @@ class TestRuleScheduleExpression(unittest.TestCase):
         ):
             with self.assertRaises(ValueError, msg=expr):
                 Rule("R", ScheduleExpression=expr)
+
+    def test_non_string(self):
+        with self.assertRaises(TypeError):
+            Rule("R", ScheduleExpression=5)
