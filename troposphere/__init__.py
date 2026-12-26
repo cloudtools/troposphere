@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import collections.abc
+import copy
 import json
 import re
 import sys
@@ -779,8 +780,9 @@ class Tags(AWSHelperFn):
 
     # allow concatenation of the Tags object via '+' operator
     def __add__(self, newtags: Tags) -> Tags:
-        newtags.tags = self.tags + newtags.tags
-        return newtags
+        tags = copy.copy(newtags)
+        tags.tags = self.tags + newtags.tags
+        return tags
 
     def to_dict(self) -> List[Any]:
         return [encode_to_dict(tag) for tag in self.tags]
