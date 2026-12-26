@@ -3,6 +3,7 @@
 #
 # See LICENSE file for full license.
 
+import copy
 
 from .. import AWSHelperFn, cloudformation
 from ..type_defs.compat import Final
@@ -78,8 +79,9 @@ class Tags(AWSHelperFn):
 
     # append tags to list
     def __add__(self, newtags):
-        newtags.tags = self.tags + newtags.tags
-        return newtags
+        tags = copy.copy(newtags)
+        tags.tags = self.tags + newtags.tags
+        return tags
 
     def to_dict(self):
         return self.tags

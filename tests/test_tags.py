@@ -43,6 +43,21 @@ class TestTags(unittest.TestCase):
         ]
         self.assertEqual(tags.to_dict(), result)
 
+    def test_TagAdditionKeepsOperands(self):
+        for tags_class in (Tags, ASTags):
+            with self.subTest(tags_class=tags_class):
+                common = tags_class(Env="prod")
+                expected_common = tags_class(Env="prod").to_dict()
+                web = tags_class(Name="web") + common
+                db = tags_class(Name="db") + common
+                self.assertEqual(common.to_dict(), expected_common)
+                self.assertEqual(
+                    web.to_dict(), tags_class(Name="web").to_dict() + expected_common
+                )
+                self.assertEqual(
+                    db.to_dict(), tags_class(Name="db").to_dict() + expected_common
+                )
+
     def test_Unsortable(self):
         result = [{"Key": {"Fn::Sub": "somestring"}, "Value": "val"}]
         tags = Tags({Sub("somestring"): "val"})
