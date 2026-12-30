@@ -242,7 +242,7 @@ See `LICENSE`_ for the troposphere full license text.
 .. _`AWS CloudFormation JSON`: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
 .. _`OpenStack resources`: http://docs.openstack.org/developer/heat/template_guide/openstack.html
 .. _cloudtools-dev: https://groups.google.com/forum/#!forum/cloudtools-dev
-.. _`LICENSE`: https://github.com/cloudtools/troposphere/blob/master/LICENSE
+.. _`LICENSE`: https://github.com/cloudtools/troposphere/blob/main/LICENSE
 .. _`BSD 2-Clause license`: http://opensource.org/licenses/BSD-2-Clause
-.. _`AWS Resource Types`: https://github.com/cloudtools/troposphere/blob/master/resources_aws.md
-.. _`OpenStack Resource Types`: https://github.com/cloudtools/troposphere/blob/master/resources_openstack.md
+.. _`AWS Resource Types`: https://github.com/cloudtools/troposphere/blob/main/resources_aws.md
+.. _`OpenStack Resource Types`: https://github.com/cloudtools/troposphere/blob/main/resources_openstack.md
