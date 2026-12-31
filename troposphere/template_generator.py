@@ -239,9 +239,14 @@ class TemplateGenerator(Template):
             try:
                 if issubclass(cls, Tags):
                     arg_dict = {}
+                    functions = []
                     for d in args:
-                        arg_dict[d["Key"]] = d["Value"]
-                    return cls(arg_dict)
+                        # e.g. a conditional tag: {"Fn::If": [...]}
+                        if self._is_function(d):
+                            functions.append(self._convert_definition(d))
+                        else:
+                            arg_dict[d["Key"]] = d["Value"]
+                    return cls(arg_dict, *functions)
 
                 # An array is the function's single operand, not a list of
                 # positional arguments.

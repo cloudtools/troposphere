@@ -7,10 +7,15 @@ import pytest
 from troposphere import (
     AWSObject,
     Cidr,
+    Equals,
     FindInMap,
     GetAZs,
+    If,
     Output,
+    Ref,
     Split,
+    Tag,
+    Tags,
     Template,
     cloudformation,
 )
@@ -417,6 +422,22 @@ def test_type_field_in_custom_resource_properties_is_plain_data():
             "Widget",
             ServiceToken="arn:aws:lambda:us-east-1:123456789012:function:example",
             Data={"Type": "Custom::Data", "Note": "ordinary custom properties"},
+        )
+    )
+    original = native.to_dict()
+    assert TemplateGenerator(copy.deepcopy(original)).to_dict() == original
+
+
+def test_conditional_tag():
+    native = Template()
+    native.add_condition("IsProd", Equals("a", "a"))
+    native.add_resource(
+        Bucket(
+            "Bucket",
+            Tags=Tags(
+                {"Team": "payments"},
+                If("IsProd", Tag("Backup", "daily"), Ref("AWS::NoValue")),
+            ),
         )
     )
     original = native.to_dict()
