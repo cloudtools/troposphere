@@ -78,7 +78,7 @@ def validate_variables_name(variables):
                 "Lambda Function environment variables names"
                 " can't be none of:\n %s" % ", ".join(RESERVED_ENVIRONMENT_VARIABLES)
             )
-        elif not re.match(ENVIRONMENT_VARIABLES_NAME_PATTERN, name):
+        elif not re.fullmatch(ENVIRONMENT_VARIABLES_NAME_PATTERN, name):
             raise ValueError("Invalid environment variable name: %s" % name)
 
     return variables

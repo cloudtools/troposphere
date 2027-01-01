@@ -76,7 +76,7 @@ class TestAWSLambda(unittest.TestCase):
                 check_zip_file(z)
 
     def test_environment_variable_invalid_name(self):
-        for var in ["1", "2var", "_var", "/var"]:
+        for var in ["1", "2var", "_var", "/var", "DB-HOST", "VAR\n"]:
             with self.assertRaises(ValueError) as context:
                 Environment(Variables={var: "value"})
 
