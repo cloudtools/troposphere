@@ -103,7 +103,7 @@ class TestValidators(unittest.TestCase):
     def test_s3_bucket_name(self):
         for b in ["a" * 3, "a" * 63, "wick3d-sweet.bucket"]:
             s3_bucket_name(b)
-        for b in ["a" * 2, "a" * 64, "invalid_bucket", "InvalidBucket"]:
+        for b in ["a" * 2, "a" * 64, "invalid_bucket", "InvalidBucket", "my-bucket\n"]:
             with self.assertRaises(ValueError):
                 s3_bucket_name(b)
         for b in [".invalid", "invalid.", "invalid..bucket"]:
@@ -124,6 +124,7 @@ class TestValidators(unittest.TestCase):
             "-elb-",
             "-a",
             "a-",
+            "my-elb\n",
         ]:
             with self.assertRaises(ValueError):
                 elb_name(b)
