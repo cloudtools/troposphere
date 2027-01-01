@@ -167,7 +167,7 @@ def s3_bucket_name(b: str) -> str:
         raise ValueError("%s is not a valid s3 bucket name" % b)
 
     s3_bucket_name_re = re.compile(r"^[a-z\d][a-z\d\.-]{1,61}[a-z\d]$")
-    if s3_bucket_name_re.match(b):
+    if s3_bucket_name_re.fullmatch(b):
         return b
     else:
         raise ValueError("%s is not a valid s3 bucket name" % b)
@@ -177,7 +177,7 @@ def elb_name(b: str) -> str:
     elb_name_re = re.compile(
         r"^[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,30}[a-zA-Z0-9]{1})?$"
     )  # noqa
-    if elb_name_re.match(b):
+    if elb_name_re.fullmatch(b):
         return b
     else:
         raise ValueError("%s is not a valid elb name" % b)
